@@ -23,9 +23,18 @@ internal fun CommonExtension.configureTrekUiAndroid() {
     compileOptions.sourceCompatibility = TrekUiSdk.JAVA
     compileOptions.targetCompatibility = TrekUiSdk.JAVA
     testOptions.unitTests.isReturnDefaultValues = true
+    // Robolectric fetches its Android runtime jars itself, from Maven Central unless told otherwise; Central
+    // answers CI's bursts with 429 Too Many Requests, so it uses Google's mirror (as settings.gradle.kts does).
+    testOptions.unitTests.all {
+        it.systemProperty("robolectric.dependency.repo.url", MAVEN_CENTRAL_MIRROR)
+        it.systemProperty("robolectric.dependency.repo.id", "maven-central-google-mirror")
+    }
     lint.abortOnError = false
     lint.checkReleaseBuilds = true
 }
+
+/** Google's mirror of Maven Central (see settings.gradle.kts). */
+internal const val MAVEN_CENTRAL_MIRROR = "https://maven-central.storage-download.googleapis.com/maven2/"
 
 /** Reads a properties file under the root project; empty when the file is missing (e.g. no signing/ locally). */
 internal fun Project.rootProperties(path: String): Properties {

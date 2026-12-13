@@ -70,8 +70,9 @@ function Tap-Field([switch]$First) {
 <# Writes an app's look settings ("trekui" SharedPreferences) as root; the app is stopped first. #>
 function Unlock { Sh 'locksettings set-disabled true' | Out-Null; Sh 'input keyevent 224' | Out-Null; Sh 'input keyevent 82' | Out-Null; Sh 'wm dismiss-keyguard' | Out-Null; Pause-Ui 1.5 }
 function Hide-SystemNotices {
-    # Android's own debug notices (serial console, physical keyboard) would show on the wake screen.
-    foreach ($key in ((Sh 'cmd notification list') -split "`n" | Where-Object { $_ -match '\|android\|' })) {
+    # Only TrekUI's own notifications on the wake screen: Android's and SystemUI's notices (serial console,
+    # physical keyboard, virtual SD card) are snoozed.
+    foreach ($key in ((Sh 'cmd notification list') -split "`n" | Where-Object { $_ -match '^\s*\d+\|' -and $_ -notmatch 'com\.mindattic' })) {
         Sh "cmd notification snooze --for 36000000 '$($key.Trim())'" | Out-Null
     }
 }
@@ -154,6 +155,15 @@ $ime = ((Sh 'ime list -a -s') -split "`n" | Where-Object { $_ -like "$K/*" } | S
 Log "keyboard id: $ime"
 Sh "ime enable $ime" | Out-Null
 Sh "ime set $ime" | Out-Null
+function Use-TrekKeyboard {
+    # `ime set` alone does not always stick on new Android versions; the secure settings make it the default.
+    $enabled = (Sh 'settings get secure enabled_input_methods').Trim()
+    if ($enabled -notlike "*$ime*") { Sh "settings put secure enabled_input_methods '$(if ($enabled -and $enabled -ne 'null') { "$enabled`:$ime" } else { $ime })'" | Out-Null }
+    Sh "settings put secure default_input_method $ime" | Out-Null
+    Sh "ime set $ime" | Out-Null
+    Log "input method: $((Sh 'settings get secure default_input_method').Trim())"
+}
+Use-TrekKeyboard
 Sh "cmd notification allow_listener $L/$L.LockListener" | Out-Null
 Sh "appops set $L SYSTEM_ALERT_WINDOW allow" | Out-Null
 foreach ($p in $M, $K, $L) { Set-Look $p 0 0 }
@@ -176,7 +186,7 @@ Sh "am start -W -a android.intent.action.SENDTO -d smsto:5550187 --es sms_body '
 Pause-Ui 3; Tap-Field; Shot messages '04-new-message'
 
 # ---- Keyboard --------------------------------------------------------------------------------------------
-Log 'Keyboard'
+Log 'Keyboard'; Use-TrekKeyboard
 Sh "am force-stop $M" | Out-Null
 Sh "am start -W -a android.intent.action.SENDTO -d smsto:5550142 --es sms_body 'Great work. Forward it to the science te' -p $M" | Out-Null
 Pause-Ui 3; Tap-Field; Shot keyboard '01-typing'
