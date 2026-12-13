@@ -191,9 +191,7 @@ internal object NotificationActions {
         row.addView(cancel, h)
         row.addView(transmit, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
         b.body.addView(row)
-        b.dialog.window?.setSoftInputMode(
-            WindowManager.LayoutParams.SOFT_INPUT_STATE_VISIBLE or WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE,
-        )
+        Ui.showKeyboardResizing(b.dialog.window)
         b.dialog.show()
         e.requestFocus()
     }

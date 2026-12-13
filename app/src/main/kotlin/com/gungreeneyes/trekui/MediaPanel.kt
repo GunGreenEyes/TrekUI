@@ -143,7 +143,7 @@ internal class MediaPanel(a: MainActivity, accent: Int) : Panel(a, accent) {
             b.setTextSize(14 * Skin.textScale())
             b.setPadding(Ui.dp(a, Ui.XS.toFloat()), 0, Ui.dp(a, Ui.XS.toFloat()), 0)
             b.contentDescription = if (add) "Add audio source" else "Audio source " + shortName(a, pkg)
-            val slotIndex = if (add) firstFreeSlot() else slotOf(pkg!!)
+            val slotIndex = if (pkg == null) firstFreeSlot() else slotOf(pkg)
             b.setOnClickListener { v ->
                 if (pkg == null) {
                     Ui.tap(v)
@@ -251,7 +251,7 @@ internal class MediaPanel(a: MainActivity, accent: Int) : Panel(a, accent) {
     // ---- UI --------------------------------------------------------------------------------------
 
     override fun build() {
-        val card = card!!
+        val card = card ?: return
         msm = a.getSystemService(Context.MEDIA_SESSION_SERVICE) as MediaSessionManager?
         listener = ComponentName(a, MediaListener::class.java)
 
@@ -650,7 +650,7 @@ internal class MediaPanel(a: MainActivity, accent: Int) : Panel(a, accent) {
                 art.setColorFilter(accent)
             }
         }
-        card!!.status.text = if (name.isEmpty()) state else "$name • $state"
+        card?.status?.text = if (name.isEmpty()) state else "$name • $state"
     }
 
     /** Black transport glyphs drawn to the button size. */

@@ -59,7 +59,7 @@ internal class WidgetPanel(a: MainActivity, accent: Int, private val panelId: St
     }
 
     override fun build() {
-        val card = card!!
+        val card = checkNotNull(card)
         if (info == null) {
             offline(a.getString(R.string.widget_offline_missing))
             return
@@ -120,7 +120,7 @@ internal class WidgetPanel(a: MainActivity, accent: Int, private val panelId: St
 
     /** Fills the card with the WIDGET OFFLINE notice and a REMOVE key. */
     private fun offline(reason: String) {
-        val card = card!!
+        val card = card ?: return
         card.status.text = a.getString(R.string.widget_offline)
         val box = LinearLayout(a)
         box.tag = "widget_panel_offline_$slot"

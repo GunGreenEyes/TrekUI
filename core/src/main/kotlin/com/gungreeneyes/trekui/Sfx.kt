@@ -476,7 +476,7 @@ object Sfx {
         clipSamples[id]?.let { return it }
         var sample = 0
         try {
-            val p = pool!!
+            val p = checkNotNull(pool)
             if (id.startsWith(SoundLibrary.PREFIX)) {
                 val f = SoundLibrary.file(context, id)
                 if (f.isFile) sample = p.load(f.absolutePath, 1)

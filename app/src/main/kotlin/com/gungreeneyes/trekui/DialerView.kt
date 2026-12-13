@@ -406,7 +406,7 @@ internal class DialerView(act: MainActivity) : FrameLayout(act) {
             }
             val lp = LinearLayout.LayoutParams(0, -1, 1f)
             if (i % 3 != 0) lp.leftMargin = Ui.dp(c, Ui.GUTTER.toFloat())
-            row!!.addView(key, lp)
+            row?.addView(key, lp)
         }
         val call = Ui.button(c, "CALL", pal.c(0), Ui.PILL, null)
         call.gravity = Gravity.CENTER

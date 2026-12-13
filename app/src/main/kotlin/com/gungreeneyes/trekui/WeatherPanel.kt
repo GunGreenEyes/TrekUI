@@ -67,7 +67,7 @@ internal class WeatherPanel(a: MainActivity, accent: Int) : Panel(a, accent) {
 
     override fun build() {
         render()
-        card!!.body.setOnClickListener(
+        card?.body?.setOnClickListener(
             Ui.feedback {
                 if (p.i("wxMode", Prefs.WX_NONE) == Prefs.WX_NONE) chooseLocation() else refresh(true)
             },
@@ -155,7 +155,7 @@ internal class WeatherPanel(a: MainActivity, accent: Int) : Panel(a, accent) {
             return
         }
         if (best != null) gotLocation(best)
-        card!!.status.text = "ACQUIRING POSITION…"
+        card?.status?.text = "ACQUIRING POSITION…"
         val provider =
             if (lm.isProviderEnabled(LocationManager.NETWORK_PROVIDER)) {
                 LocationManager.NETWORK_PROVIDER
@@ -205,7 +205,7 @@ internal class WeatherPanel(a: MainActivity, accent: Int) : Panel(a, accent) {
 
     private fun locationFailed() {
         Sfx.play(a, Sfx.ERROR)
-        card!!.status.text = "POSITION UNAVAILABLE"
+        card?.status?.text = "POSITION UNAVAILABLE"
         a.toast("COULD NOT GET LOCATION • CHECK LOCATION IS ON, OR SEARCH FOR A CITY")
     }
 
@@ -263,7 +263,7 @@ internal class WeatherPanel(a: MainActivity, accent: Int) : Panel(a, accent) {
             ConsoleDialog.prompt(a, "SEARCH CITY", "", "e.g. NAMPA") { typed ->
                 val q = typed.trim()
                 if (q.isEmpty()) return@prompt
-                card!!.status.text = "SEARCHING…"
+                card?.status?.text = "SEARCHING…"
                 Weather.IO.execute {
                     var found: List<Weather.Place>? = null
                     try {
@@ -278,7 +278,7 @@ internal class WeatherPanel(a: MainActivity, accent: Int) : Panel(a, accent) {
     }
 
     private fun showResults(q: String, found: List<Weather.Place>?) {
-        card!!.status.text = ""
+        card?.status?.text = ""
         if (found == null) {
             Sfx.play(a, Sfx.ERROR)
             a.toast("SEARCH FAILED • CHECK YOUR CONNECTION")
@@ -289,7 +289,7 @@ internal class WeatherPanel(a: MainActivity, accent: Int) : Panel(a, accent) {
             a.toast("NO LOCATION MATCHES “" + q.uppercase(Locale.getDefault()) + "”")
             return
         }
-        val names = Array(found.size) { i -> found[i].name!!.uppercase(Locale.getDefault()) }
+        val names = Array(found.size) { i -> found[i].name.orEmpty().uppercase(Locale.getDefault()) }
         a.showing(
             ConsoleDialog.options(a, "SELECT LOCATION", names) { w ->
                 val pl = found[w]
@@ -341,7 +341,7 @@ internal class WeatherPanel(a: MainActivity, accent: Int) : Panel(a, accent) {
         busy = true
         val manual = force
         if (manual) Sfx.play(a, Sfx.SCAN_START)
-        card!!.status.text = "UPDATING…"
+        card?.status?.text = "UPDATING…"
         val f = p.fahrenheit()
         Weather.IO.execute {
             var json: String?
@@ -368,7 +368,7 @@ internal class WeatherPanel(a: MainActivity, accent: Int) : Panel(a, accent) {
                     p.put("wxTime", System.currentTimeMillis())
                 }
                 render()
-                if (j == null) card!!.status.text = "SUBSPACE LINK OFFLINE"
+                if (j == null) card?.status?.text = "SUBSPACE LINK OFFLINE"
                 if (manual) Sfx.play(a, if (j != null) Sfx.SCAN_DONE else Sfx.ERROR)
             }
         }
@@ -378,7 +378,7 @@ internal class WeatherPanel(a: MainActivity, accent: Int) : Panel(a, accent) {
 
     /** Rebuilds the panel body from the cached forecast (or the set-location prompt). */
     private fun render() {
-        val card = card!!
+        val card = checkNotNull(card)
         val b = card.body
         b.removeAllViews()
         val mode = p.i("wxMode", Prefs.WX_NONE)

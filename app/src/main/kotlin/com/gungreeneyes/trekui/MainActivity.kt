@@ -1577,7 +1577,7 @@ internal class MainActivity : Activity(), AppRepo.Listener {
 
     /** One shortcut tile for the grid layouts. */
     private fun tileView(position: Int): View {
-        val tile = tiles!![position]
+        val tile = checkNotNull(tiles)[position]
         val color = tileColor(tile, position)
         val frame = FrameLayout(this)
         val number = Ui.bold(this, HomeLogic.tileNumber(position), 11f, Ui.alpha(Ui.ink(), 0.7f))
@@ -2076,7 +2076,7 @@ internal class MainActivity : Activity(), AppRepo.Listener {
         try {
             val users = repo.users()
             if (!app.mainProfile && Build.VERSION.SDK_INT >= 28 && users.isQuietModeEnabled(app.user)) {
-                users.requestQuietModeEnabled(false, app.user!!)
+                users.requestQuietModeEnabled(false, app.user ?: android.os.Process.myUserHandle())
                 return
             }
             var bounds: Rect? = null
@@ -2384,7 +2384,7 @@ internal class MainActivity : Activity(), AppRepo.Listener {
                 override fun homeIdle(): Boolean =
                     drawer?.isOpen() == false && dialer?.isOpen() != true && shade?.isOpen() != true
 
-                override fun homeView(): View = home!!
+                override fun homeView(): View = checkNotNull(home)
 
                 override fun rootView(): ViewGroup = this@GestureRoot
             },

@@ -194,7 +194,7 @@ class SoundCatalog private constructor(
         @JvmStatic
         fun downloadBytes(list: List<Sound>): Long {
             var total = 0L
-            for (g in bySource(list).values) total += Math.max(0L, g[0].source!!.bytes)
+            for (g in bySource(list).values) total += Math.max(0L, g[0].source?.bytes ?: 0L)
             return total
         }
 

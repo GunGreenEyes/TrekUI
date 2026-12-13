@@ -140,8 +140,8 @@ internal object Http {
         connectMs: Int,
         readMs: Int,
     ): Response {
-        if (!isHttps(url)) throw IOException("INSECURE ADDRESS REFUSED")
-        val r = execute(method, url!!, headers, body, connectMs, readMs, MAX_BODY_BYTES)
+        if (url == null || !isHttps(url)) throw IOException("INSECURE ADDRESS REFUSED")
+        val r = execute(method, url, headers, body, connectMs, readMs, MAX_BODY_BYTES)
         return Response(r.code, String(r.body, Charsets.UTF_8))
     }
 
@@ -163,8 +163,8 @@ internal object Http {
         readMs: Int,
         maxBytes: Int,
     ): Response {
-        if (!isHttps(url) && !isLocalCleartext(url)) throw IOException("INSECURE ADDRESS REFUSED")
-        val r = execute(method, url!!, headers, body, connectMs, readMs, maxBytes)
+        if (url == null || (!isHttps(url) && !isLocalCleartext(url))) throw IOException("INSECURE ADDRESS REFUSED")
+        val r = execute(method, url, headers, body, connectMs, readMs, maxBytes)
         return Response(r.code, String(r.body, Charsets.UTF_8))
     }
 
@@ -175,8 +175,8 @@ internal object Http {
     @JvmStatic
     @Throws(IOException::class)
     fun getOnce(url: String?, maxBytes: Int): SoundRedirect.Reply {
-        if (!isHttps(url)) throw IOException("INSECURE ADDRESS REFUSED")
-        val r = execute("GET", url!!, mapOf("Accept" to "*/*"), null, CONNECT_TIMEOUT_MS, READ_TIMEOUT_MS, maxBytes)
+        if (url == null || !isHttps(url)) throw IOException("INSECURE ADDRESS REFUSED")
+        val r = execute("GET", url, mapOf("Accept" to "*/*"), null, CONNECT_TIMEOUT_MS, READ_TIMEOUT_MS, maxBytes)
         return SoundRedirect.Reply(r.code, r.body, r.location)
     }
 

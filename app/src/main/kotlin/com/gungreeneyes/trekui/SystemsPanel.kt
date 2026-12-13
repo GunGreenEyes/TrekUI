@@ -118,7 +118,7 @@ internal class SystemsPanel(a: MainActivity, accent: Int) : Panel(a, accent) {
 
     /** A labelled segmented bar with a value on the right and a detail line underneath. */
     private fun meter(label: String, color: Int): Meter {
-        val card = card!!
+        val card = checkNotNull(card)
         val m = Meter()
         val row = LinearLayout(a)
         row.gravity = Gravity.CENTER_VERTICAL
@@ -137,7 +137,7 @@ internal class SystemsPanel(a: MainActivity, accent: Int) : Panel(a, accent) {
     }
 
     override fun build() {
-        val card = card!!
+        val card = card ?: return
         cpu = meter("CPU", pal.c(0))
         mem = meter("MEMORY", pal.c(1))
         disk = meter("STORAGE", pal.c(2))
@@ -443,7 +443,8 @@ internal class SystemsPanel(a: MainActivity, accent: Int) : Panel(a, accent) {
         } catch (ignored: RuntimeException) {
         }
         if (name.isNullOrEmpty()) name = Build.MODEL
-        ident.text = name!!.uppercase(Locale.getDefault()) + "  •  ANDROID " + Build.VERSION.RELEASE + "  •  UPTIME " + SysStats.uptime(up)
+        ident.text = name.orEmpty().uppercase(Locale.getDefault()) + "  •  ANDROID " + Build.VERSION.RELEASE +
+            "  •  UPTIME " + SysStats.uptime(up)
     }
 
     /** Scrolling console traffic graph: download as bars, upload as a thin line, auto-scaled. */

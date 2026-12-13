@@ -50,7 +50,7 @@ internal object SoundDecoder {
             var sr = fmt.getInteger(MediaFormat.KEY_SAMPLE_RATE)
             var ch = Math.max(1, fmt.getInteger(MediaFormat.KEY_CHANNEL_COUNT))
             var enc = AudioFormat.ENCODING_PCM_16BIT
-            val codec = MediaCodec.createDecoderByType(fmt.getString(MediaFormat.KEY_MIME)!!)
+            val codec = MediaCodec.createDecoderByType(checkNotNull(fmt.getString(MediaFormat.KEY_MIME)))
             dec = codec
             codec.configure(fmt, null, null, 0)
             codec.start()

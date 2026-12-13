@@ -30,7 +30,7 @@ internal class PowerPanel(a: MainActivity, accent: Int) : Panel(a, accent) {
     override fun title(): String = "POWER SYSTEMS"
 
     override fun build() {
-        val card = card!!
+        val card = card ?: return
         val row = LinearLayout(a)
         row.gravity = Gravity.CENTER_VERTICAL
         pct = Ui.bold(a, "--%", 50f, pal.textHi)

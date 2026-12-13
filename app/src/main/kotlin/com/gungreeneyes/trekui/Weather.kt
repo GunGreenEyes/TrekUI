@@ -281,7 +281,7 @@ internal object Weather {
         return try {
             val inFmt = SimpleDateFormat("yyyy-MM-dd", Locale.US)
             inFmt.isLenient = false
-            SimpleDateFormat("EEE", locale).format(inFmt.parse(isoDate)!!).uppercase(locale)
+            SimpleDateFormat("EEE", locale).format(inFmt.parse(isoDate) ?: return "").uppercase(locale)
         } catch (e: ParseException) {
             isoDate
         }

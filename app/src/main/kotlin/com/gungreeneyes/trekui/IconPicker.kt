@@ -102,7 +102,7 @@ internal object IconPicker {
         var row: LinearLayout? = null
         for (i in Pictograms.ALL.indices) {
             val name = Pictograms.ALL[i]
-            val r = if (i % cols == 0) newRow(b).also { row = it } else row!!
+            val r = row?.takeIf { i % cols != 0 } ?: newRow(b).also { row = it }
             val cell = cell(a, r)
             val g = IconFactory.glyph(a, name)
             if (g != null) cell.setImageBitmap(g)
@@ -195,13 +195,9 @@ internal object IconPicker {
         var row: LinearLayout? = null
         for (i in names.indices) {
             val name = names[i]
-            val r = if (i % cols == 0) {
-                LinearLayout(a).also {
-                    grid.addView(it, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, Ui.dp(a, CELL_DP)))
-                    row = it
-                }
-            } else {
-                row!!
+            val r = row?.takeIf { i % cols != 0 } ?: LinearLayout(a).also {
+                grid.addView(it, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, Ui.dp(a, CELL_DP)))
+                row = it
             }
             val cell = cell(a, r)
             cell.contentDescription = name.replace('_', ' ')

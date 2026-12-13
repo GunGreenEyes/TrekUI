@@ -98,7 +98,7 @@ internal class HomeAssistantDialog private constructor(
 
     /** Status text and the controls that suit the entity's domain. */
     private fun render() {
-        val entity = entity!!
+        val entity = checkNotNull(entity)
         val domain = entity.domain()
         if (!entity.available()) {
             status.text = c.getString(R.string.ha_unavailable)
@@ -200,7 +200,7 @@ internal class HomeAssistantDialog private constructor(
             }
             val sl = LinearLayout.LayoutParams(0, -1, 1f)
             if (i % perRow != 0) sl.leftMargin = Ui.dp(c, Ui.GUTTER.toFloat())
-            row!!.addView(swatch, sl)
+            row?.addView(swatch, sl)
         }
     }
 
@@ -294,7 +294,11 @@ internal class HomeAssistantDialog private constructor(
                 val activated = "turn_on" == call.service && ("scene" == call.domain || "script" == call.domain)
                 Sfx.play(app, if ("off" == state) Sfx.CLOSE else Sfx.CONFIRM)
                 if (feedback != null) Ui.tap(feedback)
-                val what = if (activated || state!!.isEmpty()) app.getString(R.string.ha_activated) else state.uppercase(Locale.getDefault())
+                val what = if (activated || state.isNullOrEmpty()) {
+                    app.getString(R.string.ha_activated)
+                } else {
+                    state.uppercase(Locale.getDefault())
+                }
                 Toast.makeText(app, app.getString(R.string.ha_toast_state, title, what), Toast.LENGTH_SHORT).show()
             }
         }
@@ -394,9 +398,7 @@ internal class HomeAssistantDialog private constructor(
             row.addView(cancel, h)
             row.addView(accept, LinearLayout.LayoutParams(0, -2, 1f))
             b.body.addView(row)
-            b.dialog.window?.setSoftInputMode(
-                WindowManager.LayoutParams.SOFT_INPUT_STATE_VISIBLE or WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE,
-            )
+            Ui.showKeyboardResizing(b.dialog.window)
             b.dialog.show()
             e.requestFocus()
         }

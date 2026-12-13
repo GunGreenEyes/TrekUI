@@ -62,6 +62,9 @@ internal class RedAlertOverlay(c: Context) : FrameLayout(c), RedAlert.Listener {
         isClickable = false
         isFocusable = false
         tag = "red_alert_overlay"
+        // Screen readers announce the alert when it starts (the live-region replacement for the
+        // deprecated announceForAccessibility): update() sets the description only while it is on.
+        accessibilityLiveRegion = View.ACCESSIBILITY_LIVE_REGION_ASSERTIVE
         id = R.id.red_alert_overlay
         text.typeface = Ui.font(c, true)
         text.textAlign = Paint.Align.LEFT
@@ -142,10 +145,8 @@ internal class RedAlertOverlay(c: Context) : FrameLayout(c), RedAlert.Listener {
         visibility = if (on) View.VISIBLE else View.GONE
         mute.text = context.getString(if (RedAlert.muted(context)) R.string.red_alert_unmute else R.string.red_alert_mute)
         positionControls()
-        if (on) {
-            announceForAccessibility(context.getString(R.string.red_alert))
-            schedule(0)
-        }
+        contentDescription = if (on) context.getString(R.string.red_alert) else null
+        if (on) schedule(0)
     }
 
     private fun schedule(delay: Long) {

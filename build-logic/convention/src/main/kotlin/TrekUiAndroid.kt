@@ -25,8 +25,6 @@ internal fun CommonExtension.configureTrekUiAndroid() {
     testOptions.unitTests.isReturnDefaultValues = true
     lint.abortOnError = false
     lint.checkReleaseBuilds = true
-    lint.xmlReport = true
-    lint.htmlReport = true
 }
 
 /** Reads a properties file under the root project; empty when the file is missing (e.g. no signing/ locally). */

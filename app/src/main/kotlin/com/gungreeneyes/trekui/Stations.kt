@@ -372,7 +372,7 @@ internal object Stations {
                 }
                 val bl = LayoutParams(0, Ui.dp(c, CONTROL_DP), 1f)
                 if (col > 0) bl.leftMargin = Ui.dp(c, Ui.GUTTER.toFloat())
-                row!!.addView(b, bl)
+                row?.addView(b, bl)
             }
             val hint = Ui.text(c, "LONG-PRESS A CONTROL TO CHOOSE ITS SOUND", 10f, Ui.alpha(p.textLo, 0.7f))
             hint.gravity = Gravity.CENTER

@@ -48,13 +48,13 @@
         <error line="316" column="121" source="standard:max-line-length" />
         <error line="453" column="121" source="standard:max-line-length" />
         <error line="467" column="121" source="standard:max-line-length" />
-        <error line="637" column="121" source="standard:max-line-length" />
-        <error line="646" column="121" source="standard:max-line-length" />
-        <error line="665" column="121" source="standard:max-line-length" />
-        <error line="682" column="121" source="standard:max-line-length" />
-        <error line="731" column="121" source="standard:max-line-length" />
+        <error line="638" column="121" source="standard:max-line-length" />
+        <error line="647" column="121" source="standard:max-line-length" />
+        <error line="666" column="121" source="standard:max-line-length" />
+        <error line="683" column="121" source="standard:max-line-length" />
         <error line="732" column="121" source="standard:max-line-length" />
-        <error line="734" column="121" source="standard:max-line-length" />
+        <error line="733" column="121" source="standard:max-line-length" />
+        <error line="735" column="121" source="standard:max-line-length" />
     </file>
     <file name="src/main/kotlin/com/gungreeneyes/trekui/CalendarPanel.kt">
         <error line="114" column="121" source="standard:max-line-length" />
@@ -161,24 +161,22 @@
         <error line="3" column="1" source="standard:import-ordering" />
         <error line="151" column="120" source="standard:max-line-length" />
         <error line="206" column="121" source="standard:max-line-length" />
-        <error line="390" column="121" source="standard:max-line-length" />
-        <error line="419" column="121" source="standard:max-line-length" />
-        <error line="468" column="121" source="standard:max-line-length" />
-        <error line="479" column="121" source="standard:max-line-length" />
-        <error line="520" column="121" source="standard:max-line-length" />
-        <error line="635" column="121" source="standard:max-line-length" />
-        <error line="649" column="20" source="standard:property-wrapping" />
-        <error line="649" column="121" source="standard:max-line-length" />
-        <error line="663" column="121" source="standard:max-line-length" />
+        <error line="391" column="121" source="standard:max-line-length" />
+        <error line="420" column="121" source="standard:max-line-length" />
+        <error line="469" column="121" source="standard:max-line-length" />
+        <error line="480" column="121" source="standard:max-line-length" />
+        <error line="521" column="121" source="standard:max-line-length" />
+        <error line="636" column="121" source="standard:max-line-length" />
+        <error line="650" column="20" source="standard:property-wrapping" />
+        <error line="650" column="121" source="standard:max-line-length" />
+        <error line="664" column="121" source="standard:max-line-length" />
     </file>
     <file name="src/main/kotlin/com/gungreeneyes/trekui/HomeAssistantDialog.kt">
         <error line="122" column="121" source="standard:max-line-length" />
         <error line="151" column="121" source="standard:max-line-length" />
         <error line="195" column="121" source="standard:max-line-length" />
-        <error line="297" column="121" source="standard:max-line-length" />
-        <error line="345" column="121" source="standard:max-line-length" />
-        <error line="370" column="121" source="standard:max-line-length" />
-        <error line="398" column="121" source="standard:max-line-length" />
+        <error line="349" column="121" source="standard:max-line-length" />
+        <error line="374" column="121" source="standard:max-line-length" />
     </file>
     <file name="src/main/kotlin/com/gungreeneyes/trekui/HomeGestureDetector.kt">
         <error line="100" column="121" source="standard:max-line-length" />
@@ -301,8 +299,8 @@
     <file name="src/main/kotlin/com/gungreeneyes/trekui/NotificationActions.kt">
         <error line="108" column="121" source="standard:max-line-length" />
         <error line="160" column="121" source="standard:max-line-length" />
-        <error line="208" column="121" source="standard:max-line-length" />
-        <error line="211" column="121" source="standard:max-line-length" />
+        <error line="206" column="121" source="standard:max-line-length" />
+        <error line="209" column="121" source="standard:max-line-length" />
     </file>
     <file name="src/main/kotlin/com/gungreeneyes/trekui/NotificationBadges.kt">
         <error line="268" column="120" source="standard:max-line-length" />
@@ -391,8 +389,8 @@
         <error line="129" column="121" source="standard:max-line-length" />
     </file>
     <file name="src/main/kotlin/com/gungreeneyes/trekui/RedAlertOverlay.kt">
-        <error line="143" column="121" source="standard:max-line-length" />
-        <error line="335" column="121" source="standard:max-line-length" />
+        <error line="146" column="121" source="standard:max-line-length" />
+        <error line="336" column="121" source="standard:max-line-length" />
     </file>
     <file name="src/main/kotlin/com/gungreeneyes/trekui/RevealLayout.kt">
         <error line="28" column="1" source="standard:spacing-between-declarations-with-annotations" />
@@ -506,33 +504,32 @@
         <error line="2003" column="121" source="standard:max-line-length" />
         <error line="2047" column="121" source="standard:max-line-length" />
         <error line="2116" column="121" source="standard:max-line-length" />
-        <error line="2130" column="121" source="standard:max-line-length" />
-        <error line="2141" column="121" source="standard:max-line-length" />
-        <error line="2150" column="121" source="standard:max-line-length" />
-        <error line="2155" column="121" source="standard:max-line-length" />
-        <error line="2173" column="121" source="standard:max-line-length" />
-        <error line="2175" column="121" source="standard:max-line-length" />
-        <error line="2179" column="121" source="standard:max-line-length" />
-        <error line="2192" column="121" source="standard:max-line-length" />
-        <error line="2194" column="121" source="standard:max-line-length" />
-        <error line="2213" column="121" source="standard:max-line-length" />
-        <error line="2233" column="23" source="standard:property-wrapping" />
-        <error line="2233" column="121" source="standard:max-line-length" />
+        <error line="2142" column="121" source="standard:max-line-length" />
+        <error line="2151" column="121" source="standard:max-line-length" />
+        <error line="2156" column="121" source="standard:max-line-length" />
+        <error line="2174" column="121" source="standard:max-line-length" />
+        <error line="2176" column="121" source="standard:max-line-length" />
+        <error line="2180" column="121" source="standard:max-line-length" />
+        <error line="2193" column="121" source="standard:max-line-length" />
+        <error line="2195" column="121" source="standard:max-line-length" />
+        <error line="2214" column="121" source="standard:max-line-length" />
+        <error line="2234" column="23" source="standard:property-wrapping" />
         <error line="2234" column="121" source="standard:max-line-length" />
-        <error line="2238" column="121" source="standard:max-line-length" />
-        <error line="2254" column="121" source="standard:max-line-length" />
-        <error line="2257" column="121" source="standard:max-line-length" />
-        <error line="2288" column="121" source="standard:max-line-length" />
-        <error line="2302" column="121" source="standard:max-line-length" />
-        <error line="2322" column="121" source="standard:max-line-length" />
-        <error line="2353" column="121" source="standard:max-line-length" />
-        <error line="2364" column="121" source="standard:max-line-length" />
-        <error line="2451" column="121" source="standard:max-line-length" />
-        <error line="2454" column="121" source="standard:max-line-length" />
-        <error line="2562" column="120" source="standard:max-line-length" />
-        <error line="2565" column="121" source="standard:max-line-length" />
-        <error line="2641" column="121" source="standard:max-line-length" />
-        <error line="2643" column="121" source="standard:max-line-length" />
+        <error line="2235" column="121" source="standard:max-line-length" />
+        <error line="2239" column="121" source="standard:max-line-length" />
+        <error line="2255" column="121" source="standard:max-line-length" />
+        <error line="2258" column="121" source="standard:max-line-length" />
+        <error line="2289" column="121" source="standard:max-line-length" />
+        <error line="2303" column="121" source="standard:max-line-length" />
+        <error line="2323" column="121" source="standard:max-line-length" />
+        <error line="2354" column="121" source="standard:max-line-length" />
+        <error line="2365" column="121" source="standard:max-line-length" />
+        <error line="2452" column="121" source="standard:max-line-length" />
+        <error line="2455" column="121" source="standard:max-line-length" />
+        <error line="2563" column="120" source="standard:max-line-length" />
+        <error line="2566" column="121" source="standard:max-line-length" />
+        <error line="2642" column="121" source="standard:max-line-length" />
+        <error line="2644" column="121" source="standard:max-line-length" />
     </file>
     <file name="src/main/kotlin/com/gungreeneyes/trekui/ShadeView.kt">
         <error line="180" column="121" source="standard:max-line-length" />
@@ -585,7 +582,6 @@
     <file name="src/main/kotlin/com/gungreeneyes/trekui/SystemsPanel.kt">
         <error line="159" column="121" source="standard:max-line-length" />
         <error line="168" column="121" source="standard:max-line-length" />
-        <error line="446" column="121" source="standard:max-line-length" />
     </file>
     <file name="src/main/kotlin/com/gungreeneyes/trekui/ThermostatDialog.kt">
         <error line="172" column="121" source="standard:max-line-length" />

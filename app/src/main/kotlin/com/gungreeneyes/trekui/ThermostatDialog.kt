@@ -157,8 +157,8 @@ internal class ThermostatDialog private constructor(
                 return@async
             }
             st = s
-            if (!pending) {
-                heatC = s!!.heatC
+            if (!pending && s != null) {
+                heatC = s.heatC
                 coolC = s.coolC
             }
             render()
@@ -182,7 +182,7 @@ internal class ThermostatDialog private constructor(
 
     /** Rebuilds readings, setpoint boxes and mode keys from the last state. */
     private fun render() {
-        val st = st!!
+        val st = st ?: return
         ambientView.text = "AMBIENT " + fmt(st.ambientC) + unit()
         val hv = if ("HEATING" == st.hvac) "HEATING" else if ("COOLING" == st.hvac) "COOLING" else "IDLE"
         var s = StringBuilder(hv)
@@ -272,7 +272,7 @@ internal class ThermostatDialog private constructor(
 
     /** Mode keys the thermostat supports, plus ECO when available. */
     private fun renderModes() {
-        val st = st!!
+        val st = st ?: return
         modes.removeAllViews()
         val row = LinearLayout(c)
         val ids = arrayOf("HEAT", "COOL", "HEATCOOL", "OFF")
@@ -321,7 +321,7 @@ internal class ThermostatDialog private constructor(
 
     /** Snaps to whole °F / half °C, clamps, keeps the HEAT•COOL gap, and schedules the send. */
     private fun setTarget(target: Double) {
-        val st = st!!
+        val st = st ?: return
         var v = target
         if (v.isNaN()) v = if (st.ambientC.isNaN()) 20.0 else st.ambientC
         v = snap(v, f())
@@ -469,8 +469,8 @@ internal class ThermostatDialog private constructor(
                 cv.drawText("NOW", barW + dp(6f), y - dp(6f), p)
             }
             if (active) {
-                if (!heatC.isNaN() && "COOL" != st!!.mode) marker(cv, yFor(heatC, top, sh), barW, pal.c(0))
-                if (!coolC.isNaN() && "HEAT" != st!!.mode) marker(cv, yFor(coolC, top, sh), barW, pal.c(2))
+                if (!heatC.isNaN() && "COOL" != st?.mode) marker(cv, yFor(heatC, top, sh), barW, pal.c(0))
+                if (!coolC.isNaN() && "HEAT" != st?.mode) marker(cv, yFor(coolC, top, sh), barW, pal.c(2))
             }
         }
 
@@ -498,7 +498,7 @@ internal class ThermostatDialog private constructor(
             val top = dp(14f)
             val sh = height - dp(28f)
             val cel = celFor(e.y, top, sh)
-            if (e.action == MotionEvent.ACTION_DOWN && "HEATCOOL" == st!!.mode) {
+            if (e.action == MotionEvent.ACTION_DOWN && "HEATCOOL" == st?.mode) {
                 editingCool = abs(cel - coolC) < abs(cel - heatC)
             }
             val before = if (editingCool) coolC else heatC

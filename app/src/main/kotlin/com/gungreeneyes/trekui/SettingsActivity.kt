@@ -338,7 +338,7 @@ class SettingsActivity : Activity() {
             button.gravity = Gravity.CENTER
             val params = LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 1.0f)
             if (i % columns != 0) params.leftMargin = Ui.dp(this, 4f)
-            row!!.addView(button, params)
+            row?.addView(button, params)
         }
         // Keep a partial last row's buttons the same width as full rows.
         val remainder = options.size % columns
@@ -1743,7 +1743,7 @@ class SettingsActivity : Activity() {
             prefs.put("stardate", on)
             changed()
         }
-        action("EDIT HEADER TEXT: " + prefs.headerText()!!.uppercase(Locale.getDefault()), pal.c(2)) {
+        action("EDIT HEADER TEXT: " + prefs.headerText().orEmpty().uppercase(Locale.getDefault()), pal.c(2)) {
             ConsoleDialog.prompt(this, "HEADER TEXT", prefs.headerText(), prefs.headerDefault()) { text ->
                 // blank text resets to the default rather than blanking the header
                 if (text.isBlank()) prefs.remove(prefs.headerKey()) else prefs.put(prefs.headerKey(), text)
@@ -2127,7 +2127,8 @@ class SettingsActivity : Activity() {
             if (mode == 0) {
                 "LOCATION: NOT SET • Tap SET LOCATION on the home-screen weather panel."
             } else {
-                "LOCATION: " + prefs.s("wxName", "?")!!.uppercase(Locale.getDefault()) + (if (mode == 1) " (DEVICE)" else " (CITY)") +
+                "LOCATION: " + (prefs.s("wxName", "?") ?: "?").uppercase(Locale.getDefault()) +
+                    (if (mode == 1) " (DEVICE)" else " (CITY)") +
                     "\nChange it by long-pressing the WEATHER panel title."
             },
         )

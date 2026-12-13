@@ -210,7 +210,7 @@ class BootSequence(c: Context, private val pal: Palette, header: String, private
             cv.drawText(lines[i], x0, ly + i * dp(30f), tp)
             tp.textAlign = Paint.Align.RIGHT
             tp.color = withAlpha(if (ok) pal.c(2) else pal.c(4), Math.round(a * lf))
-            cv.drawText(if (ok) OK[faction] else "…", right, ly + i * dp(30f), tp)
+            cv.drawText(if (ok) OK[faction] else "â€¦", right, ly + i * dp(30f), tp)
         }
 
         // progress strip
@@ -387,7 +387,7 @@ class BootSequence(c: Context, private val pal: Palette, header: String, private
 
     /**
      * Three blade slashes; small triangles fly in from the edges and lock into one large triangle
-     * formation; a double-lined octagon traces itself around it; "TACTICAL" stamps down; a ▲▼
+     * formation; a double-lined octagon traces itself around it; "TACTICAL" stamps down; a â–²â–¼
      * strip charges; readouts snap in; the formation flashes on ALL STATIONS READY.
      */
     private fun imperial(cv: Canvas, t: Long, w: Int, h: Int, al: Float) {
@@ -468,7 +468,7 @@ class BootSequence(c: Context, private val pal: Palette, header: String, private
             partial(cv, o, fe, ImperialDraw.RED, dp(2.6f), al)
             partial(cv, inner, fe, ImperialDraw.RED, dp(1f), al * 0.5f)
         }
-        // 4. title stamps down, subtitle, charging ▲▼ strip
+        // 4. title stamps down, subtitle, charging â–²â–¼ strip
         val ty0 = fb + dp(70f)
         val st = clamp((t - 1500) / 180f)
         if (st > 0) {
@@ -594,10 +594,11 @@ class BootSequence(c: Context, private val pal: Palette, header: String, private
             br = nr
             bParent = parent
         }
-        val bx = bx!!
-        val by = by!!
-        val br = br!!
-        val bParent = bParent!!
+        // Set just above when null; checkNotNull states the invariant rather than asserting non-null.
+        val bx = checkNotNull(bx)
+        val by = checkNotNull(by)
+        val br = checkNotNull(br)
+        val bParent = checkNotNull(bParent)
         // 2. hub ignites, rings ripple outward
         val ig = step(t, 250, 700)
         for (k in 0 until 3) {

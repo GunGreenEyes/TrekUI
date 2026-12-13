@@ -17,7 +17,6 @@
         <error line="53" column="5" source="standard:spacing-between-declarations-with-comments" />
         <error line="111" column="121" source="standard:max-line-length" />
         <error line="194" column="121" source="standard:max-line-length" />
-        <error line="221" column="43" source="standard:paren-spacing" />
     </file>
     <file name="src/main/kotlin/com/gungreeneyes/trekui/ConsoleFrame.kt">
         <error line="43" column="1" source="standard:spacing-between-declarations-with-annotations" />
@@ -249,7 +248,7 @@
         <error line="64" column="121" source="standard:max-line-length" />
         <error line="65" column="121" source="standard:max-line-length" />
         <error line="66" column="121" source="standard:max-line-length" />
-        <error line="379" column="121" source="standard:max-line-length" />
+        <error line="383" column="121" source="standard:max-line-length" />
     </file>
     <file name="src/main/kotlin/com/gungreeneyes/trekui/SoundLibrary.kt">
         <error line="3" column="1" source="standard:import-ordering" />
@@ -365,8 +364,8 @@
         <error line="129" column="9" source="standard:spacing-between-declarations-with-comments" />
     </file>
     <file name="src/main/kotlin/com/gungreeneyes/trekui/Ui.kt">
-        <error line="66" column="5" source="standard:spacing-between-declarations-with-comments" />
-        <error line="68" column="5" source="standard:spacing-between-declarations-with-comments" />
-        <error line="70" column="5" source="standard:spacing-between-declarations-with-comments" />
+        <error line="82" column="5" source="standard:spacing-between-declarations-with-comments" />
+        <error line="84" column="5" source="standard:spacing-between-declarations-with-comments" />
+        <error line="86" column="5" source="standard:spacing-between-declarations-with-comments" />
     </file>
 </baseline>

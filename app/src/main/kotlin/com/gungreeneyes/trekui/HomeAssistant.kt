@@ -236,8 +236,9 @@ internal object HomeAssistant {
     /** The domain part of an entity_id ("light.kitchen" → "light"), or "". */
     @JvmStatic
     fun domainOf(entityId: String?): String {
-        val dot = entityId?.indexOf('.') ?: -1
-        return if (dot <= 0) "" else entityId!!.substring(0, dot)
+        if (entityId == null) return ""
+        val dot = entityId.indexOf('.')
+        return if (dot <= 0) "" else entityId.substring(0, dot)
     }
 
     /** True for a domain console can control. */

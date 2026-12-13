@@ -49,7 +49,7 @@ internal class CalendarPanel(a: MainActivity, accent: Int) : Panel(a, accent) {
     override fun title(): String = "SCHEDULE"
 
     override fun build() {
-        card!!.status.setOnClickListener(Ui.feedback { v -> openCalendar(System.currentTimeMillis(), v) })
+        card?.status?.setOnClickListener(Ui.feedback { v -> openCalendar(System.currentTimeMillis(), v) })
         refresh()
     }
 
@@ -97,7 +97,7 @@ internal class CalendarPanel(a: MainActivity, accent: Int) : Panel(a, accent) {
     fun refresh() {
         val gen = ++generation
         if (!granted()) {
-            val card = card!!
+            val card = card ?: return
             val b = card.body
             b.removeAllViews()
             card.status.text = "ACCESS REQUIRED"
@@ -136,7 +136,7 @@ internal class CalendarPanel(a: MainActivity, accent: Int) : Panel(a, accent) {
 
     /** Rebuilds the list from query results (null = provider unavailable). */
     private fun show(evs: List<Ev>?) {
-        val card = card!!
+        val card = checkNotNull(card)
         val b = card.body
         b.removeAllViews()
         if (evs == null) {

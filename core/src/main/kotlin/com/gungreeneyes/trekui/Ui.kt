@@ -15,6 +15,8 @@ import android.util.TypedValue
 import android.view.Gravity
 import android.view.HapticFeedbackConstants
 import android.view.View
+import android.view.Window
+import android.view.WindowManager
 import android.widget.TextView
 import java.util.Locale
 import kotlin.math.abs
@@ -42,6 +44,20 @@ import kotlin.math.min
  * [JvmStatic], so Java keeps calling `Ui.dp(c, 8)` and assigning `Ui.cloak`.
  */
 object Ui {
+    /**
+     * Opens the keyboard with a floating dialog's [window] and keeps the dialog above it. The one place the
+     * deprecated SOFT_INPUT_ADJUST_RESIZE is used: its replacement (no system-window fitting plus an IME
+     * inset listener) pads content inside the window but cannot move a floating, centred dialog clear of
+     * the keyboard, which is what this flag still does on every API level.
+     */
+    @JvmStatic
+    @Suppress("DEPRECATION")
+    fun showKeyboardResizing(window: Window?) {
+        window?.setSoftInputMode(
+            WindowManager.LayoutParams.SOFT_INPUT_STATE_VISIBLE or WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE,
+        )
+    }
+
     /** Corner styles for [shape]: all corners, fully round, left side round, right side round. */
     const val SQUARE = 0
     const val PILL = 1

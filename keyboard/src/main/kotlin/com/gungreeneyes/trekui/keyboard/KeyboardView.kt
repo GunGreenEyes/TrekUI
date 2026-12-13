@@ -306,7 +306,7 @@ internal class KeyboardView(context: Context, private val listener: Listener) : 
             s.normal = KeyboardLook.cell(context, color, s.corner, radius)
             s.pressed = KeyboardLook.cell(context, KeyboardLook.mix(color, Color.WHITE, 0.35f), s.corner, radius)
         }
-        val d = (if (down) s.pressed else s.normal)!!
+        val d = (if (down) s.pressed else s.normal) ?: return
         d.setBounds(s.r.left.roundToInt(), s.r.top.roundToInt(), s.r.right.roundToInt(), s.r.bottom.roundToInt())
         d.draw(c)
 

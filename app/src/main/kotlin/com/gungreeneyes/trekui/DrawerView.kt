@@ -245,7 +245,7 @@ internal class DrawerView(act: MainActivity) : FrameLayout(act) {
             search.requestFocus()
             postDelayed({
                 val imm = context.getSystemService(Context.INPUT_METHOD_SERVICE) as InputMethodManager?
-                imm?.showSoftInput(search, InputMethodManager.SHOW_IMPLICIT)
+                imm?.showSoftInput(search, 0)
             }, 180)
         } else {
             grid.requestFocus()
@@ -442,7 +442,7 @@ internal class DrawerView(act: MainActivity) : FrameLayout(act) {
         acts.add(
             Runnable {
                 try {
-                    la.startAppDetailsActivity(app.cn, app.user!!, null, null)
+                    la.startAppDetailsActivity(app.cn, (app.user ?: android.os.Process.myUserHandle()), null, null)
                 } catch (e: Exception) {
                     Sfx.play(context, Sfx.ERROR)
                 }
@@ -606,7 +606,7 @@ private object Api25Shortcuts {
         val q = LauncherApps.ShortcutQuery()
         q.setPackage(app.pkg)
         q.setQueryFlags(LauncherApps.ShortcutQuery.FLAG_MATCH_DYNAMIC or LauncherApps.ShortcutQuery.FLAG_MATCH_MANIFEST)
-        val list = la.getShortcuts(q, app.user!!) ?: return
+        val list = la.getShortcuts(q, (app.user ?: android.os.Process.myUserHandle())) ?: return
         for (si in list.take(DrawerView.MAX_SHORTCUTS)) {
             val l = si.shortLabel ?: continue
             items.add("▸ " + l.toString().uppercase(Locale.getDefault()))

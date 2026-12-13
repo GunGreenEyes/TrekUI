@@ -299,7 +299,11 @@ object SoundImporter {
         val ex = MediaExtractor()
         var dec: MediaCodec? = null
         try {
-            if (item.file != null) ex.setDataSource(item.file.absolutePath) else ex.setDataSource(c, item.uri!!, null)
+            if (item.file != null) {
+                ex.setDataSource(item.file.absolutePath)
+            } else {
+                ex.setDataSource(c, checkNotNull(item.uri), null)
+            }
             var track = -1
             var fmt: MediaFormat? = null
             for (i in 0 until ex.trackCount) {
@@ -316,7 +320,7 @@ object SoundImporter {
             var sr = fmt.getInteger(MediaFormat.KEY_SAMPLE_RATE)
             var ch = Math.max(1, fmt.getInteger(MediaFormat.KEY_CHANNEL_COUNT))
             var enc = AudioFormat.ENCODING_PCM_16BIT
-            val codec = MediaCodec.createDecoderByType(fmt.getString(MediaFormat.KEY_MIME)!!)
+            val codec = MediaCodec.createDecoderByType(checkNotNull(fmt.getString(MediaFormat.KEY_MIME)))
             dec = codec
             codec.configure(fmt, null, null, 0)
             codec.start()

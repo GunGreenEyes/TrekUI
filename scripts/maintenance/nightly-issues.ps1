@@ -56,7 +56,8 @@ if (-not $env:GH_TOKEN) { Remove-Item Env:GH_TOKEN -ErrorAction SilentlyContinue
 $json = & gh issue list --repo $Repo --state open --limit 100 --json number,title,updatedAt,labels,author
 if ($LASTEXITCODE -ne 0) { Write-Log "gh issue list failed ($LASTEXITCODE)"; exit 1 }
 Remove-Item Env:GH_TOKEN -ErrorAction SilentlyContinue
-$issues = @($json | ConvertFrom-Json)
+# Windows PowerShell 5.1 emits a JSON array as ONE object; enumerate it so each issue is its own item.
+$issues = @($json | ConvertFrom-Json | ForEach-Object { $_ })
 
 $todo = @()
 foreach ($i in $issues) {
