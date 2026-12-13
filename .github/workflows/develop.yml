@@ -33,6 +33,13 @@ jobs:
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v7
+        with:
+          # The website images in docs/website-images/ (654 MB) are not needed by any job.
+          sparse-checkout: |
+            /*
+            !/docs/website-images/
+          sparse-checkout-cone-mode: false
+          filter: blob:none
 
       - uses: actions/setup-java@v6
         with:

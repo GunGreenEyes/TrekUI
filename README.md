@@ -317,7 +317,7 @@ core/src/main/assets/ fonts, pictograms, synthesized sounds
 app/src/androidTest/ instrumented Given/When/Then scenarios with screen capture (kotlin/, assets/features/)
 dist/                ./gradlew dist output, one folder per released version (committed)
 assets/              generated screenshots and videos (gitignored; published to GitHub Pages)
-docs/                the guides listed below
+docs/                the guides listed below; docs/website-images/ holds the website and gallery art
 fastlane/metadata/   Play listing text and images, one folder per app
 scripts/             setup, avd + capture (emulator matrix), release, maintenance, BlueStacks
 site/                GitHub Pages product site
@@ -332,6 +332,9 @@ tools/               art, glyph, font and sound-catalogue generators (Python/Nod
 | [TESTING.md](docs/TESTING.md) | unit tests, Robolectric screenshots, instrumented scenarios, emulator matrix |
 | [RELEASE.md](docs/RELEASE.md) | pipelines, ship script, one-time setup, Play tracks, hotfixes |
 | [PLAY_STORE.md](docs/PLAY_STORE.md) | Play Console checklist and declarations |
+| [PLAY_STORE_RELEASE_GUIDE.md](docs/PLAY_STORE_RELEASE_GUIDE.md) | the complete how-to for releasing any app on Google Play (accounts, pricing, testing, listing, foldables) |
+| [STORE_LISTINGS.md](docs/STORE_LISTINGS.md) | every Play text and graphic of the four apps for the current release (generated) |
+| [PLAY_CONSOLE_PROMPT.md](docs/PLAY_CONSOLE_PROMPT.md) | the Claude in Chrome prompt that sets the four apps up in Play Console (generated) |
 | [PLATFORM_UPDATES.md](docs/PLATFORM_UPDATES.md) | supported phones and queued platform upgrades |
 | [MONETIZATION.md](docs/MONETIZATION.md) | pricing decision and launcher market research |
 | [MESSAGES.md](docs/MESSAGES.md) · [KEYBOARD.md](docs/KEYBOARD.md) · [LOCKSCREEN.md](docs/LOCKSCREEN.md) | the companion apps |

@@ -104,30 +104,18 @@ noticeable.
 
 ### Test hooks
 
-None of these hooks do anything in the store build.
-
-- **develop flavor:** long-press the header of the purchase screen to simulate a purchase. Do it
-  again to clear the simulation.
-- **Debug builds:** pass intent extras to the home activity. On a cold start they are read from
-  `getIntent()`. With MainActivity already running, they only work if it calls
-  `setIntent(intent)` in `onNewIntent`.
-
-  ```
-  adb shell am start -n com.mindattic.trekui.dev/com.mindattic.trekui.MainActivity --ez trekui.debug.unlock true
-  adb shell am start -n com.mindattic.trekui.dev/com.mindattic.trekui.MainActivity --ez trekui.debug.unlock false
-  adb shell am start -n com.mindattic.trekui.dev/com.mindattic.trekui.MainActivity --ez trekui.debug.clear_override true
-  adb shell am start -n com.mindattic.trekui.dev/com.mindattic.trekui.MainActivity --ei trekui.debug.trial_seconds 30
-  adb shell am start -n com.mindattic.trekui.dev/com.mindattic.trekui.MainActivity --ez trekui.debug.reset_trial true
-  adb shell am start -n com.mindattic.trekui.dev/com.mindattic.trekui.MainActivity --ez trekui.debug.expire_now true
-  ```
-
-- **Instrumentation tests:** call `Licensing.debugSetUnlocked(ctx, true|false|null)` and
-  `Licensing.debugSetTrialSeconds(ctx, n)` directly.
+The retired design had debug intent extras and develop-flavor shortcuts for the trial and the unlock.
+They were removed with the licensing code in 48.
 
 ## 4. Changing the price
 
 Edit it in Play Console › Monetize › App pricing, for each of the four apps. No app update is needed:
-nothing in the code shows or depends on the price. (The retired design's `PurchaseActivity`, `TrialClock`,
+nothing in the code shows or depends on the price.
+
+**Testers of a paid app.** Google makes closed-test testers buy a paid app. For the 14-day closed test
+(Testers Community), run a temporary **$0 sale** (App pricing > Sales, at most 7 days, all countries) when
+the testers join. Never use "Make your app free", which is permanent. See
+[PLAY_STORE_RELEASE_GUIDE.md](PLAY_STORE_RELEASE_GUIDE.md#5-pricing-and-how-you-get-paid). (The retired design's `PurchaseActivity`, `TrialClock`,
 `TRIAL_SESSION_MINUTES` and `UNLOCK_PRODUCT_ID` were removed in 48.)
 
 ## Sources

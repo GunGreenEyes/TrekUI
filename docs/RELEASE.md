@@ -10,6 +10,11 @@ Two pipelines in `.github/workflows/` build the TrekUI suite: the launcher (`:ap
 | Tests | unit + Robolectric + lint; emulator matrix (quick on PRs, full on `main`) | unit tests (develop and production), full emulator matrix |
 | Output | artifact `TrekUI-develop-debug-apk` (14 days), test reports, captures | one GitHub Release (every app's APK, AAB and mapping, changelog, SHA256SUMS, site-media.zip), Google Play upload of every app, GitHub Pages refresh |
 
+First release of an app, store text and the Play Console walk-through: [STORE_LISTINGS.md](STORE_LISTINGS.md),
+[PLAY_CONSOLE_PROMPT.md](PLAY_CONSOLE_PROMPT.md) (both from `python -I tools/make-play-docs.py <version>`) and the
+general [PLAY_STORE_RELEASE_GUIDE.md](PLAY_STORE_RELEASE_GUIDE.md). Store screenshots of the companion apps:
+`scripts/capture/store-shots.ps1` per emulator, then `python -I scripts/release/fill-store-shots.py`.
+
 Other workflows:
 
 - **`codeql.yml`:** static analysis of the Kotlin code (CodeQL's `java-kotlin` language), run on pushes, PRs and weekly.
