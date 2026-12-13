@@ -93,7 +93,10 @@ jobs:
         env:
           SITE_RELEASE_TAG: ${{ inputs.release-tag }}
           SITE_GFX_URL: ${{ vars.SITE_GFX_URL }}
-        run: node site/build.mjs
+        # The GunGreenEyes mirror publishes only forwarding pages to mindattic.github.io/TrekUI, so the old
+        # addresses (privacy.html in the Play listings among them) keep working.
+        run: |
+          if [ "$GITHUB_REPOSITORY_OWNER" = mindattic ]; then node site/build.mjs; else node site/redirect.mjs; fi
 
       - uses: actions/configure-pages@v6
 

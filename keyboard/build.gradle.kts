@@ -2,18 +2,18 @@
 // The same flavors, signing and suite-permission placeholder as every app (the trekui.android.application
 // convention in build-logic/), so a develop build installs beside the Play build and only talks to develop
 // siblings:
-//   develop    - com.gungreeneyes.trekui.keyboard.dev
-//   production - com.gungreeneyes.trekui.keyboard, the Google Play build
+//   develop    - com.mindattic.trekui.keyboard.dev
+//   production - com.mindattic.trekui.keyboard, the Google Play build
 // The keyboard has no INTERNET permission: nothing typed ever leaves the device (docs/KEYBOARD.md).
 plugins {
     alias(libs.plugins.trekui.android.application)
 }
 
 android {
-    namespace = "com.gungreeneyes.trekui.keyboard"
+    namespace = "com.mindattic.trekui.keyboard"
 
     defaultConfig {
-        applicationId = "com.gungreeneyes.trekui.keyboard"
+        applicationId = "com.mindattic.trekui.keyboard"
     }
 
     productFlavors {

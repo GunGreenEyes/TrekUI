@@ -7,7 +7,7 @@ Inputs
   --crawl    output folder of crawl.py (one sub-folder + catalog.json per site).
   --src      Kotlin source folder(s) holding Sfx.kt and SourceSoundLibrary.kt (they give the ids,
              labels and the original file names). Repeatable; default core/ and app/
-             src/main/kotlin/com/gungreeneyes/trekui. --java is accepted as an alias.
+             src/main/kotlin/com/mindattic/trekui. --java is accepted as an alias.
   --history  _sources/history-docs/SOUND_MANIFEST-5.x.md (local only; gives SHA-256 prefixes of the source originals).
   --out      writes match_report.json (every candidate score) and manifest.json (the app asset).
 

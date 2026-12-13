@@ -31,7 +31,7 @@ Nobody has to remember to check for new releases:
 | AGP, AndroidX, test libraries, GitHub Actions | Dependabot (`.github/dependabot.yml`), weekly | A pull request per group, built and tested by CI |
 | A new stable Android API level (compileSdk/targetSdk) | `.github/workflows/platform-watch.yml`, Mondays | An issue labelled `platform-upgrade` with the upgrade checklist |
 | A new Gradle release | the same workflow | An issue labelled `platform-upgrade` |
-| All of the above, on this machine | `scripts/maintenance/queue-upgrades.ps1`, run weekly by the scheduled task from `register-upgrade-task.ps1` | One ticket per issue or Dependabot PR in the GunGreenEyes ticket database, so the upgrade shows up in the normal work queue |
+| All of the above, on this machine | `scripts/maintenance/queue-upgrades.ps1`, run weekly by the scheduled task from `register-upgrade-task.ps1` | One ticket per issue or Dependabot PR in the workspace ticket database, so the upgrade shows up in the normal work queue |
 
 Each item is queued once; re-running is harmless. To run the watch now: **Actions › Platform watch › Run workflow**, then `scripts/maintenance/queue-upgrades.ps1`.
 

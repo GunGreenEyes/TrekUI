@@ -1,24 +1,24 @@
 <?xml version="1.0" encoding="utf-8"?>
 <baseline version="1.0">
-    <file name="src/main/kotlin/com/gungreeneyes/trekui/CollectiveDraw.kt">
+    <file name="src/main/kotlin/com/mindattic/trekui/CollectiveDraw.kt">
         <error line="75" column="121" source="standard:max-line-length" />
         <error line="115" column="121" source="standard:max-line-length" />
     </file>
-    <file name="src/main/kotlin/com/gungreeneyes/trekui/ConsoleCard.kt">
+    <file name="src/main/kotlin/com/mindattic/trekui/ConsoleCard.kt">
         <error line="26" column="1" source="standard:spacing-between-declarations-with-annotations" />
         <error line="27" column="1" source="standard:spacing-between-declarations-with-annotations" />
         <error line="28" column="1" source="standard:spacing-between-declarations-with-annotations" />
         <error line="29" column="1" source="standard:spacing-between-declarations-with-annotations" />
         <error line="48" column="121" source="standard:max-line-length" />
     </file>
-    <file name="src/main/kotlin/com/gungreeneyes/trekui/ConsoleDialog.kt">
+    <file name="src/main/kotlin/com/mindattic/trekui/ConsoleDialog.kt">
         <error line="49" column="5" source="standard:spacing-between-declarations-with-comments" />
         <error line="51" column="5" source="standard:spacing-between-declarations-with-comments" />
         <error line="53" column="5" source="standard:spacing-between-declarations-with-comments" />
         <error line="111" column="121" source="standard:max-line-length" />
         <error line="194" column="121" source="standard:max-line-length" />
     </file>
-    <file name="src/main/kotlin/com/gungreeneyes/trekui/ConsoleFrame.kt">
+    <file name="src/main/kotlin/com/mindattic/trekui/ConsoleFrame.kt">
         <error line="43" column="1" source="standard:spacing-between-declarations-with-annotations" />
         <error line="43" column="5" source="standard:spacing-between-declarations-with-comments" />
         <error line="45" column="1" source="standard:spacing-between-declarations-with-annotations" />
@@ -45,7 +45,7 @@
         <error line="522" column="9" source="standard:spacing-between-declarations-with-comments" />
         <error line="524" column="9" source="standard:spacing-between-declarations-with-comments" />
     </file>
-    <file name="src/main/kotlin/com/gungreeneyes/trekui/Era.kt">
+    <file name="src/main/kotlin/com/mindattic/trekui/Era.kt">
         <error line="74" column="5" source="standard:spacing-between-declarations-with-comments" />
         <error line="80" column="5" source="standard:spacing-between-declarations-with-comments" />
         <error line="83" column="5" source="standard:spacing-between-declarations-with-comments" />
@@ -67,12 +67,12 @@
         <error line="247" column="62" source="standard:statement-wrapping" />
         <error line="247" column="79" source="standard:statement-wrapping" />
     </file>
-    <file name="src/main/kotlin/com/gungreeneyes/trekui/EraDraw.kt">
+    <file name="src/main/kotlin/com/mindattic/trekui/EraDraw.kt">
         <error line="43" column="5" source="standard:spacing-between-declarations-with-comments" />
         <error line="45" column="5" source="standard:spacing-between-declarations-with-comments" />
         <error line="513" column="121" source="standard:max-line-length" />
     </file>
-    <file name="src/main/kotlin/com/gungreeneyes/trekui/ImperialDraw.kt">
+    <file name="src/main/kotlin/com/mindattic/trekui/ImperialDraw.kt">
         <error line="26" column="9" source="standard:property-naming" />
         <error line="27" column="1" source="standard:spacing-between-declarations-with-annotations" />
         <error line="28" column="9" source="standard:property-naming" />
@@ -82,7 +82,7 @@
         <error line="32" column="9" source="standard:property-naming" />
         <error line="113" column="121" source="standard:max-line-length" />
     </file>
-    <file name="src/main/kotlin/com/gungreeneyes/trekui/Palette.kt">
+    <file name="src/main/kotlin/com/mindattic/trekui/Palette.kt">
         <error line="28" column="1" source="standard:spacing-between-declarations-with-annotations" />
         <error line="28" column="5" source="standard:spacing-between-declarations-with-comments" />
         <error line="30" column="1" source="standard:spacing-between-declarations-with-annotations" />
@@ -109,7 +109,7 @@
         <error line="91" column="1" source="standard:spacing-between-declarations-with-annotations" />
         <error line="91" column="9" source="standard:spacing-between-declarations-with-comments" />
     </file>
-    <file name="src/main/kotlin/com/gungreeneyes/trekui/ScreenMetrics.kt">
+    <file name="src/main/kotlin/com/mindattic/trekui/ScreenMetrics.kt">
         <error line="45" column="1" source="standard:spacing-between-declarations-with-annotations" />
         <error line="46" column="1" source="standard:spacing-between-declarations-with-annotations" />
         <error line="46" column="5" source="standard:spacing-between-declarations-with-comments" />
@@ -118,10 +118,10 @@
         <error line="50" column="1" source="standard:spacing-between-declarations-with-annotations" />
         <error line="50" column="5" source="standard:spacing-between-declarations-with-comments" />
     </file>
-    <file name="src/main/kotlin/com/gungreeneyes/trekui/SegBar.kt">
+    <file name="src/main/kotlin/com/mindattic/trekui/SegBar.kt">
         <error line="17" column="121" source="standard:max-line-length" />
     </file>
-    <file name="src/main/kotlin/com/gungreeneyes/trekui/Sfx.kt">
+    <file name="src/main/kotlin/com/mindattic/trekui/Sfx.kt">
         <error line="79" column="5" source="standard:spacing-between-declarations-with-comments" />
         <error line="86" column="22" source="standard:property-wrapping" />
         <error line="86" column="121" source="standard:max-line-length" />
@@ -194,7 +194,7 @@
         <error line="692" column="121" source="standard:max-line-length" />
         <error line="765" column="121" source="standard:max-line-length" />
     </file>
-    <file name="src/main/kotlin/com/gungreeneyes/trekui/Skin.kt">
+    <file name="src/main/kotlin/com/mindattic/trekui/Skin.kt">
         <error line="50" column="5" source="standard:spacing-between-declarations-with-comments" />
         <error line="53" column="5" source="standard:spacing-between-declarations-with-comments" />
         <error line="69" column="36" source="standard:property-wrapping" />
@@ -216,19 +216,19 @@
         <error line="676" column="121" source="standard:max-line-length" />
         <error line="679" column="121" source="standard:max-line-length" />
     </file>
-    <file name="src/main/kotlin/com/gungreeneyes/trekui/SoundCache.kt">
+    <file name="src/main/kotlin/com/mindattic/trekui/SoundCache.kt">
         <error line="27" column="5" source="standard:spacing-between-declarations-with-comments" />
         <error line="84" column="121" source="standard:max-line-length" />
     </file>
-    <file name="src/main/kotlin/com/gungreeneyes/trekui/SoundCatalog.kt">
+    <file name="src/main/kotlin/com/mindattic/trekui/SoundCatalog.kt">
         <error line="3" column="1" source="standard:import-ordering" />
     </file>
-    <file name="src/main/kotlin/com/gungreeneyes/trekui/SoundDecoder.kt">
+    <file name="src/main/kotlin/com/mindattic/trekui/SoundDecoder.kt">
         <error line="24" column="5" source="standard:spacing-between-declarations-with-comments" />
         <error line="63" column="121" source="standard:max-line-length" />
         <error line="112" column="121" source="standard:max-line-length" />
     </file>
-    <file name="src/main/kotlin/com/gungreeneyes/trekui/SoundDownloader.kt">
+    <file name="src/main/kotlin/com/mindattic/trekui/SoundDownloader.kt">
         <error line="37" column="1" source="standard:spacing-between-declarations-with-annotations" />
         <error line="38" column="1" source="standard:spacing-between-declarations-with-annotations" />
         <error line="39" column="1" source="standard:spacing-between-declarations-with-annotations" />
@@ -240,7 +240,7 @@
         <error line="129" column="121" source="standard:max-line-length" />
         <error line="166" column="121" source="standard:max-line-length" />
     </file>
-    <file name="src/main/kotlin/com/gungreeneyes/trekui/SoundImporter.kt">
+    <file name="src/main/kotlin/com/mindattic/trekui/SoundImporter.kt">
         <error line="37" column="1" source="standard:spacing-between-declarations-with-annotations" />
         <error line="38" column="1" source="standard:spacing-between-declarations-with-annotations" />
         <error line="39" column="1" source="standard:spacing-between-declarations-with-annotations" />
@@ -250,14 +250,14 @@
         <error line="66" column="121" source="standard:max-line-length" />
         <error line="383" column="121" source="standard:max-line-length" />
     </file>
-    <file name="src/main/kotlin/com/gungreeneyes/trekui/SoundLibrary.kt">
+    <file name="src/main/kotlin/com/mindattic/trekui/SoundLibrary.kt">
         <error line="3" column="1" source="standard:import-ordering" />
     </file>
-    <file name="src/main/kotlin/com/gungreeneyes/trekui/SoundProcessor.kt">
+    <file name="src/main/kotlin/com/mindattic/trekui/SoundProcessor.kt">
         <error line="129" column="121" source="standard:max-line-length" />
         <error line="146" column="121" source="standard:max-line-length" />
     </file>
-    <file name="src/main/kotlin/com/gungreeneyes/trekui/SourceSoundLibrary.kt">
+    <file name="src/main/kotlin/com/mindattic/trekui/SourceSoundLibrary.kt">
         <error line="16" column="121" source="standard:max-line-length" />
         <error line="17" column="121" source="standard:max-line-length" />
         <error line="18" column="121" source="standard:max-line-length" />
@@ -357,13 +357,13 @@
         <error line="383" column="121" source="standard:max-line-length" />
         <error line="385" column="121" source="standard:max-line-length" />
     </file>
-    <file name="src/main/kotlin/com/gungreeneyes/trekui/Starfield.kt">
+    <file name="src/main/kotlin/com/mindattic/trekui/Starfield.kt">
         <error line="69" column="9" source="standard:spacing-between-declarations-with-comments" />
     </file>
-    <file name="src/main/kotlin/com/gungreeneyes/trekui/TrekPrefs.kt">
+    <file name="src/main/kotlin/com/mindattic/trekui/TrekPrefs.kt">
         <error line="129" column="9" source="standard:spacing-between-declarations-with-comments" />
     </file>
-    <file name="src/main/kotlin/com/gungreeneyes/trekui/Ui.kt">
+    <file name="src/main/kotlin/com/mindattic/trekui/Ui.kt">
         <error line="82" column="5" source="standard:spacing-between-declarations-with-comments" />
         <error line="84" column="5" source="standard:spacing-between-declarations-with-comments" />
         <error line="86" column="5" source="standard:spacing-between-declarations-with-comments" />

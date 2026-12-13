@@ -94,7 +94,7 @@
             android:permission="${trekuiSuitePermission}"
             android:theme="@android:style/Theme.Translucent.NoTitleBar">
             <intent-filter>
-                <action android:name="com.gungreeneyes.trekui.action.REQUEST_SMS_ROLE" />
+                <action android:name="com.mindattic.trekui.action.REQUEST_SMS_ROLE" />
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
         </activity>
@@ -150,7 +150,7 @@
         <!-- Suite provider: tells sibling TrekUI apps (same signing key only) whether this copy is unlocked
              and which interface / sub-theme it shows. -->
         <provider
-            android:name="com.gungreeneyes.trekui.core.SuiteProvider"
+            android:name="com.mindattic.trekui.core.SuiteProvider"
             android:authorities="${applicationId}.suite"
             android:exported="true"
             android:readPermission="${trekuiSuitePermission}"

@@ -31,7 +31,7 @@ class AndroidApplicationConventionPlugin : Plugin<Project> {
                     targetSdk = TrekUiSdk.TARGET
                     versionCode = version.getProperty("versionCode").toInt()
                     versionName = version.getProperty("versionName")
-                    manifestPlaceholders["trekuiSuitePermission"] = "com.gungreeneyes.trekui.permission.SUITE"
+                    manifestPlaceholders["trekuiSuitePermission"] = "com.mindattic.trekui.permission.SUITE"
                 }
 
                 flavorDimensions += "channel"
@@ -39,7 +39,7 @@ class AndroidApplicationConventionPlugin : Plugin<Project> {
                     dimension = "channel"
                     applicationIdSuffix = ".dev"
                     versionNameSuffix = "-dev"
-                    manifestPlaceholders["trekuiSuitePermission"] = "com.gungreeneyes.trekui.dev.permission.SUITE"
+                    manifestPlaceholders["trekuiSuitePermission"] = "com.mindattic.trekui.dev.permission.SUITE"
                 }
                 productFlavors.create("production").apply {
                     dimension = "channel"

@@ -23,8 +23,11 @@ concurrency:
 permissions:
   contents: read
 
+# Runs only in the home repository (mindattic/TrekUI). github.com/GunGreenEyes/TrekUI is a mirror: there
+# every job is skipped (and the jobs that need these are skipped with them).
 jobs:
   build:
+    if: github.repository_owner == 'mindattic'
     name: Build, unit tests, lint
     runs-on: ubuntu-latest
     timeout-minutes: 45

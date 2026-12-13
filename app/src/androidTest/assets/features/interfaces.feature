@@ -1,4 +1,4 @@
-# Instrumented by com.gungreeneyes.trekui.InterfaceScenarios (one run per interface).
+# Instrumented by com.mindattic.trekui.InterfaceScenarios (one run per interface).
 Feature: Every interface renders and fits the screen
   The launcher ships three console factions (COMMAND, IMPERIAL, COLLECTIVE), their alternative
   layouts (COMMAND reveal, IMPERIAL reveal, COLLECTIVE hub) and the CLASSIC CONSOLE and

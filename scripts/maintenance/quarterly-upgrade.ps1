@@ -32,7 +32,7 @@
 [CmdletBinding()]
 param(
     [string[]]$RepoDirs = @(),
-    [string]$TicketsRoot = 'D:/Projects/GunGreenEyes',
+    [string]$TicketsRoot = (Resolve-Path (Join-Path $PSScriptRoot '../../..')).Path,  # the workspace holding this repo
     [string]$Account = '',          # orchestrator login for the CLI; empty = the Auto login
     [switch]$DryRun,
     [switch]$Seed,
@@ -190,7 +190,7 @@ foreach ($dir in $RepoDirs) {
     if (Get-Command gh -ErrorAction SilentlyContinue) {
         # Windows PowerShell 5.1 + 'Stop' turns a native command's redirected stderr into a terminating error.
         $eap = $ErrorActionPreference; $ErrorActionPreference = 'Continue'
-        try { $archived = gh repo view "GunGreenEyes/$name" --json isArchived --jq .isArchived 2>$null }
+        try { $archived = gh repo view "mindattic/$name" --json isArchived --jq .isArchived 2>$null }
         finally { $ErrorActionPreference = $eap }
         if ($LASTEXITCODE -ne 0) { $archived = $null }
         if ($archived -eq 'true') { Write-Host "${name}: archived on GitHub, skipped"; continue }

@@ -1,4 +1,4 @@
-# Instrumented by com.gungreeneyes.trekui.HomeScenarios (app/src/androidTest).
+# Instrumented by com.mindattic.trekui.HomeScenarios (app/src/androidTest).
 Feature: The launcher replaces the home screen
   As a phone or tablet owner
   I want TrekUI to be my home screen

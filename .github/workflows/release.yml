@@ -1,10 +1,10 @@
 # Release pipeline for the whole TrekUI suite (manual: scripts/release/ship.*, or Actions › Release ›
 # Run workflow, also from the GitHub mobile app). One run builds, signs and uploads all four apps with one
 # shared versionCode/versionName from version.properties:
-#   launcher (:app)  com.gungreeneyes.trekui              TrekUI-<ver>.apk / .aab
-#   messages         com.gungreeneyes.trekui.messages     TrekUI-Messages-<ver>.apk / .aab
-#   keyboard         com.gungreeneyes.trekui.keyboard     TrekUI-Keyboard-<ver>.apk / .aab
-#   lockscreen       com.gungreeneyes.trekui.lockscreen   TrekUI-LockScreen-<ver>.apk / .aab
+#   launcher (:app)  com.mindattic.trekui.launcher     TrekUI-<ver>.apk / .aab
+#   messages         com.mindattic.trekui.messages     TrekUI-Messages-<ver>.apk / .aab
+#   keyboard         com.mindattic.trekui.keyboard     TrekUI-Keyboard-<ver>.apk / .aab
+#   lockscreen       com.mindattic.trekui.lockscreen   TrekUI-LockScreen-<ver>.apk / .aab
 #
 #   prepare   - optional bump to the next whole-number version on the runner (input `bump`: none|next),
 #               for phone-only releases
@@ -64,8 +64,11 @@ concurrency:
 permissions:
   contents: read
 
+# Runs only in the home repository (mindattic/TrekUI). github.com/GunGreenEyes/TrekUI is a mirror: there
+# every job is skipped (and the jobs that need these are skipped with them).
 jobs:
   prepare:
+    if: github.repository_owner == 'mindattic'
     name: Version
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -321,10 +324,10 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { app: launcher, prefix: TrekUI, package: com.gungreeneyes.trekui }
-          - { app: messages, prefix: TrekUI-Messages, package: com.gungreeneyes.trekui.messages }
-          - { app: keyboard, prefix: TrekUI-Keyboard, package: com.gungreeneyes.trekui.keyboard }
-          - { app: lockscreen, prefix: TrekUI-LockScreen, package: com.gungreeneyes.trekui.lockscreen }
+          - { app: launcher, prefix: TrekUI, package: com.mindattic.trekui.launcher }
+          - { app: messages, prefix: TrekUI-Messages, package: com.mindattic.trekui.messages }
+          - { app: keyboard, prefix: TrekUI-Keyboard, package: com.mindattic.trekui.keyboard }
+          - { app: lockscreen, prefix: TrekUI-LockScreen, package: com.mindattic.trekui.lockscreen }
     steps:
       - uses: actions/download-artifact@v8
         with:
@@ -383,10 +386,10 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { app: launcher, package: com.gungreeneyes.trekui }
-          - { app: messages, package: com.gungreeneyes.trekui.messages }
-          - { app: keyboard, package: com.gungreeneyes.trekui.keyboard }
-          - { app: lockscreen, package: com.gungreeneyes.trekui.lockscreen }
+          - { app: launcher, package: com.mindattic.trekui.launcher }
+          - { app: messages, package: com.mindattic.trekui.messages }
+          - { app: keyboard, package: com.mindattic.trekui.keyboard }
+          - { app: lockscreen, package: com.mindattic.trekui.lockscreen }
     steps:
       - uses: actions/checkout@v7
         with:

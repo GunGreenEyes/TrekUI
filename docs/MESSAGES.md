@@ -1,7 +1,7 @@
 # TrekUI Messages
 
-`:messages` is a complete default SMS/MMS app (`com.gungreeneyes.trekui.messages`, develop flavor
-`com.gungreeneyes.trekui.messages.dev`) drawn in the TrekUI interfaces. It depends on `:core` for the look
+`:messages` is a complete default SMS/MMS app (`com.mindattic.trekui.messages`, develop flavor
+`com.mindattic.trekui.messages.dev`) drawn in the TrekUI interfaces. It depends on `:core` for the look
 (console frame, cells, dialogs, fonts, sounds) and the suite contract, and works with or without
 the launcher installed.
 
@@ -55,7 +55,7 @@ Android only offers the SMS role to an app that declares all of these (see the m
 
 MMS PDUs reach the platform MMS service through `MmsFileProvider` (not exported, per-call URI grants).
 
-## Code map (`messages/src/main/kotlin/com/gungreeneyes/trekui/messages/`)
+## Code map (`messages/src/main/kotlin/com/mindattic/trekui/messages/`)
 
 | Class | Role |
 |---|---|
@@ -67,7 +67,7 @@ MMS PDUs reach the platform MMS service through `MmsFileProvider` (not exported,
 | `Blocking`, `Sims`, `SmsRole`, `Contacts`, `Images`, `MessagesSettings` | Block list, dual SIM, role, names, images, settings |
 | `BaseScreen`, `ConversationListActivity`, `ThreadActivity`, `BlockedActivity`, `ConversationRowView`, `BubbleView` | Canvas-drawn UI |
 | `MessagesTheme` | Follows the launcher's interface/sub-theme |
-| `com.gungreeneyes.trekui.MessagesLook` | `internal object` facade over `:core`'s look classes (Ui, Skin, Palette, ConsoleFrame, ConsoleDialog) |
+| `com.mindattic.trekui.MessagesLook` | `internal object` facade over `:core`'s look classes (Ui, Skin, Palette, ConsoleFrame, ConsoleDialog) |
 
 ## Known limits / follow-ups
 

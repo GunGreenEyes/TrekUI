@@ -40,8 +40,8 @@ SYNTH_DIRS = ["core/src/main/assets/sounds/synth", "app/src/main/assets/sounds/s
 OWNED_DIR = "tools/sounds/owned"
 BUNDLED_MANIFESTS = ["core/src/main/assets/sounds/manifest.json", "app/src/main/assets/sounds/manifest.json"]
 CORE_CONFIGS = [
-    "core/src/main/kotlin/com/gungreeneyes/trekui/core/CoreConfig.kt",
-    "core/src/main/java/com/gungreeneyes/trekui/core/CoreConfig.java",
+    "core/src/main/kotlin/com/mindattic/trekui/core/CoreConfig.kt",
+    "core/src/main/java/com/mindattic/trekui/core/CoreConfig.java",
 ]
 REMOTE_DIR = "/mindattic.com/gungreeneyes/trekui/sfx"
 FTP_JSON = os.path.join(os.environ.get("APPDATA", ""), "MindAttic", "Ftp", "ftp.json")

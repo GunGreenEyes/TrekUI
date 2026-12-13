@@ -16,7 +16,7 @@ set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 cd "$ROOT"
-REPO="GunGreenEyes/TrekUI"
+REPO="mindattic/TrekUI"
 ALIAS="trekui-upload"
 STORE="signing/trekui-upload.jks"
 

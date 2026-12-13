@@ -43,8 +43,8 @@ $serial = "emulator-$Port"
 $exe = if ($IsLinux -or $IsMacOS) { '' } else { '.exe' }
 $adb = Join-Path $SdkRoot "platform-tools/adb$exe"
 $emulator = Join-Path $SdkRoot "emulator/emulator$exe"
-$appPkg = 'com.gungreeneyes.trekui.dev'
-$testPkg = 'com.gungreeneyes.trekui.dev.test'
+$appPkg = 'com.mindattic.trekui.launcher.dev'
+$testPkg = 'com.mindattic.trekui.launcher.dev.test'
 $runner = "$testPkg/androidx.test.runner.AndroidJUnitRunner"
 
 New-Item -ItemType Directory -Force $OutDir | Out-Null
@@ -189,7 +189,7 @@ try {
         $slices += ,@('-e', 'tests_regex', $TestFilter)
     } else {
         foreach ($cls in @('HomeScenarios', 'SettingsScenarios', 'RotationScenarios')) {
-            $slices += ,@('-e', 'class', "com.gungreeneyes.trekui.$cls")
+            $slices += ,@('-e', 'class', "com.mindattic.trekui.$cls")
         }
         foreach ($iface in @('COMMAND', 'COMMAND_REVEAL', 'IMPERIAL', 'IMPERIAL_REVEAL', 'COLLECTIVE', 'COLLECTIVE_HUB',
                              'CLASSIC_CONSOLE', 'NEXT_CONSOLE')) {

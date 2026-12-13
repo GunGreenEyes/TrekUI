@@ -2,17 +2,17 @@
 // The same flavors, signing and suite-permission placeholder as every app (the trekui.android.application
 // convention in build-logic/), so a develop build installs beside the Play build and only talks to develop
 // siblings:
-//   develop    - com.gungreeneyes.trekui.messages.dev
-//   production - com.gungreeneyes.trekui.messages, the Google Play build
+//   develop    - com.mindattic.trekui.messages.dev
+//   production - com.mindattic.trekui.messages, the Google Play build
 plugins {
     alias(libs.plugins.trekui.android.application)
 }
 
 android {
-    namespace = "com.gungreeneyes.trekui.messages"
+    namespace = "com.mindattic.trekui.messages"
 
     defaultConfig {
-        applicationId = "com.gungreeneyes.trekui.messages"
+        applicationId = "com.mindattic.trekui.messages"
     }
 
     productFlavors {

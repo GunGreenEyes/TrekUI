@@ -58,7 +58,7 @@ product. The design above follows the general disclosure and non-interference ru
 
 ## 3. Retired design (releases 45-47)
 
-Package `com.gungreeneyes.trekui.licensing`:
+Package `com.mindattic.trekui.licensing`:
 
 | Class | Role |
 |---|---|
@@ -113,12 +113,12 @@ None of these hooks do anything in the store build.
   `setIntent(intent)` in `onNewIntent`.
 
   ```
-  adb shell am start -n com.gungreeneyes.trekui.dev/com.gungreeneyes.trekui.MainActivity --ez trekui.debug.unlock true
-  adb shell am start -n com.gungreeneyes.trekui.dev/com.gungreeneyes.trekui.MainActivity --ez trekui.debug.unlock false
-  adb shell am start -n com.gungreeneyes.trekui.dev/com.gungreeneyes.trekui.MainActivity --ez trekui.debug.clear_override true
-  adb shell am start -n com.gungreeneyes.trekui.dev/com.gungreeneyes.trekui.MainActivity --ei trekui.debug.trial_seconds 30
-  adb shell am start -n com.gungreeneyes.trekui.dev/com.gungreeneyes.trekui.MainActivity --ez trekui.debug.reset_trial true
-  adb shell am start -n com.gungreeneyes.trekui.dev/com.gungreeneyes.trekui.MainActivity --ez trekui.debug.expire_now true
+  adb shell am start -n com.mindattic.trekui.dev/com.mindattic.trekui.MainActivity --ez trekui.debug.unlock true
+  adb shell am start -n com.mindattic.trekui.dev/com.mindattic.trekui.MainActivity --ez trekui.debug.unlock false
+  adb shell am start -n com.mindattic.trekui.dev/com.mindattic.trekui.MainActivity --ez trekui.debug.clear_override true
+  adb shell am start -n com.mindattic.trekui.dev/com.mindattic.trekui.MainActivity --ei trekui.debug.trial_seconds 30
+  adb shell am start -n com.mindattic.trekui.dev/com.mindattic.trekui.MainActivity --ez trekui.debug.reset_trial true
+  adb shell am start -n com.mindattic.trekui.dev/com.mindattic.trekui.MainActivity --ez trekui.debug.expire_now true
   ```
 
 - **Instrumentation tests:** call `Licensing.debugSetUnlocked(ctx, true|false|null)` and

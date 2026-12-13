@@ -17,7 +17,7 @@ mirrored here (it builds {taps, synth_<fam>_<part>, ...} from its local `parts` 
 import os
 import re
 
-DEFAULT_PKG = os.path.join('src', 'main', 'kotlin', 'com', 'gungreeneyes', 'trekui')
+DEFAULT_PKG = os.path.join('src', 'main', 'kotlin', 'com', 'mindattic', 'trekui')
 
 
 def default_src_dirs(repo):

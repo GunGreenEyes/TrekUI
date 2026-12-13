@@ -42,9 +42,9 @@ const CACHE = path.join(SITE, ".cache");
 // SITE_ASSETS=<dir> builds from another media folder (e.g. a downloaded site-media.zip).
 const ASSETS = process.env.SITE_ASSETS ? path.resolve(process.env.SITE_ASSETS) : path.join(ROOT, "assets");
 
-const REPO = "GunGreenEyes/TrekUI";
+const REPO = "mindattic/TrekUI";
 const REPO_URL = `https://github.com/${REPO}`;
-const PACKAGE = "com.gungreeneyes.trekui";
+const PACKAGE = "com.mindattic.trekui.launcher";
 const PLAY_URL = `https://play.google.com/store/apps/details?id=${PACKAGE}`;
 const RELEASES_URL = `${REPO_URL}/releases/latest`;
 
@@ -568,6 +568,8 @@ ${body}
         ${themePicker()}
         <p class="disclaimer">TrekUI Launcher is an independent, original interface for Android.
         The Play build ships no third-party recordings or artwork.
+        Created by <a href="https://github.com/GunGreenEyes">GunGreenEyes</a>; developed and published with them by
+        <a href="https://github.com/mindattic">MindAttic LLC</a>.
         <a href="${REPO_URL}">Source on GitHub</a> · <a href="privacy.html">Privacy policy</a></p>
       </div>
       <div class="bar" aria-hidden="true"><span class="grow"></span><span class="seg-a"></span><span class="seg-b"></span><span class="cap"></span></div>

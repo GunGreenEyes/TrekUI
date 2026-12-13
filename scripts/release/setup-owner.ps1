@@ -21,7 +21,7 @@
 [CmdletBinding()]
 param(
     [string]$ServiceAccountJson,
-    [string]$Repo = 'GunGreenEyes/TrekUI'
+    [string]$Repo = 'mindattic/TrekUI'
 )
 $ErrorActionPreference = 'Stop'
 $Root = (Resolve-Path (Join-Path $PSScriptRoot '..\..')).Path
@@ -72,7 +72,7 @@ try { gh api "repos/$Repo/pages" 2>$null | Out-Null; $pagesExists = ($LASTEXITCO
 finally { $ErrorActionPreference = $eap }
 if ($pagesExists) { gh api -X PUT "repos/$Repo/pages" -f build_type=workflow | Out-Null }
 else { gh api -X POST "repos/$Repo/pages" -f build_type=workflow | Out-Null }
-Done "https://gungreeneyes.github.io/TrekUI/ (published by the Pages workflow on the next release)"
+Done "https://mindattic.github.io/TrekUI/ (published by the Pages workflow on the next release)"
 
 Step 'Weekly upgrade queue'
 & (Join-Path $Root 'scripts\maintenance\register-upgrade-task.ps1')
@@ -87,7 +87,7 @@ Step 'Play Console (only you can do these; answers are in docs/PLAY_STORE.md)'
    2. Run a trademark search for "TrekUI" before the first upload; package names can never change afterwards.
    3. Setup > API access: create a service account, grant it Release + store-listing rights on all four apps,
       download its JSON key, then:  .\scripts\release\setup-owner.ps1 -ServiceAccountJson <that file>
-   4. For EACH app (com.gungreeneyes.trekui, .messages, .keyboard, .lockscreen):
+   4. For EACH app (com.mindattic.trekui, .messages, .keyboard, .lockscreen):
         a. Create app: Paid (a Free app can never become paid), English (US).
         b. First build (once, for all four):  .\scripts\release\ship.ps1 -NoPlay   (check first with -DryRun).
            Download each AAB from the GitHub Release it creates and upload it by hand under

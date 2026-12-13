@@ -33,8 +33,8 @@ $ErrorActionPreference = 'Continue'
 $repo = Split-Path $PSScriptRoot -Parent
 if (-not $OutDir) { $OutDir = Join-Path $repo 'assets\bluestacks' }
 if (-not $Apk) { $Apk = Join-Path $repo 'app\build\outputs\apk\develop\debug\app-develop-debug.apk' }
-$pkg = 'com.gungreeneyes.trekui.dev'
-$activity = "$pkg/com.gungreeneyes.trekui.MainActivity"
+$pkg = 'com.mindattic.trekui.launcher.dev'
+$activity = "$pkg/com.mindattic.trekui.MainActivity"
 
 # Prefer the SDK's adb: BlueStacks' older HD-Adb restarts the shared adb server (port 5037) and
 # disconnects every running emulator; any adb can talk to BlueStacks over 127.0.0.1:<port>.

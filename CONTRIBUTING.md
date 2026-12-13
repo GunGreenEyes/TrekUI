@@ -5,7 +5,7 @@ Thanks for helping with TrekUI, the Kotlin edition of the TrekUI suite (see [REA
 ## Getting set up
 
 ```sh
-git clone https://github.com/GunGreenEyes/TrekUI && cd TrekUI
+git clone https://github.com/mindattic/TrekUI && cd TrekUI
 powershell -ExecutionPolicy Bypass -File scripts\setup.ps1     # Windows
 bash scripts/setup.sh                                         # macOS / Linux / Termux
 ```
@@ -43,7 +43,7 @@ GitHub issues are welcome too. The maintainer turns them into tickets.
 
 ## Tests
 
-- **Unit tests.** Every logic change needs one. Add or extend `<module>/src/test/kotlin/com/gungreeneyes/trekui/…/<Class>Test.kt` (for the launcher, `app/src/test/kotlin/com/gungreeneyes/trekui/`). Put decision logic in pure functions so it can be tested on the JVM.
+- **Unit tests.** Every logic change needs one. Add or extend `<module>/src/test/kotlin/com/mindattic/trekui/…/<Class>Test.kt` (for the launcher, `app/src/test/kotlin/com/mindattic/trekui/`). Put decision logic in pure functions so it can be tested on the JVM.
 - **UI behaviour.** Add a Given/When/Then scenario to `app/src/androidTest/assets/features/*.feature` and its matching `*Scenarios` test in `app/src/androidTest/kotlin/`.
 - **Media.** Generated screenshots and videos go to the root `assets/` folder, which is gitignored, and never to `app/src/main/assets/`.
 - **Before you open a PR**, run:

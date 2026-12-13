@@ -1,18 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <baseline version="1.0">
-    <file name="src/main/kotlin/com/gungreeneyes/trekui/messages/BaseScreen.kt">
+    <file name="src/main/kotlin/com/mindattic/trekui/messages/BaseScreen.kt">
         <error line="132" column="121" source="standard:max-line-length" />
     </file>
-    <file name="src/main/kotlin/com/gungreeneyes/trekui/messages/BlockedActivity.kt">
+    <file name="src/main/kotlin/com/mindattic/trekui/messages/BlockedActivity.kt">
         <error line="70" column="121" source="standard:max-line-length" />
     </file>
-    <file name="src/main/kotlin/com/gungreeneyes/trekui/messages/BubbleView.kt">
+    <file name="src/main/kotlin/com/mindattic/trekui/messages/BubbleView.kt">
         <error line="165" column="121" source="standard:max-line-length" />
     </file>
-    <file name="src/main/kotlin/com/gungreeneyes/trekui/messages/Contacts.kt">
+    <file name="src/main/kotlin/com/mindattic/trekui/messages/Contacts.kt">
         <error line="44" column="121" source="standard:max-line-length" />
     </file>
-    <file name="src/main/kotlin/com/gungreeneyes/trekui/messages/ConversationListActivity.kt">
+    <file name="src/main/kotlin/com/mindattic/trekui/messages/ConversationListActivity.kt">
         <error line="43" column="30" source="standard:property-wrapping" />
         <error line="43" column="120" source="standard:max-line-length" />
         <error line="139" column="121" source="standard:max-line-length" />
@@ -22,24 +22,24 @@
         <error line="198" column="121" source="standard:max-line-length" />
         <error line="260" column="121" source="standard:max-line-length" />
     </file>
-    <file name="src/main/kotlin/com/gungreeneyes/trekui/messages/ConversationRowView.kt">
+    <file name="src/main/kotlin/com/mindattic/trekui/messages/ConversationRowView.kt">
         <error line="103" column="121" source="standard:max-line-length" />
     </file>
-    <file name="src/main/kotlin/com/gungreeneyes/trekui/messages/Images.kt">
+    <file name="src/main/kotlin/com/mindattic/trekui/messages/Images.kt">
         <error line="59" column="68" source="standard:statement-wrapping" />
         <error line="59" column="113" source="standard:statement-wrapping" />
         <error line="59" column="119" source="standard:statement-wrapping" />
         <error line="59" column="121" source="standard:max-line-length" />
     </file>
-    <file name="src/main/kotlin/com/gungreeneyes/trekui/messages/MessageStore.kt">
+    <file name="src/main/kotlin/com/mindattic/trekui/messages/MessageStore.kt">
         <error line="163" column="121" source="standard:max-line-length" />
     </file>
-    <file name="src/main/kotlin/com/gungreeneyes/trekui/messages/MmsStore.kt">
+    <file name="src/main/kotlin/com/mindattic/trekui/messages/MmsStore.kt">
         <error line="49" column="121" source="standard:max-line-length" />
         <error line="66" column="121" source="standard:max-line-length" />
         <error line="133" column="121" source="standard:max-line-length" />
     </file>
-    <file name="src/main/kotlin/com/gungreeneyes/trekui/messages/Notifier.kt">
+    <file name="src/main/kotlin/com/mindattic/trekui/messages/Notifier.kt">
         <error line="50" column="18" source="standard:property-wrapping" />
         <error line="50" column="121" source="standard:max-line-length" />
         <error line="54" column="121" source="standard:max-line-length" />
@@ -47,10 +47,10 @@
         <error line="117" column="121" source="standard:max-line-length" />
         <error line="183" column="121" source="standard:max-line-length" />
     </file>
-    <file name="src/main/kotlin/com/gungreeneyes/trekui/messages/SmsSender.kt">
+    <file name="src/main/kotlin/com/mindattic/trekui/messages/SmsSender.kt">
         <error line="58" column="121" source="standard:max-line-length" />
     </file>
-    <file name="src/main/kotlin/com/gungreeneyes/trekui/messages/ThreadActivity.kt">
+    <file name="src/main/kotlin/com/mindattic/trekui/messages/ThreadActivity.kt">
         <error line="181" column="121" source="standard:max-line-length" />
         <error line="233" column="121" source="standard:max-line-length" />
         <error line="252" column="120" source="standard:max-line-length" />
@@ -61,16 +61,16 @@
         <error line="464" column="120" source="standard:max-line-length" />
         <error line="587" column="121" source="standard:max-line-length" />
     </file>
-    <file name="src/main/kotlin/com/gungreeneyes/trekui/messages/mms/MmsBuilder.kt">
+    <file name="src/main/kotlin/com/mindattic/trekui/messages/mms/MmsBuilder.kt">
         <error line="62" column="121" source="standard:max-line-length" />
     </file>
-    <file name="src/main/kotlin/com/gungreeneyes/trekui/messages/mms/MmsPart.kt">
+    <file name="src/main/kotlin/com/mindattic/trekui/messages/mms/MmsPart.kt">
         <error line="38" column="121" source="standard:max-line-length" />
     </file>
-    <file name="src/main/kotlin/com/gungreeneyes/trekui/messages/mms/PduCodec.kt">
+    <file name="src/main/kotlin/com/mindattic/trekui/messages/mms/PduCodec.kt">
         <error line="248" column="121" source="standard:max-line-length" />
     </file>
-    <file name="src/test/kotlin/com/gungreeneyes/trekui/messages/data/ThreadGrouperTest.kt">
+    <file name="src/test/kotlin/com/mindattic/trekui/messages/data/ThreadGrouperTest.kt">
         <error line="64" column="121" source="standard:max-line-length" />
     </file>
 </baseline>

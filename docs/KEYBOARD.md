@@ -1,7 +1,7 @@
 # TrekUI Keyboard
 
-`:keyboard` is an input method (on-screen keyboard), `com.gungreeneyes.trekui.keyboard` (develop flavor
-`com.gungreeneyes.trekui.keyboard.dev`), drawn in the TrekUI interfaces. It depends on `:core` for the look
+`:keyboard` is an input method (on-screen keyboard), `com.mindattic.trekui.keyboard` (develop flavor
+`com.mindattic.trekui.keyboard.dev`), drawn in the TrekUI interfaces. It depends on `:core` for the look
 (cells, console frame, fonts), the synthesized key sounds and the suite contract, and works with or
 without the launcher installed.
 
@@ -85,10 +85,10 @@ in-app purchase, so nothing can ever stop typing.
 | `KeyIcons` | Line-art glyphs for shift, delete, return, globe, emoji, microphone |
 | `KeyboardSettingsActivity` | Setup steps and settings in the console frame (CONFIG vocabulary) |
 | `KeyboardPrefs`, `KeyboardTheme`, `WordStore`, `KeyboardApp` | Settings (`kb.*` keys in the app's `trekui` prefs), following the launcher's theme, learned words + dictionary, the Application |
-| `com.gungreeneyes.trekui.KeyboardLook` | `internal object` facade over `:core`'s look and sound helpers (like `MessagesLook`) |
+| `com.mindattic.trekui.KeyboardLook` | `internal object` facade over `:core`'s look and sound helpers (like `MessagesLook`) |
 | `logic.*` | Pure, unit-tested: `Layouts` (tables), `Key` / `KeyLayout`, `Language`, `Alternates`, `ShiftState`, `FieldRules` (input type → page, enter action, incognito rule), `Suggestions` (ranking, learnable words), `WordEdit` (current word, delete-word), `Sizing` (presets, language cycle) |
 
-Unit tests: `keyboard/src/test/kotlin/com/gungreeneyes/trekui/keyboard/logic/`.
+Unit tests: `keyboard/src/test/kotlin/com/mindattic/trekui/keyboard/logic/`.
 
 ## Not yet done
 

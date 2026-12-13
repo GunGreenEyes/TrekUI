@@ -38,10 +38,10 @@ All four apps share one `versionCode` / `versionName` (`version.properties`) and
 
 | App | Module | Package | Release files | Listing and notes |
 |---|---|---|---|---|
-| TrekUI Launcher | `:app` | `com.gungreeneyes.trekui` | `TrekUI-<ver>.apk` / `.aab` / `-mapping.txt` | `fastlane/metadata/launcher/android/en-US/` |
-| TrekUI Messages | `:messages` | `com.gungreeneyes.trekui.messages` | `TrekUI-Messages-<ver>.*` | `fastlane/metadata/messages/android/en-US/` |
-| TrekUI Keyboard | `:keyboard` | `com.gungreeneyes.trekui.keyboard` | `TrekUI-Keyboard-<ver>.*` | `fastlane/metadata/keyboard/android/en-US/` |
-| TrekUI Lock Screen | `:lockscreen` | `com.gungreeneyes.trekui.lockscreen` | `TrekUI-LockScreen-<ver>.*` | `fastlane/metadata/lockscreen/android/en-US/` |
+| TrekUI Launcher | `:app` | `com.mindattic.trekui.launcher` | `TrekUI-<ver>.apk` / `.aab` / `-mapping.txt` | `fastlane/metadata/launcher/android/en-US/` |
+| TrekUI Messages | `:messages` | `com.mindattic.trekui.messages` | `TrekUI-Messages-<ver>.*` | `fastlane/metadata/messages/android/en-US/` |
+| TrekUI Keyboard | `:keyboard` | `com.mindattic.trekui.keyboard` | `TrekUI-Keyboard-<ver>.*` | `fastlane/metadata/keyboard/android/en-US/` |
+| TrekUI Lock Screen | `:lockscreen` | `com.mindattic.trekui.lockscreen` | `TrekUI-LockScreen-<ver>.*` | `fastlane/metadata/lockscreen/android/en-US/` |
 
 The four apps must be signed with the **same** key: the suite permission is signature-level, so a sibling signed differently can't talk to the others. The build job fails if any APK's certificate differs from the launcher's, or is the debug key.
 

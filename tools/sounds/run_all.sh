@@ -21,7 +21,7 @@ if [ ! -d "$ref" ]; then
   echo "no reference clips at $ref: crawl done, skipping match/manifest" >&2
   exit 0
 fi
-python -I "$here/match.py" --ref "$ref" --crawl "$work/crawl" --src "$repo/core/src/main/kotlin/com/gungreeneyes/trekui" --src "$repo/app/src/main/kotlin/com/gungreeneyes/trekui" \
+python -I "$here/match.py" --ref "$ref" --crawl "$work/crawl" --src "$repo/core/src/main/kotlin/com/mindattic/trekui" --src "$repo/app/src/main/kotlin/com/mindattic/trekui" \
   --history "$repo/_sources/history-docs/SOUND_MANIFEST-5.x.md" --out "$work/match"
-python -I "$here/build_manifest.py" --report "$work/match/match_report.json" --src "$repo/core/src/main/kotlin/com/gungreeneyes/trekui" --src "$repo/app/src/main/kotlin/com/gungreeneyes/trekui" \
+python -I "$here/build_manifest.py" --report "$work/match/match_report.json" --src "$repo/core/src/main/kotlin/com/mindattic/trekui" --src "$repo/app/src/main/kotlin/com/mindattic/trekui" \
   --crawl "$work/crawl" --ref "$ref" --out "$repo/core/src/main/assets/sounds/manifest.json" --verify

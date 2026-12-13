@@ -8,7 +8,7 @@ win = str(root).replace('/', '\\')
 dist = f'{win}\\dist\\{ver}'
 
 apps = [
-    dict(key='launcher', name='TrekUI Launcher', pkg='com.gungreeneyes.trekui', aab=f'TrekUI-{ver}-production-release.aab',
+    dict(key='launcher', name='TrekUI Launcher', pkg='com.mindattic.trekui.launcher', aab=f'TrekUI-{ver}-production-release.aab',
          category='Personalization', rating_cat='All Other App Types', interact='No',
          access_note='No login. Nest thermostat and Govee light controls need the user\'s own devices or accounts and are optional; everything else works without an account.',
          data_safety='''  - Does the app collect or share any required user data types? YES.
@@ -20,14 +20,14 @@ apps = [
   "Locks the screen when the user taps a launcher tile, element or gesture they assigned to LOCK SCREEN. The service cannot read screen content, observes no user actions, and collects, stores or shares no data."
   If Play REQUIRES a video, stop and tell me (I'll record it). Any other declaration form: ask me.''',
          notes=f'TrekUI Launcher {ver}: a starship-console home screen with five drawn interfaces and live panels. One price, every feature included: no trial, no in-app purchases, no ads.'),
-    dict(key='keyboard', name='TrekUI Keyboard', pkg='com.gungreeneyes.trekui.keyboard', aab=f'TrekUI-Keyboard-{ver}-production-release.aab',
+    dict(key='keyboard', name='TrekUI Keyboard', pkg='com.mindattic.trekui.keyboard', aab=f'TrekUI-Keyboard-{ver}-production-release.aab',
          category='Personalization (or Tools if Personalization is not offered)', rating_cat='All Other App Types', interact='No',
          access_note='No login.',
          data_safety='''  - Does the app collect or share any required user data types? NO. (No internet permission: nothing typed leaves the device. Learned words stay on the device and can be deleted in the app.)
   - If Play still asks: encryption in transit does not apply (no data transmitted); users can delete data (FORGET LEARNED WORDS in the app, or uninstall).''',
          sensitive='  None expected. If any declaration form appears, ask me.',
          notes=f'TrekUI Keyboard {ver}: a starship-console keyboard with four languages and word suggestions. No internet access. One price, every feature included: no trial, no in-app purchases, no ads.'),
-    dict(key='lockscreen', name='TrekUI Lock Screen', pkg='com.gungreeneyes.trekui.lockscreen', aab=f'TrekUI-LockScreen-{ver}-production-release.aab',
+    dict(key='lockscreen', name='TrekUI Lock Screen', pkg='com.mindattic.trekui.lockscreen', aab=f'TrekUI-LockScreen-{ver}-production-release.aab',
          category='Personalization', rating_cat='All Other App Types', interact='No',
          access_note='No login. To see the wake screen, turn on notification access when the app asks; unlocking always uses the phone\'s own PIN, pattern, password or biometric.',
          data_safety='''  - Does the app collect or share any required user data types? NO. (No internet permission. Notifications, media info, battery and the clock are read on the device only, held in memory while shown, never stored or sent.)
@@ -35,7 +35,7 @@ apps = [
          sensitive='''  It uses notification access and "Display over other apps", both turned on by the user in Android settings; normally no Play declaration is needed. If Play asks, use:
   "TrekUI Lock Screen uses notification access to appear when the screen turns on and to show the user's notifications and media controls on its wake screen. Unlocking always uses the phone's own PIN, pattern, password or biometric. Nothing it reads leaves the device." Then tell me.''',
          notes=f'TrekUI Lock Screen {ver}: a starship-console wake screen over your lock screen with clock, notifications and media controls. Unlocking always uses your phone\'s own security. One price, every feature included: no trial, no in-app purchases, no ads.'),
-    dict(key='messages', name='TrekUI Messages', pkg='com.gungreeneyes.trekui.messages', aab=f'TrekUI-Messages-{ver}-production-release.aab',
+    dict(key='messages', name='TrekUI Messages', pkg='com.mindattic.trekui.messages', aab=f'TrekUI-Messages-{ver}-production-release.aab',
          category='Communication', rating_cat='the communication / messaging category if offered, otherwise "All Other App Types"', interact='YES (person-to-person SMS/MMS through the user\'s carrier)',
          access_note='No login. To send and receive messages, choose TrekUI Messages as the default SMS app when it asks.',
          data_safety='''  - Does the app collect or share any required user data types? YES.
@@ -79,7 +79,7 @@ STEP 1 - THE APP AND ITS PRICE
 
 STEP 2 - APP CONTENT (Policy and programs > App content, or "Set up your app" on the Dashboard)
 Common answers for all four apps:
-- Privacy policy: https://gungreeneyes.github.io/TrekUI/privacy.html
+- Privacy policy: https://mindattic.github.io/TrekUI/privacy.html
 - Ads: No, my app does not contain ads.
 - App access: All functionality is available without special access. Add the note from the app sheet if there's a box for one.
 - Target audience: 18 and over ONLY. Unintended appeal to children: No.
@@ -91,7 +91,7 @@ STEP 3 - STORE LISTING (Grow users > Store presence > Main store listing)
 - App name, short description and full description: copy them EXACTLY from the app sheet.
 - Graphics: ask me to attach the icon, feature graphic and screenshots listed on the app sheet.
 - Save.
-- Store settings (Store presence > Store settings): App category from the app sheet. Contact email: ask me. Website: https://gungreeneyes.github.io/TrekUI/
+- Store settings (Store presence > Store settings): App category from the app sheet. Contact email: ask me. Website: https://mindattic.github.io/TrekUI/
 
 STEP 4 - PRICE (Monetize > App pricing)
 - Paid, US$0.99; accept Play's converted local prices. Do NOT create any in-app products or subscriptions.
@@ -99,7 +99,7 @@ STEP 4 - PRICE (Monetize > App pricing)
 
 STEP 5 - CLOSED TESTING TRACK (Test and release > Testing > Closed testing)
 - Use the "Closed testing - Alpha" track, or Create track if there is none.
-- Testers tab: choose Google Groups and add testers-community@googlegroups.com . Feedback URL or email: https://github.com/GunGreenEyes/TrekUI/issues . Save.
+- Testers tab: choose Google Groups and add testers-community@googlegroups.com . Feedback URL or email: https://github.com/mindattic/TrekUI/issues . Save.
 - Countries/regions: Add countries/regions > select ALL > Save.
 
 STEP 6 - THE RELEASE (same closed track > Create new release)

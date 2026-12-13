@@ -10,13 +10,13 @@
 
     <!-- Package visibility (API 30+): SuiteClient must see its siblings to read their providers. -->
     <queries>
-        <package android:name="com.gungreeneyes.trekui" />
-        <package android:name="com.gungreeneyes.trekui.messages" />
-        <package android:name="com.gungreeneyes.trekui.keyboard" />
-        <package android:name="com.gungreeneyes.trekui.lockscreen" />
-        <package android:name="com.gungreeneyes.trekui.dev" />
-        <package android:name="com.gungreeneyes.trekui.messages.dev" />
-        <package android:name="com.gungreeneyes.trekui.keyboard.dev" />
-        <package android:name="com.gungreeneyes.trekui.lockscreen.dev" />
+        <package android:name="com.mindattic.trekui.launcher" />
+        <package android:name="com.mindattic.trekui.messages" />
+        <package android:name="com.mindattic.trekui.keyboard" />
+        <package android:name="com.mindattic.trekui.lockscreen" />
+        <package android:name="com.mindattic.trekui.launcher.dev" />
+        <package android:name="com.mindattic.trekui.messages.dev" />
+        <package android:name="com.mindattic.trekui.keyboard.dev" />
+        <package android:name="com.mindattic.trekui.lockscreen.dev" />
     </queries>
 </manifest>

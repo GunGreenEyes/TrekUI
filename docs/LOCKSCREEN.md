@@ -1,6 +1,6 @@
 # TrekUI Lock Screen
 
-TrekUI Lock Screen (`:lockscreen`, `com.gungreeneyes.trekui.lockscreen`; develop flavor `.dev`) is a wake screen. When the screen turns on while the phone is locked, it shows a console drawn in the user's TrekUI interface and sub-theme, over Android's own lock screen. It shows a big clock, the date, a decimal date, the next alarm, battery, media controls, the notification list, CAMERA and TORCH. Swipe up, or tap the UNLOCK bar, to hand over to Android's keyguard.
+TrekUI Lock Screen (`:lockscreen`, `com.mindattic.trekui.lockscreen`; develop flavor `.dev`) is a wake screen. When the screen turns on while the phone is locked, it shows a console drawn in the user's TrekUI interface and sub-theme, over Android's own lock screen. It shows a big clock, the date, a decimal date, the next alarm, battery, media controls, the notification list, CAMERA and TORCH. Swipe up, or tap the UNLOCK bar, to hand over to Android's keyguard.
 
 It is **a look, not a lock**. It never replaces, bypasses or weakens the system keyguard.
 
@@ -12,7 +12,7 @@ It is **a look, not a lock**. It never replaces, bypasses or weakens the system 
 | Wake screen | `WakeActivity` + `WakeView` | `setShowWhenLocked(true)` / `setTurnScreenOn(true)` on API 27+, and the equivalent window flags on API 23–26. `singleTask`, its own task affinity, excluded from recents. `WakeView` draws everything on a Canvas and exposes its controls to TalkBack as virtual views (`AccessibilityNodeProvider`). |
 | Settings / setup | `SettingsActivity` (launcher icon) | WAKE SCREEN switch, NOTIFICATION ACCESS setup (a prominent disclosure first), DISPLAY OVER OTHER APPS (Android 10+), SENSITIVE CONTENT, INTERFACE / COLOR THEME (only when the launcher is absent), PREVIEW and the licence. Licensing runs only here. |
 | Theme | `LockTheme` | Follows the launcher via `SuiteClient.launcherTheme` → `TrekPrefs.setThemeOverride`, with the last answer cached for a cold start. This is the same model as Messages and Keyboard. |
-| Look | `com.gungreeneyes.trekui.LockLook` | An `internal object` facade over `:core`'s `Skin`, `Palette`, `Ui`, `ConsoleFrame` and `ConsoleDialog`, the same pattern as `MessagesLook`. |
+| Look | `com.mindattic.trekui.LockLook` | An `internal object` facade over `:core`'s `Skin`, `Palette`, `Ui`, `ConsoleFrame` and `ConsoleDialog`, the same pattern as `MessagesLook`. |
 | Pure rules (JVM-tested) | `logic/DecimalDate`, `Redaction`, `EnableRule`, `WakeTrigger` | The formula, privacy, switch resolution and debounce. |
 
 ### When it shows

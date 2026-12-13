@@ -1,4 +1,4 @@
-# Instrumented by com.gungreeneyes.trekui.SettingsScenarios.
+# Instrumented by com.mindattic.trekui.SettingsScenarios.
 Feature: Launcher settings
 
   Scenario: settingsOpens - settings open and fit the screen

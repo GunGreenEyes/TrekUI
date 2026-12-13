@@ -21,7 +21,7 @@ set -uo pipefail
 
 DEVICE="${DEVICE:?}"; API="${API:?}"; ORIENTATION="${ORIENTATION:-portrait}"
 PROFILE="${PROFILE:-}"; TARGET="${TARGET:-google_apis}"
-APP_ID="com.gungreeneyes.trekui.dev"
+APP_ID="com.mindattic.trekui.launcher.dev"
 RUN_ID="${DEVICE}-api${API}"
 OUT_DIR="assets/${RUN_ID}"
 WORK="$(mktemp -d)"

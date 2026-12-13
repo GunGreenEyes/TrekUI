@@ -19,7 +19,7 @@
 $ErrorActionPreference = "Stop"
 $Root = (Resolve-Path (Join-Path $PSScriptRoot "..\..")).Path
 Set-Location $Root
-$Repo = "GunGreenEyes/TrekUI"
+$Repo = "mindattic/TrekUI"
 $Alias = "trekui-upload"
 $StoreRel = "signing/trekui-upload.jks"
 $Store = Join-Path $Root $StoreRel

@@ -4,7 +4,7 @@ This guide is for Claude Code (terminal, web or phone app), Cowork, Codex and an
 
 ## What this is
 
-This is the **Kotlin edition** of the TrekUI suite: TrekUI Launcher, an Android **home-screen launcher** (package `com.gungreeneyes.trekui`), plus Messages, Keyboard and Lock Screen on a shared `:core`. It was converted from [TrekUI.Java](https://github.com/GunGreenEyes/TrekUI.Java) with no behaviour change, keeps the same application IDs and signing, and will replace the Java edition on Play as a normal update. Plan and status: [docs/KOTLIN_PORT.md](docs/KOTLIN_PORT.md).
+This is the **Kotlin edition** of the TrekUI suite: TrekUI Launcher, an Android **home-screen launcher** (package `com.mindattic.trekui.launcher`), plus Messages, Keyboard and Lock Screen on a shared `:core`. It was converted from [TrekUI.Java](https://github.com/GunGreenEyes/TrekUI.Java) with no behaviour change. Its home is [github.com/mindattic/TrekUI](https://github.com/mindattic/TrekUI) (MindAttic LLC); github.com/GunGreenEyes/TrekUI is a read-only mirror. The apps are published on Google Play as new apps under the `com.mindattic.trekui.*` application IDs. Plan and status: [docs/KOTLIN_PORT.md](docs/KOTLIN_PORT.md).
 
 - **Code style:** idiomatic Kotlin 2 (AGP 9's built-in Kotlin, JVM target 17), all sources in `<module>/src/main/kotlin/`; no Java sources. All views are custom and drawn on a Canvas. There are **no XML layouts** and no Compose yet (phase 5). ktlint and detekt are planned for phase 1 and not in the build yet.
 - **Five interfaces**, all starship consoles, chosen by `Skin.faction`: Command 0, Imperial 1, Collective 2, Classic Console 9 and Next Console 10.
@@ -30,8 +30,8 @@ On Windows, use `gradlew.bat` and set `JAVA_HOME` to the JDK 21. If Gradle waits
 
 | Flavor | Application ID | Name | Notes |
 |---|---|---|---|
-| `develop` | `com.gungreeneyes.trekui.dev` | TrekUI Dev | Use this for everything you build and test |
-| `production` | `com.gungreeneyes.trekui` | TrekUI | Google Play: a paid app ($0.99 up front), no in-app purchases |
+| `develop` | `com.mindattic.trekui.launcher.dev` | TrekUI Dev | Use this for everything you build and test |
+| `production` | `com.mindattic.trekui.launcher` | TrekUI | Google Play: a paid app ($0.99 up front), no in-app purchases |
 
 Build types are `debug` and `release` (R8, upload-key signing). The version lives in `version.properties`.
 
@@ -84,12 +84,12 @@ scripts/release/ship.sh --track internal          # Windows: .\scripts\release\s
 
 | What | Where |
 |---|---|
-| Launcher code | `app/src/main/kotlin/com/gungreeneyes/trekui/` |
-| Shared code (look, sounds, suite contract) | `core/src/main/kotlin/com/gungreeneyes/trekui/` |
-| Companion code | `messages/`, `keyboard/`, `lockscreen/` `src/main/kotlin/com/gungreeneyes/trekui/…` |
+| Launcher code | `app/src/main/kotlin/com/mindattic/trekui/` |
+| Shared code (look, sounds, suite contract) | `core/src/main/kotlin/com/mindattic/trekui/` |
+| Companion code | `messages/`, `keyboard/`, `lockscreen/` `src/main/kotlin/com/mindattic/trekui/…` |
 | Bundled shared assets (fonts, glyphs, sound manifest) | `core/src/main/assets/` |
 | Launcher assets (badges, quick-panel and app-theme art, wallpapers) | `app/src/main/assets/` |
-| Unit tests (`<Class>Test.kt`, same package) | `<module>/src/test/kotlin/…`; launcher: `app/src/test/kotlin/com/gungreeneyes/trekui/` |
+| Unit tests (`<Class>Test.kt`, same package) | `<module>/src/test/kotlin/…`; launcher: `app/src/test/kotlin/com/mindattic/trekui/` |
 | Instrumented scenarios | `app/src/androidTest/kotlin/…` (`*Scenarios`); Gherkin text in `app/src/androidTest/assets/features/*.feature` |
 | Generated screenshots, videos and test media | **root `assets/`** (`assets/robolectric/`, `assets/<device>-api<N>/`). Gitignored, published to GitHub Pages by CI |
 | Emulator matrix | `scripts/avd/matrix.csv`, `scripts/avd/*.ps1`, `scripts/capture/` |

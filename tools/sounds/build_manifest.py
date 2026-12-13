@@ -15,7 +15,7 @@ goes to verify_report.json next to match_report.json (not into the asset).
         --crawl <crawl dir> --ref <ref dir> --out core/src/main/assets/sounds/manifest.json [--verify]
 
 --src names the Kotlin source folder(s) holding Sfx.kt, Stations.kt and BootSequence.kt (repeatable;
-default the core and app src/main/kotlin/com/gungreeneyes/trekui packages); --java is an alias.
+default the core and app src/main/kotlin/com/mindattic/trekui packages); --java is an alias.
 """
 import argparse
 import datetime

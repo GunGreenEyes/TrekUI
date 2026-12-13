@@ -152,7 +152,7 @@
         <!-- Suite provider: tells sibling TrekUI apps (same signing key only) whether this copy is
              unlocked and which interface / sub-theme / sound set is chosen. -->
         <provider
-            android:name="com.gungreeneyes.trekui.core.SuiteProvider"
+            android:name="com.mindattic.trekui.core.SuiteProvider"
             android:authorities="${applicationId}.suite"
             android:exported="true"
             android:readPermission="${trekuiSuitePermission}"

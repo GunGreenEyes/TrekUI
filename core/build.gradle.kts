@@ -9,7 +9,7 @@ plugins {
 }
 
 android {
-    namespace = "com.gungreeneyes.trekui.core"
+    namespace = "com.mindattic.trekui.core"
 
     defaultConfig {
         consumerProguardFiles("consumer-rules.pro")

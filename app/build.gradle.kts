@@ -1,16 +1,16 @@
 // App module, the TrekUI launcher. The shared app setup (SDK levels, version, develop/production flavors,
 // release signing, R8, lint, ktlint/detekt) is the trekui.android.application convention in build-logic/:
-//   develop    - com.gungreeneyes.trekui.dev: installs beside the store build
-//   production - com.gungreeneyes.trekui: the Google Play build, "TrekUI Launcher"
+//   develop    - com.mindattic.trekui.launcher.dev: installs beside the store build
+//   production - com.mindattic.trekui.launcher: the Google Play build, "TrekUI Launcher"
 plugins {
     alias(libs.plugins.trekui.android.application)
 }
 
 android {
-    namespace = "com.gungreeneyes.trekui"
+    namespace = "com.mindattic.trekui"
 
     defaultConfig {
-        applicationId = "com.gungreeneyes.trekui"
+        applicationId = "com.mindattic.trekui.launcher"
         // Play restricts READ_CALL_LOG to default phone apps; only develop builds read the call log.
         buildConfigField("boolean", "CALL_LOG_ENABLED", "false")
     }

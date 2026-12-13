@@ -1,4 +1,4 @@
-# Instrumented by com.gungreeneyes.trekui.RotationScenarios.
+# Instrumented by com.mindattic.trekui.RotationScenarios.
 Feature: Rotation, landscape and resizing
   The orientation lock was removed: every screen must work in portrait and landscape,
   phone through tablet, folded and unfolded, and in resized windows.

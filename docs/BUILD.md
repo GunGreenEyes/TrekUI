@@ -70,8 +70,8 @@ One dimension, `channel`:
 
 | Flavor | applicationId | App name | Version suffix | Purpose |
 |---|---|---|---|---|
-| `develop` | `com.gungreeneyes.trekui.dev` | TrekUI Dev | `-dev` | everyday development, CI, emulator tests. It installs next to the store build. |
-| `production` | `com.gungreeneyes.trekui` | TrekUI | – | Google Play (a paid app) and GitHub Releases |
+| `develop` | `com.mindattic.trekui.launcher.dev` | TrekUI Dev | `-dev` | everyday development, CI, emulator tests. It installs next to the store build. |
+| `production` | `com.mindattic.trekui.launcher` | TrekUI | – | Google Play (a paid app) and GitHub Releases |
 
 Flavor-specific values are `BuildConfig` fields (e.g. the launcher's `CALL_LOG_ENABLED`) and `resValue` strings. Flavor-specific sources and resources go under `app/src/develop/` or `app/src/production/`.
 
@@ -166,5 +166,5 @@ Some generators need Python 3, Pillow, Node.js and ffmpeg. The setup scripts ins
 | `SDK location not found` | run the setup script, or write `sdk.dir=C:/path/to/Sdk` into `local.properties` |
 | `Unsupported class file major version` / Gradle refuses to start | `JAVA_HOME` must point to JDK 21 |
 | `Timeout waiting to lock …` | another Gradle process is using the same checkout; wait or `./gradlew --stop` |
-| Install fails with `INSTALL_FAILED_UPDATE_INCOMPATIBLE` | a copy signed with another key is installed; uninstall it first (`adb uninstall com.gungreeneyes.trekui.dev`) |
+| Install fails with `INSTALL_FAILED_UPDATE_INCOMPATIBLE` | a copy signed with another key is installed; uninstall it first (`adb uninstall com.mindattic.trekui.dev`) |
 | Termux: `aapt2 … Syntax error` or `cannot execute binary file` | the aapt2 override is missing; re-run `bash scripts/setup.sh` |

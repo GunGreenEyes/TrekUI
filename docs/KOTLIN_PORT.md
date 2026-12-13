@@ -80,7 +80,7 @@ Java-to-Kotlin phases behaviour does not change; Kotlin and Java coexist in a mo
 
 - AGP 9 compiles Kotlin with its built-in Kotlin support: no `org.jetbrains.kotlin.android` plugin is applied
   (it would conflict). Kotlin sources live in `src/<set>/kotlin`, next to the Java ones in `src/<set>/java`.
-- The Java code shares the package `com.gungreeneyes.trekui` across `:core` and `:app` and relies on
+- The Java code shares the package `com.mindattic.trekui` across `:core` and `:app` and relies on
   package-private access between them (and from `:app` tests into `:core`). Kotlin has no package-private
   visibility and `internal` is per module, so converted declarations that other modules or their tests use
   are `public`. Tighten them to `internal` only once every user is in the same module.

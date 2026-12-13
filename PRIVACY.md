@@ -2,8 +2,8 @@
 
 *Effective: 13 December 2026 (version 48). Applies to the four TrekUI apps for Android and their test (`.dev`) builds:*
 
-- *TrekUI Launcher (`com.gungreeneyes.trekui`), covered by every section up to "Companion apps";*
-- *TrekUI Messages (`com.gungreeneyes.trekui.messages`), TrekUI Keyboard (`com.gungreeneyes.trekui.keyboard`) and TrekUI Lock Screen (`com.gungreeneyes.trekui.lockscreen`), covered in "[Companion apps](#companion-apps)" and by "Children", "Changes" and "Contact".*
+- *TrekUI Launcher (`com.mindattic.trekui.launcher`), covered by every section up to "Companion apps";*
+- *TrekUI Messages (`com.mindattic.trekui.messages`), TrekUI Keyboard (`com.mindattic.trekui.keyboard`) and TrekUI Lock Screen (`com.mindattic.trekui.lockscreen`), covered in "[Companion apps](#companion-apps)" and by "Children", "Changes" and "Contact".*
 
 TrekUI Launcher is a home-screen app. It was built to keep your data on your phone.
 
@@ -37,7 +37,7 @@ Placing calls: if you allow "make phone calls", the console dialer places calls 
 | You set up and use Govee lights | Your Govee lights on your **local Wi-Fi** (UDP multicast, LAN API) and, if you entered a Govee API key, **Govee's cloud API** (`openapi.api.govee.com`) | On/off commands and device IDs; your Govee API key, sent to Govee only | Turn your lights on and off |
 | You set up and use Home Assistant | **Your own Home Assistant** at the address you enter (HTTPS, or plain HTTP only to a `.local` / `.home.arpa` name on your home network) | Your long-lived access token; entity lists, states and commands | Control your lights, switches, climate, scenes and scripts |
 | You link and use a Nest thermostat | **Google** (`www.googleapis.com` OAuth, `smartdevicemanagement.googleapis.com`) | The OAuth authorisation code and tokens from your own Google Device Access project; thermostat readings and commands | Read and set your thermostat |
-| Automatically, at most once a day while the home screen is used, and when you open settings | **mindattic.com** (`mindattic.com/gungreeneyes/trekui/sfx/`), a static file folder run by the developer | A plain HTTPS GET for `manifest.json` and any changed sound file: no identifier, no account, no analytics. Like any web server, it sees your IP address in its access log. | Fix or add the app's own (synthesized) sounds without an app update |
+| Automatically, at most once a day while the home screen is used, and when you open settings | **mindattic.com** (`mindattic.com/gungreeneyes/trekui/sfx/`), a static file folder run by the developer, MindAttic LLC | A plain HTTPS GET for `manifest.json` and any changed sound file: no identifier, no account, no analytics. Like any web server, it sees your IP address in its access log. | Fix or add the app's own (synthesized) sounds without an app update |
 | You tap DOWNLOAD SOUND LIBRARY | The public web pages listed in the app's sound catalogue and GitHub | Ordinary HTTPS downloads; no personal data | Fetch sound clips, which are then processed and kept on your device |
 | You tap a web search or a link | Your browser | Whatever you search for, handled by your browser | Web search hand-off |
 
@@ -98,10 +98,10 @@ The TrekUI apps are not directed at children. They are intended for adults (18+)
 
 ## Changes
 
-If this policy changes, the new version will be published at this address with a new effective date. The history is in the project's [Git repository](https://github.com/GunGreenEyes/TrekUI/commits/main/PRIVACY.md).
+If this policy changes, the new version will be published at this address with a new effective date. The history is in the project's [Git repository](https://github.com/mindattic/TrekUI/commits/main/PRIVACY.md).
 
 ## Contact
 
-For questions about privacy, open an issue at <https://github.com/GunGreenEyes/TrekUI/issues>, or use the developer contact email shown on the Google Play listing.
+For questions about privacy, open an issue at <https://github.com/mindattic/TrekUI/issues>, or use the developer contact email shown on the Google Play listing.
 
 *The TrekUI apps are independent apps with no third-party sponsors.*

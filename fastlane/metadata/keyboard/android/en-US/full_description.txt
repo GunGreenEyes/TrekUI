@@ -19,3 +19,6 @@ ONE PRICE, NO EXTRAS
 A one-time purchase on Google Play. Every feature is included: no trial, no in-app purchases, no ads, no subscription.
 
 TrekUI Keyboard is an independent, original design. It ships no third-party recordings or artwork.
+
+CREDITS
+TrekUI is a collaboration: created by GunGreenEyes, who built the original proof of concept and early versions, and developed and published with them by MindAttic LLC.

@@ -1,7 +1,7 @@
 <#
 .SYNOPSIS
   Turns open platform-upgrade issues and Dependabot pull requests on GitHub into tickets in the local
-  GunGreenEyes ticket database, so every new Android / Gradle / library release lands in the work queue.
+  workspace ticket database, so every new Android / Gradle / library release lands in the work queue.
 
 .DESCRIPTION
   Safe to run any number of times: each issue or PR is queued once (remembered in
@@ -10,8 +10,8 @@
 #>
 [CmdletBinding()]
 param(
-    [string]$Repo = 'GunGreenEyes/TrekUI',
-    [string]$TicketsRoot = 'D:/Projects/GunGreenEyes',
+    [string]$Repo = 'mindattic/TrekUI',
+    [string]$TicketsRoot = (Resolve-Path (Join-Path $PSScriptRoot '../../..')).Path,  # the workspace holding this repo
     [string]$RepoDir = (Resolve-Path (Join-Path $PSScriptRoot '..\..')).Path
 )
 $ErrorActionPreference = 'Stop'

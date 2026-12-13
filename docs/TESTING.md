@@ -60,12 +60,12 @@ Cucumber is not used on purpose. Plain JUnit 4 keeps the toolchain small and run
 
 **Android 6.0–7.1.** The harness adapts to the old platforms: `HomeScenarios` makes TrekUI the home app by pressing its radio button in Settings › Home (on the old versions its title block swallows the tap), it has no shell home-app fallback below 7.0 (API 23 has no `cmd` binary), and `MediaCapture` skips `screenrecord` below 8.0 (a recording that cannot start kills the whole instrumentation there), so those devices produce screenshots only.
 
-To add a scenario, write it in the right `.feature` file, then add a method with the scenario's name to the matching `*Scenarios` class in `app/src/androidTest/kotlin/com/gungreeneyes/trekui/` and call `Gherkin` for each step. The scenarios reach into the launcher through `AppHooks`, which uses reflection; keep the members it names (`MainActivity.openConfig`, `requestDefaultHome`, `Skin.faction`, `AppRepo.get`, …) static and un-renamed, or update `AppHooks` with them.
+To add a scenario, write it in the right `.feature` file, then add a method with the scenario's name to the matching `*Scenarios` class in `app/src/androidTest/kotlin/com/mindattic/trekui/` and call `Gherkin` for each step. The scenarios reach into the launcher through `AppHooks`, which uses reflection; keep the members it names (`MainActivity.openConfig`, `requestDefaultHome`, `Skin.faction`, `AppRepo.get`, …) static and un-renamed, or update `AppHooks` with them.
 
 ```sh
 ./gradlew connectedDevelopDebugAndroidTest                                    # every connected device
 ./gradlew connectedDevelopDebugAndroidTest \
-  -Pandroid.testInstrumentationRunnerArguments.class=com.gungreeneyes.trekui.HomeScenarios
+  -Pandroid.testInstrumentationRunnerArguments.class=com.mindattic.trekui.HomeScenarios
 ```
 
 Instrumentation arguments: `trekuiOrientation` (natural | portrait | landscape) and `trekuiDevice` (the name used in media file names).
@@ -132,7 +132,7 @@ assets/
   <device>-api<N>/             one folder per emulator run: PNGs, MP4, meta.json
 ```
 
-The root `assets/` folder is gitignored, apart from its index file. CI uploads the media as artifacts, bundles it into `site-media.zip` on each GitHub Release, and the Pages workflow publishes it at <https://gungreeneyes.github.io/TrekUI/>.
+The root `assets/` folder is gitignored, apart from its index file. CI uploads the media as artifacts, bundles it into `site-media.zip` on each GitHub Release, and the Pages workflow publishes it at <https://mindattic.github.io/TrekUI/>.
 
 ## Manual checklist before a release
 

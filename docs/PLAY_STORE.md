@@ -1,6 +1,6 @@
 # Google Play Console checklist
 
-This is a step-by-step list for publishing **TrekUI Launcher** (`com.gungreeneyes.trekui`, the `production` flavor) on Google Play. The answers below come from the app as it is built today:
+This is a step-by-step list for publishing **TrekUI Launcher** (`com.mindattic.trekui.launcher`, the `production` flavor) on Google Play. The answers below come from the app as it is built today:
 
 - the permissions in `app/src/main/AndroidManifest.xml`;
 - the network code in `Http`, `Weather`, `Govee`, `Nest` and the sound downloader.
@@ -9,7 +9,7 @@ The app is **paid up front** (US$0.99, from release 48): no trial, no in-app pro
 
 If any of those change, re-check the matching section here.
 
-> **From release 45 on, Play uploads come from this repository**, replacing TrekUI.Java with the same application IDs and signing key, so they install over the Java edition as ordinary updates. The privacy policy URL is <https://gungreeneyes.github.io/TrekUI/privacy.html>, and `scripts/release/setup-owner.ps1` is run here.
+> **From release 45 on, Play uploads come from this repository**, replacing TrekUI.Java with the same application IDs and signing key, so they install over the Java edition as ordinary updates. The privacy policy URL is <https://mindattic.github.io/TrekUI/privacy.html>, and `scripts/release/setup-owner.ps1` is run here.
 
 > Play Console wording moves around. The section names below were current when this was written. If a question isn't covered here, answer it from what the app does: it keeps everything on the device, and its only network traffic is the requests the user turns on.
 
@@ -34,7 +34,7 @@ If any of those change, re-check the matching section here.
 | Free or paid | **Paid**. Free apps can never become paid later, so choose Paid here. |
 | Declarations | Accept the Developer Program Policies and the US export laws declaration |
 
-The **package name is fixed by the first upload**: `com.gungreeneyes.trekui`. The develop flavor (`.dev`) is never uploaded.
+The **package name is fixed by the first upload**: `com.mindattic.trekui.launcher`. The develop flavor (`.dev`) is never uploaded.
 
 **First AAB.**
 
@@ -55,7 +55,7 @@ The **package name is fixed by the first upload**: `com.gungreeneyes.trekui`. Th
 
 ### Privacy policy
 
-- [ ] URL: **<https://gungreeneyes.github.io/TrekUI/privacy.html>**, published by `pages.yml` from [PRIVACY.md](../PRIVACY.md). Check that the link works before you submit. If the site has not published it yet, the GitHub URL of `PRIVACY.md` also works: <https://github.com/GunGreenEyes/TrekUI/blob/main/PRIVACY.md>.
+- [ ] URL: **<https://mindattic.github.io/TrekUI/privacy.html>**, published by `pages.yml` from [PRIVACY.md](../PRIVACY.md). Check that the link works before you submit. If the site has not published it yet, the GitHub URL of `PRIVACY.md` also works: <https://github.com/mindattic/TrekUI/blob/main/PRIVACY.md>.
 
 ### Ads
 
@@ -215,7 +215,7 @@ The listing text lives in `fastlane/metadata/<app>/android/en-US/` (the launcher
 | Category | **Personalization** |
 | Tags | Launcher, Home screen, Theme, Customization |
 | Contact email | a project email, required and shown publicly |
-| Website | <https://gungreeneyes.github.io/TrekUI/> |
+| Website | <https://mindattic.github.io/TrekUI/> |
 
 ## 6. Pricing and distribution
 

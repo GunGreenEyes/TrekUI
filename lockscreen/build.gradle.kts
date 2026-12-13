@@ -2,17 +2,17 @@
 // unlocking always goes through the system keyguard (PIN / pattern / biometric). The same flavors, signing
 // and suite-permission placeholder as every app (the trekui.android.application convention in
 // build-logic/), so a develop build installs beside the Play build and only talks to develop siblings:
-//   develop    - com.gungreeneyes.trekui.lockscreen.dev
-//   production - com.gungreeneyes.trekui.lockscreen, the Google Play build
+//   develop    - com.mindattic.trekui.lockscreen.dev
+//   production - com.mindattic.trekui.lockscreen, the Google Play build
 plugins {
     alias(libs.plugins.trekui.android.application)
 }
 
 android {
-    namespace = "com.gungreeneyes.trekui.lockscreen"
+    namespace = "com.mindattic.trekui.lockscreen"
 
     defaultConfig {
-        applicationId = "com.gungreeneyes.trekui.lockscreen"
+        applicationId = "com.mindattic.trekui.lockscreen"
     }
 
     productFlavors {

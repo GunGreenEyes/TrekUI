@@ -2,7 +2,7 @@
 <!-- TrekUI Keyboard input method: one keyboard subtype per language layout. The system's language
      switcher (and the keyboard's globe key) moves between the subtypes the user enabled. -->
 <input-method xmlns:android="http://schemas.android.com/apk/res/android"
-    android:settingsActivity="com.gungreeneyes.trekui.keyboard.KeyboardSettingsActivity"
+    android:settingsActivity="com.mindattic.trekui.keyboard.KeyboardSettingsActivity"
     android:supportsSwitchingToNextInputMethod="true">
 
     <subtype
