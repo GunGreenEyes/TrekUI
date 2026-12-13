@@ -231,7 +231,7 @@ Use-TrekKeyboard; Pause-Ui 3; Tap-Field; Shot messages '04-new-message'
 Log 'Keyboard'; Use-TrekKeyboard
 Sh "am force-stop $M" | Out-Null
 Sh "am start -W -a android.intent.action.SENDTO -d smsto:5550142 --es sms_body 'Great work. Forward it to the science te' -p $M" | Out-Null
-Pause-Ui 3; Tap-Field; Shot keyboard '01-typing'
+Pause-Ui 4; Tap-Field; Pause-Ui 2; Shot keyboard '01-typing'   # the thread can still be drawing when the keyboard opens
 Sh "am force-stop $M" | Out-Null
 Sh "am start -W -a android.intent.action.SENDTO -d smsto: -p $M" | Out-Null; Pause-Ui 3; Tap-Field -First; Shot keyboard '02-phone-pad'
 Sh "am start -W -n $K/.KeyboardSettingsActivity" | Out-Null; Pause-Ui 3; Tap-Field -First; Shot keyboard '03-settings'
@@ -264,8 +264,10 @@ if ($Kind -eq 'fold') {
     Unlock   # folding turns the screen off and locks the phone
     Sh "am start -W -n $M/.ConversationListActivity" | Out-Null; Pause-Ui 3; Shot messages '90-outer'
     Sh "am force-stop $M" | Out-Null
+    Use-TrekKeyboard   # folding can bring the system keyboard back
     Sh "am start -W -a android.intent.action.SENDTO -d smsto:5550142 --es sms_body 'Great work' -p $M" | Out-Null
     Pause-Ui 3; Tap-Field; Shot keyboard '90-outer'
+    Sh "am force-stop $M" | Out-Null; Sh 'input keyevent 3' | Out-Null; Pause-Ui 2   # an open thread would swallow the new message's notification
     Hide-SystemNotices
     A emu sms send 5550142 'Signal source located. Meet me in the astrometrics lab.' | Out-Null; Pause-Ui 3
     Sh 'locksettings set-disabled false' | Out-Null
