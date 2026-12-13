@@ -1,5 +1,10 @@
 [
     {
+        "versionCode":  50,
+        "versionName":  "50",
+        "date":  "2026-12-13"
+    },
+    {
         "versionCode":  49,
         "versionName":  "49",
         "date":  "2026-12-13"

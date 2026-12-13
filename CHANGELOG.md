@@ -2,6 +2,12 @@
 
 This file records the notable changes to TrekUI Launcher. From 6 on, versions are whole numbers (6, 7, 8, ...); `versionCode` is a separate integer that rises every release. Both live in `version.properties`. Versions before 6.2 were earlier private builds; their entries below are summaries.
 
+## 50 (versionCode 50, 2026-12-13)
+
+- Tickets move to the MindAttic ticket database (TU-T prefix): USER_STORIES.md is its generated view again, the TUK-T1 to TUK-T47 log is frozen in docs/TICKET_HISTORY.md, and AGENTS, CLAUDE, CONTRIBUTING and nightly triage file tickets with the tickets CLI (TU-T2)
+- Ticket log: TUK-T47 (foldable header and tile captions) (TUK-T47)
+- Foldables: header titles no longer break mid-word on an unfolded inner screen (the frame shrinks the title to its room), PM never wraps, the clock keeps clear of Classic Console's lamp banks, header lines and non-Command tile captions shrink instead of being cut; store-shots handles slow emulators and the folded outer screen (TUK-T47)
+
 ## 49 (versionCode 49, 2026-12-13)
 
 - Robolectric fetches its Android runtime jars from Google's Maven Central mirror as well, so Central's 429s no longer fail the unit tests (TUK-T46)

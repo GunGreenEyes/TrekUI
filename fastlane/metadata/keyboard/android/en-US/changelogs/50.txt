@@ -1,0 +1,5 @@
+• First release of TrekUI Keyboard on Google Play
+• A keyboard styled as a starship console, in the TrekUI interface you choose
+• Letters, numbers and symbols, a phone pad for number fields, optional key sounds
+• No internet permission: nothing you type can leave your phone through it
+• Fits phones, tablets and foldables

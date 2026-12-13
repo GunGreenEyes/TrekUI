@@ -1,0 +1,4 @@
+• First release of TrekUI Lock Screen on Google Play
+• A starship-console wake screen: time, decimal date, battery and your notifications
+• Camera and torch shortcuts; your phone's own PIN, pattern or fingerprint still guards it
+• Matches the TrekUI Launcher look in every interface
