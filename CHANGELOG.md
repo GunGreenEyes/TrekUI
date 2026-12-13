@@ -2,6 +2,13 @@
 
 This file records the notable changes to TrekUI Launcher. From 6 on, versions are whole numbers (6, 7, 8, ...); `versionCode` is a separate integer that rises every release. Both live in `version.properties`. Versions before 6.2 were earlier private builds; their entries below are summaries.
 
+## 48 (versionCode 48, 2026-12-13)
+
+- Nightly issue triage script: starts a Claude CLI on new or updated GitHub issues to fix the valid ones and ship to the internal track (TUK-T41)
+- Paid up front: every TrekUI app is a $0.99 Play purchase with no trial and no in-app purchase; licensing, billing and every UNLOCK button removed, store text, privacy policy and docs follow (TUK-T42)
+- Privacy policy covers every TrekUI app: Messages, Keyboard and Lock Screen get their own sections, so each Play listing can point at privacy.html (TUK-T40)
+- Stop CI flaking: Gradle downloads retry harder, build-logic falls back across repositories, the API 33 emulator renders through ANGLE, and release tags may deploy Pages (TUK-T39)
+
 ## 47 (versionCode 47, 2026-12-13)
 
 - Bughunt sweep: fix 56 bugs found in one pass over the whole tree - state lost on UI rebuilds, secrets backed up, sibling unlocks over-shared, opaque sms: links and MMS participants misparsed, one bad sound failing a whole download, and broken workflow/script steps; baselines follow the moved lines (TUK-T38)
