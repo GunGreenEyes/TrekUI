@@ -2,7 +2,7 @@
 
 `:keyboard` is an input method (on-screen keyboard), `com.gungreeneyes.trekui.keyboard` (develop flavor
 `com.gungreeneyes.trekui.keyboard.dev`), drawn in the TrekUI interfaces. It depends on `:core` for the look
-(cells, console frame, fonts), the synthesized key sounds, licensing and the suite contract, and works with or
+(cells, console frame, fonts), the synthesized key sounds and the suite contract, and works with or
 without the launcher installed.
 
 ## Features
@@ -42,14 +42,10 @@ without the launcher installed.
   list) and STEP 2 select (Android's keyboard picker), shows READY for each finished step, and has a field to
   try the keyboard.
 
-## Licensing
+## Pricing
 
-Same model as every TrekUI app: free download, 12-hour trial sessions, one
-`trekui_unlock` purchase, and **one purchase unlocks every TrekUI app** (sibling unlocks are read from the
-signature-protected `SuiteProvider` and cached). The settings activity runs `Licensing.init` /
-`onAppResumed`. The keyboard itself **never blocks typing**: when a session is over, a slim UNLOCK chip appears
-at the right of the suggestion strip and opens the purchase screen. A keyboard that stops working would lock
-people out of their phone, so this is deliberate.
+A one-time purchase on Google Play, like every TrekUI app (from release 48). There is no trial, licence check or
+in-app purchase, so nothing can ever stop typing.
 
 ## Privacy
 
@@ -76,21 +72,19 @@ people out of their phone, so this is deliberate.
   learned words in the app.
 - Android shows its standard notice when a keyboard is enabled ("may be able to collect all the text you
   type"); setup STEP 1 explains that this keyboard has no internet access.
-- Permissions: the suite permission (signature-level), `com.android.vending.BILLING`, and
-  `BIND_INPUT_METHOD` guarding the service. Play Billing's transitive telemetry library (datatransport) asks for
-  `INTERNET` and `ACCESS_NETWORK_STATE`; the keyboard's manifest strips both (`tools:node="remove"`). Billing
-  itself talks to the Play Store app over IPC, so buying and restoring still work. Check the merged manifest
-  after any Billing upgrade.
+- Permissions: the suite permission (signature-level) and `BIND_INPUT_METHOD` guarding the service. The
+  manifest also strips `INTERNET` and `ACCESS_NETWORK_STATE` (`tools:node="remove"`) in case a library ever
+  brings them in; check the merged manifest after adding a dependency.
 
 ## Code
 
 | Class | Role |
 |---|---|
-| `TrekKeyboardService` | `InputMethodService`: page per field, typing through the `InputConnection`, shift, strip, languages, emoji/voice hand-over, the UNLOCK chip |
+| `TrekKeyboardService` | `InputMethodService`: page per field, typing through the `InputConnection`, shift, strip, languages, emoji/voice hand-over |
 | `KeyboardView` | One Canvas: suggestion strip + keys, touch (rollover, long-press popup, delete repeat and swipe, space-bar cursor), one-handed side |
 | `KeyIcons` | Line-art glyphs for shift, delete, return, globe, emoji, microphone |
 | `KeyboardSettingsActivity` | Setup steps and settings in the console frame (CONFIG vocabulary) |
-| `KeyboardPrefs`, `KeyboardTheme`, `WordStore`, `KeyboardApp` | Settings (`kb.*` keys in the app's `trekui` prefs), following the launcher's theme, learned words + dictionary, `CoreConfig.Provider` |
+| `KeyboardPrefs`, `KeyboardTheme`, `WordStore`, `KeyboardApp` | Settings (`kb.*` keys in the app's `trekui` prefs), following the launcher's theme, learned words + dictionary, the Application |
 | `com.gungreeneyes.trekui.KeyboardLook` | `internal object` facade over `:core`'s look and sound helpers (like `MessagesLook`) |
 | `logic.*` | Pure, unit-tested: `Layouts` (tables), `Key` / `KeyLayout`, `Language`, `Alternates`, `ShiftState`, `FieldRules` (input type → page, enter action, incognito rule), `Suggestions` (ranking, learnable words), `WordEdit` (current word, delete-word), `Sizing` (presets, language cycle) |
 

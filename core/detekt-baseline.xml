@@ -2,7 +2,6 @@
 <SmellBaseline>
   <ManuallySuppressedIssues/>
   <CurrentIssues>
-    <ID>ComplexCondition:BillingManager.kt$BillingManager$valid &amp;&amp; p.purchaseState == Purchase.PurchaseState.PURCHASED &amp;&amp; !p.isAcknowledged &amp;&amp; p.products.contains(entitlement.productId())</ID>
     <ID>ComplexCondition:EraDraw.kt$EraDraw$!cloak &amp;&amp; !faint &amp;&amp; (kind == Ui.LEFT || kind == Ui.RIGHT)</ID>
     <ID>ComplexCondition:EraDraw.kt$EraDraw$!faint &amp;&amp; !cloak &amp;&amp; h &gt;= 40 * d &amp;&amp; w &gt;= 100 * d</ID>
     <ID>ComplexCondition:Sfx.kt$Sfx$!enabled(context) || !(explicit || eventOn(context, event)) || !audioAllowed(context)</ID>
@@ -15,17 +14,14 @@
     <ID>CyclomaticComplexMethod:EraDraw.kt$EraDraw$@JvmStatic fun glass(cv: Canvas, l: Float, t: Float, r: Float, b: Float, color: Int, kind: Int, d: Float, cloak: Boolean)</ID>
     <ID>CyclomaticComplexMethod:EraDraw.kt$EraDraw$@JvmStatic fun key23( cv: Canvas, l: Float, t: Float, r: Float, b: Float, color: Int, kind: Int, d: Float, seed: Int, now: Long, cloak: Boolean, ): Long</ID>
     <ID>CyclomaticComplexMethod:EraDraw.kt$EraDraw.LampBank$override fun draw(cv: Canvas)</ID>
-    <ID>CyclomaticComplexMethod:PurchaseActivity.kt$PurchaseActivity$private fun buildContent(): View</ID>
     <ID>CyclomaticComplexMethod:Sfx.kt$Sfx$@JvmStatic fun init(context: Context)</ID>
     <ID>CyclomaticComplexMethod:Sfx.kt$Sfx$@JvmStatic fun playClip(context: Context, clipId: String?, explicit: Boolean)</ID>
     <ID>CyclomaticComplexMethod:Sfx.kt$Sfx$@JvmStatic fun playEvent(context: Context, event: Int, explicit: Boolean)</ID>
     <ID>CyclomaticComplexMethod:Skin.kt$Skin.Chamfer$override fun draw(cv: Canvas)</ID>
     <ID>CyclomaticComplexMethod:Skin.kt$Skin.NodeCell$override fun draw(cv: Canvas)</ID>
     <ID>CyclomaticComplexMethod:SoundDecoder.kt$SoundDecoder$@JvmStatic @Throws(IOException::class) fun decode(file: File, untilSeconds: Double): SoundProcessor.Pcm</ID>
-    <ID>CyclomaticComplexMethod:SoundDownloader.kt$SoundDownloader$@Throws(IOException::class) private fun runAll(c: Context, coreOnly: Boolean, r: Result)</ID>
     <ID>CyclomaticComplexMethod:SoundImporter.kt$SoundImporter$@JvmStatic @Throws(IOException::class) fun decode(c: Context, item: Item, srOut: IntArray): FloatArray</ID>
     <ID>CyclomaticComplexMethod:SoundImporter.kt$SoundImporter$@JvmStatic @Throws(IOException::class) fun process(x: FloatArray, sr: Int, maxSeconds: Int): FloatArray</ID>
-    <ID>CyclomaticComplexMethod:SoundImporter.kt$SoundImporter$@JvmStatic @Throws(IOException::class) fun unzip(c: Context, zip: Uri): List&lt;Item&gt;</ID>
     <ID>CyclomaticComplexMethod:SoundImporter.kt$SoundImporter$@JvmStatic fun importAuto(c: Context, items: List&lt;Item&gt;, sourceLabel: String): Report</ID>
     <ID>EmptyFunctionBlock:EraDraw.kt$EraDraw.&lt;no name provided&gt;${}</ID>
     <ID>EmptyFunctionBlock:EraDraw.kt$EraDraw.Blinker${}</ID>
@@ -39,9 +35,7 @@
     <ID>EmptyFunctionBlock:Ui.kt$Ui.&lt;no name provided&gt;${}</ID>
     <ID>FunctionOnlyReturningConstant:Skin.kt$Skin$@JvmStatic fun drawerTitle(): String</ID>
     <ID>LongMethod:ConsoleCard.kt$ConsoleCard.Bracket$override fun onDraw(cv: Canvas)</ID>
-    <ID>LongMethod:PurchaseActivity.kt$PurchaseActivity$private fun buildContent(): View</ID>
     <ID>LongMethod:SoundDecoder.kt$SoundDecoder$@JvmStatic @Throws(IOException::class) fun decode(file: File, untilSeconds: Double): SoundProcessor.Pcm</ID>
-    <ID>LongMethod:SoundDownloader.kt$SoundDownloader$@Throws(IOException::class) private fun runAll(c: Context, coreOnly: Boolean, r: Result)</ID>
     <ID>LongMethod:SoundImporter.kt$SoundImporter$@JvmStatic @Throws(IOException::class) fun decode(c: Context, item: Item, srOut: IntArray): FloatArray</ID>
     <ID>LongParameterList:CollectiveDraw.kt$CollectiveDraw$(cv: Canvas, l: Float, t: Float, r: Float, b: Float, color: Int, d: Float)</ID>
     <ID>LongParameterList:CollectiveDraw.kt$CollectiveDraw$(cv: Canvas, path: Path, color: Int, d: Float, alpha: Float, widthDp: Float)</ID>
@@ -67,7 +61,6 @@
     <ID>LongParameterList:ImperialDraw.kt$ImperialDraw$(cv: Canvas, x: Float, y: Float, w: Float, h: Float, colors: IntArray, alpha: Float)</ID>
     <ID>LongParameterList:ImperialDraw.kt$ImperialDraw$(p: Path, l: Float, t: Float, r: Float, b: Float, k: Float, leftCuts: Boolean, rightCuts: Boolean)</ID>
     <ID>LongParameterList:Palette.kt$Palette$( @JvmField val name: String, accents: Array&lt;String&gt;, textHi: String, textLo: String, alert: String, panel: String, /** Chrome tones {bg, surface, grid, detail, ink}, or null for none. */ tones: Array&lt;String&gt;?, )</ID>
-    <ID>LongParameterList:PurchaseRecord.kt$PurchaseRecord$( productIds: List&lt;String&gt;?, @JvmField val state: Int, @JvmField val purchaseToken: String?, @JvmField val orderId: String?, @JvmField val purchaseTime: Long, @JvmField val acknowledged: Boolean, /** True when the purchase JSON's signature verified (or no verification key is configured). */ @JvmField val signatureValid: Boolean, )</ID>
     <ID>LongParameterList:SoundCatalog.kt$SoundCatalog.Sound$( @JvmField val id: String, @JvmField val label: String, @JvmField val group: String, @JvmField val events: List&lt;String&gt;, @JvmField val available: Boolean, @JvmField val core: Boolean, @JvmField val source: Source?, @JvmField val alternates: List&lt;Source&gt;, /** Cut from the original, in seconds; `end &lt;= 0` means "to the end of the file". */ @JvmField val start: Double, @JvmField val end: Double, @JvmField val gainDb: Double, @JvmField val mono: Boolean, @JvmField val fadeInMs: Int, @JvmField val fadeOutMs: Int, @JvmField val confidence: Double, )</ID>
     <ID>LongParameterList:SoundProcessor.kt$SoundProcessor$( original: Pcm, startSec: Double, endSec: Double, gainDb: Double, mono: Boolean, fadeInMs: Int, fadeOutMs: Int, )</ID>
     <ID>LoopWithTooManyJumpStatements:SoundDownloader.kt$SoundDownloader$for</ID>
@@ -196,9 +189,6 @@
     <ID>MagicNumber:ConsoleFrame.kt$ConsoleFrame.Companion$16</ID>
     <ID>MagicNumber:ConsoleFrame.kt$ConsoleFrame.Companion$255</ID>
     <ID>MagicNumber:ConsoleFrame.kt$ConsoleFrame.Companion$8</ID>
-    <ID>MagicNumber:CoreConfig.kt$CoreConfig.Builder$1440L</ID>
-    <ID>MagicNumber:Entitlement.kt$Entitlement$16</ID>
-    <ID>MagicNumber:Entitlement.kt$Entitlement$4</ID>
     <ID>MagicNumber:Era.kt$Era$0.04045</ID>
     <ID>MagicNumber:Era.kt$Era$0.05</ID>
     <ID>MagicNumber:Era.kt$Era$0.055</ID>
@@ -339,43 +329,8 @@
     <ID>MagicNumber:ImperialDraw.kt$ImperialDraw$1.732f</ID>
     <ID>MagicNumber:ImperialDraw.kt$ImperialDraw$2.4f</ID>
     <ID>MagicNumber:ImperialDraw.kt$ImperialDraw$3</ID>
-    <ID>MagicNumber:Licensing.kt$Licensing$1000L</ID>
-    <ID>MagicNumber:Licensing.kt$Licensing$60_000L</ID>
     <ID>MagicNumber:Palette.kt$Palette$3</ID>
     <ID>MagicNumber:Palette.kt$Palette$4</ID>
-    <ID>MagicNumber:PurchaseActivity.kt$PurchaseActivity$1.1f</ID>
-    <ID>MagicNumber:PurchaseActivity.kt$PurchaseActivity$1.3f</ID>
-    <ID>MagicNumber:PurchaseActivity.kt$PurchaseActivity$15f</ID>
-    <ID>MagicNumber:PurchaseActivity.kt$PurchaseActivity$16</ID>
-    <ID>MagicNumber:PurchaseActivity.kt$PurchaseActivity$16f</ID>
-    <ID>MagicNumber:PurchaseActivity.kt$PurchaseActivity$17f</ID>
-    <ID>MagicNumber:PurchaseActivity.kt$PurchaseActivity$18</ID>
-    <ID>MagicNumber:PurchaseActivity.kt$PurchaseActivity$1800L</ID>
-    <ID>MagicNumber:PurchaseActivity.kt$PurchaseActivity$24f</ID>
-    <ID>MagicNumber:PurchaseActivity.kt$PurchaseActivity$255</ID>
-    <ID>MagicNumber:PurchaseActivity.kt$PurchaseActivity$56</ID>
-    <ID>MagicNumber:PurchaseActivity.kt$PurchaseActivity$6</ID>
-    <ID>MagicNumber:PurchaseActivity.kt$PurchaseActivity$60</ID>
-    <ID>MagicNumber:PurchaseActivity.kt$PurchaseActivity$70</ID>
-    <ID>MagicNumber:PurchaseActivity.kt$PurchaseActivity$8</ID>
-    <ID>MagicNumber:PurchaseActivity.kt$PurchaseActivity$96</ID>
-    <ID>MagicNumber:PurchaseActivity.kt$PurchaseActivity$999</ID>
-    <ID>MagicNumber:PurchaseActivity.kt$PurchaseActivity.&lt;no name provided&gt;$1000L</ID>
-    <ID>MagicNumber:PurchaseActivity.kt$PurchaseActivity.Companion$0.5f</ID>
-    <ID>MagicNumber:PurchaseActivity.kt$PurchaseActivity.Companion$0.6f</ID>
-    <ID>MagicNumber:PurchaseActivity.kt$PurchaseActivity.Companion$0.98f</ID>
-    <ID>MagicNumber:PurchaseActivity.kt$PurchaseActivity.Companion$60</ID>
-    <ID>MagicNumber:PurchaseActivity.kt$PurchaseActivity.HeaderView$0.2f</ID>
-    <ID>MagicNumber:PurchaseActivity.kt$PurchaseActivity.HeaderView$0.32f</ID>
-    <ID>MagicNumber:PurchaseActivity.kt$PurchaseActivity.HeaderView$0.35f</ID>
-    <ID>MagicNumber:PurchaseActivity.kt$PurchaseActivity.HeaderView$0.9f</ID>
-    <ID>MagicNumber:PurchaseActivity.kt$PurchaseActivity.HeaderView$1.15f</ID>
-    <ID>MagicNumber:PurchaseActivity.kt$PurchaseActivity.HeaderView$10</ID>
-    <ID>MagicNumber:PurchaseActivity.kt$PurchaseActivity.HeaderView$180f</ID>
-    <ID>MagicNumber:PurchaseActivity.kt$PurchaseActivity.HeaderView$270f</ID>
-    <ID>MagicNumber:PurchaseActivity.kt$PurchaseActivity.HeaderView$3</ID>
-    <ID>MagicNumber:PurchaseActivity.kt$PurchaseActivity.HeaderView$6</ID>
-    <ID>MagicNumber:PurchaseActivity.kt$PurchaseActivity.HeaderView$90f</ID>
     <ID>MagicNumber:ScreenMetrics.kt$ScreenMetrics.Companion$0.06f</ID>
     <ID>MagicNumber:ScreenMetrics.kt$ScreenMetrics.Companion$10f</ID>
     <ID>MagicNumber:ScreenMetrics.kt$ScreenMetrics.Companion$12f</ID>
@@ -807,22 +762,14 @@
     <ID>NestedBlockDepth:Sfx.kt$Sfx$private fun loadClip(context: Context, id: String): Int</ID>
     <ID>NestedBlockDepth:SoundDecoder.kt$SoundDecoder$@JvmStatic @Throws(IOException::class) fun decode(file: File, untilSeconds: Double): SoundProcessor.Pcm</ID>
     <ID>NestedBlockDepth:SoundDownloader.kt$SoundDownloader$@Throws(IOException::class) internal fun download(url: String, dst: File): String</ID>
-    <ID>NestedBlockDepth:SoundDownloader.kt$SoundDownloader$@Throws(IOException::class) private fun runAll(c: Context, coreOnly: Boolean, r: Result)</ID>
     <ID>NestedBlockDepth:SoundImporter.kt$SoundImporter$@JvmStatic @Throws(IOException::class) fun decode(c: Context, item: Item, srOut: IntArray): FloatArray</ID>
-    <ID>NestedBlockDepth:SoundImporter.kt$SoundImporter$@JvmStatic @Throws(IOException::class) fun unzip(c: Context, zip: Uri): List&lt;Item&gt;</ID>
     <ID>NestedBlockDepth:SuiteClient.kt$SuiteClient$@JvmStatic internal fun query(context: Context, pkg: String, path: String): Map&lt;String, String?&gt;?</ID>
-    <ID>ReturnCount:BillingManager.kt$BillingManager$fun launchPurchase(activity: Activity): LaunchResult</ID>
     <ID>ReturnCount:ConsoleCard.kt$ConsoleCard.Bracket$override fun onDraw(cv: Canvas)</ID>
     <ID>ReturnCount:ConsoleFrame.kt$ConsoleFrame$fun partAt(x: Float, y: Float): String?</ID>
     <ID>ReturnCount:ConsoleFrame.kt$ConsoleFrame$override fun onTouchEvent(e: MotionEvent): Boolean</ID>
-    <ID>ReturnCount:CoreConfig.kt$CoreConfig.Companion$@JvmStatic fun get(context: Context?): CoreConfig</ID>
-    <ID>ReturnCount:Entitlement.kt$Entitlement$@Synchronized fun apply(purchases: List&lt;PurchaseRecord?&gt;?, authoritative: Boolean): Result</ID>
-    <ID>ReturnCount:Entitlement.kt$Entitlement$@Synchronized fun grantSuite(fromPackage: String?, time: Long): Boolean</ID>
-    <ID>ReturnCount:Entitlement.kt$Entitlement$@Synchronized fun source(): Source</ID>
     <ID>ReturnCount:Era.kt$Era$@JvmStatic fun lampCount(widthPx: Float, heightPx: Float, d: Float): Int</ID>
     <ID>ReturnCount:EraDraw.kt$EraDraw$@JvmStatic fun block23(cv: Canvas, l: Float, t: Float, r: Float, b: Float, color: Int, d: Float, cloak: Boolean)</ID>
     <ID>ReturnCount:EraDraw.kt$EraDraw$@JvmStatic fun key23( cv: Canvas, l: Float, t: Float, r: Float, b: Float, color: Int, kind: Int, d: Float, seed: Int, now: Long, cloak: Boolean, ): Long</ID>
-    <ID>ReturnCount:PurchaseVerifier.kt$PurchaseVerifier$fun verify(signedData: String?, signature: String?): Boolean</ID>
     <ID>ReturnCount:Sfx.kt$Sfx$@JvmStatic fun audioAllowed(context: Context): Boolean</ID>
     <ID>ReturnCount:Sfx.kt$Sfx$@JvmStatic fun clipsOf(id: String?): Array&lt;String&gt;</ID>
     <ID>ReturnCount:Sfx.kt$Sfx$@JvmStatic fun eventClip(set: String?, chosen: String?, event: Int, libraryPlayable: Boolean, synth: Array&lt;String&gt;): String</ID>
@@ -846,12 +793,7 @@
     <ID>ReturnCount:SuiteClient.kt$SuiteClient$@JvmStatic internal fun query(context: Context, pkg: String, path: String): Map&lt;String, String?&gt;?</ID>
     <ID>ReturnCount:SuiteContract.kt$SuiteContract$@JvmStatic fun parseTheme(row: Map&lt;String, String?&gt;?): SuiteTheme?</ID>
     <ID>ReturnCount:TrekPrefs.kt$TrekPrefs$fun faction(): Int</ID>
-    <ID>ReturnCount:TrialClock.kt$TrialClock$@Synchronized fun onProcessStart(): Boolean</ID>
     <ID>ReturnCount:Ui.kt$Ui$@JvmStatic fun shape(c: Context, color: Int, kind: Int, radiusDp: Float): Drawable</ID>
-    <ID>SwallowedException:PrefsKeyValueStore.kt$PrefsKeyValueStore$e: ClassCastException</ID>
-    <ID>SwallowedException:PurchaseActivity.kt$PurchaseActivity$e: ActivityNotFoundException</ID>
-    <ID>SwallowedException:PurchaseActivity.kt$PurchaseActivity$e: RuntimeException</ID>
-    <ID>SwallowedException:PurchaseVerifier.kt$PurchaseVerifier$e: Exception</ID>
     <ID>SwallowedException:Sfx.kt$Sfx$e: IOException</ID>
     <ID>SwallowedException:Sfx.kt$Sfx$e: RuntimeException</ID>
     <ID>SwallowedException:SoundCatalog.kt$SoundCatalog.Companion$e: IOException</ID>
@@ -860,14 +802,8 @@
     <ID>SwallowedException:SoundDownloader.kt$SoundDownloader$e: Exception</ID>
     <ID>SwallowedException:SoundLibrary.kt$SoundLibrary$e: Exception</ID>
     <ID>SwallowedException:SuiteClient.kt$SuiteClient$e: RuntimeException</ID>
-    <ID>SwallowedException:SystemTimeSource.kt$SystemTimeSource$e: SecurityException</ID>
-    <ID>SwallowedException:SystemTimeSource.kt$SystemTimeSource$e: Settings.SettingNotFoundException</ID>
     <ID>SwallowedException:Ui.kt$Ui$t: Throwable</ID>
     <ID>ThrowsCount:SoundDownloader.kt$SoundDownloader$@Throws(IOException::class) internal fun download(url: String, dst: File): String</ID>
-    <ID>ThrowsCount:SoundDownloader.kt$SoundDownloader$@Throws(IOException::class) private fun runAll(c: Context, coreOnly: Boolean, r: Result)</ID>
-    <ID>TooGenericExceptionCaught:BillingManager.kt$BillingManager$e: RuntimeException</ID>
-    <ID>TooGenericExceptionCaught:PurchaseActivity.kt$PurchaseActivity$e: RuntimeException</ID>
-    <ID>TooGenericExceptionCaught:PurchaseVerifier.kt$PurchaseVerifier$e: Exception</ID>
     <ID>TooGenericExceptionCaught:Sfx.kt$Sfx$e: RuntimeException</ID>
     <ID>TooGenericExceptionCaught:SoundCatalog.kt$SoundCatalog.Companion$e: RuntimeException</ID>
     <ID>TooGenericExceptionCaught:SoundDownloader.kt$SoundDownloader$e: Exception</ID>
@@ -877,13 +813,9 @@
     <ID>TooGenericExceptionCaught:SoundLibrary.kt$SoundLibrary$t: Throwable</ID>
     <ID>TooGenericExceptionCaught:SuiteClient.kt$SuiteClient$e: RuntimeException</ID>
     <ID>TooGenericExceptionCaught:Ui.kt$Ui$t: Throwable</ID>
-    <ID>TooManyFunctions:BillingManager.kt$BillingManager : PurchasesUpdatedListener</ID>
     <ID>TooManyFunctions:ConsoleFrame.kt$ConsoleFrame : ViewGroup</ID>
-    <ID>TooManyFunctions:Entitlement.kt$Entitlement</ID>
     <ID>TooManyFunctions:Era.kt$Era</ID>
     <ID>TooManyFunctions:EraDraw.kt$EraDraw</ID>
-    <ID>TooManyFunctions:Licensing.kt$Licensing</ID>
-    <ID>TooManyFunctions:PurchaseActivity.kt$PurchaseActivity : ActivityListener</ID>
     <ID>TooManyFunctions:Sfx.kt$Sfx</ID>
     <ID>TooManyFunctions:Skin.kt$Skin</ID>
     <ID>TooManyFunctions:SoundCache.kt$SoundCache</ID>
@@ -893,7 +825,6 @@
     <ID>TooManyFunctions:SoundProcessor.kt$SoundProcessor</ID>
     <ID>TooManyFunctions:SuiteContract.kt$SuiteContract</ID>
     <ID>TooManyFunctions:TrekPrefs.kt$TrekPrefs</ID>
-    <ID>TooManyFunctions:TrialClock.kt$TrialClock</ID>
     <ID>TooManyFunctions:Ui.kt$Ui</ID>
     <ID>UnusedParameter:Skin.kt$Skin$radiusDp: Float</ID>
     <ID>UnusedPrivateProperty:SoundDecoder.kt$SoundDecoder$s</ID>

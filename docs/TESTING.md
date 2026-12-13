@@ -14,7 +14,7 @@ CI runs all three: unit tests on every push and PR, and the emulator matrix on e
 
 ## Unit tests
 
-- **Naming.** Name a test after the class it covers, `<Class>Test.kt`, in the same package. Examples: `SkinTest`, `SoundProcessorTest`, `licensing/TrialClockTest`.
+- **Naming.** Name a test after the class it covers, `<Class>Test.kt`, in the same package. Examples: `SkinTest`, `SoundProcessorTest`, `core/SuiteContractTest`.
 - **Visibility.** A test sees `internal` declarations of its own module only. `:core` declarations that `:app` tests use are public (see [ARCHITECTURE.md](ARCHITECTURE.md#kotlin-conventions-in-this-codebase)).
 - **Who writes them.** Anyone changing a class adds or updates its test.
 - **Keep decisions pure.** Keep logic in pure functions or small state holders that do not touch Android, so it runs on the plain JVM without Robolectric. Examples: `HomeLogic`, `ScreenMetrics.compute`, `SoundProcessor`, `licensing/TrialClock` with a fake `TimeSource` and `KeyValueStore`.
@@ -39,7 +39,7 @@ The Robolectric tests build real launcher views (home, drawer, frames and so on)
 
 ## Instrumented scenarios (Given/When/Then)
 
-Behaviour is written as Gherkin in `app/src/androidTest/assets/features/*.feature`. There is one feature file per area: home, interfaces, rotation, settings and trial. Each scenario has a matching JUnit 4 test method:
+Behaviour is written as Gherkin in `app/src/androidTest/assets/features/*.feature`. There is one feature file per area: home, interfaces, rotation and settings. Each scenario has a matching JUnit 4 test method:
 
 | Feature file | Test class |
 |---|---|
@@ -47,11 +47,10 @@ Behaviour is written as Gherkin in `app/src/androidTest/assets/features/*.featur
 | `interfaces.feature` | `InterfaceScenarios` |
 | `rotation.feature` | `RotationScenarios` |
 | `settings.feature` | `SettingsScenarios` |
-| `trial.feature` | `TrialScenarios` |
 
 The supporting classes are:
 
-- **`AppScenario`:** the base class. It sets the orientation, resets preferences to a quiet known state (no boot animation, no welcome dialog, trial forced unlocked in debug builds), and starts and stops a screen recording per scenario.
+- **`AppScenario`:** the base class. It sets the orientation, resets preferences to a quiet known state (no boot animation, no welcome dialog), and starts and stops a screen recording per scenario.
 - **`Gherkin`:** logs each Given/When/Then step to logcat under the tag `TREKUI-GHERKIN`, so a failure shows exactly which step it reached.
 - **`MediaCapture`:** screenshots and screen recordings, written on the device to `/sdcard/trekui-test/`. The names follow `<scenario>[-<step>]__<device>__api<N>__<orientation>.png|.mp4`.
 - **`LayoutAudit`:** checks that nothing is clipped or hidden under a system bar or display cutout.
@@ -140,9 +139,6 @@ The root `assets/` folder is gitignored, apart from its index file. CI uploads t
 - Set as default home on a real phone, then press Home from another app and confirm it returns to TrekUI.
 - Switch through all five interfaces in portrait and landscape.
 - Check a foldable or tablet in multi-window: resize the window and confirm nothing is clipped.
-- Trial flow on a develop build:
-  - shorten the 12-hour session with the debug hook (`adb shell am start -n com.gungreeneyes.trekui.dev/com.gungreeneyes.trekui.MainActivity --ei trekui.debug.trial_seconds 30`, or `--ez trekui.debug.expire_now true`), then confirm the purchase screen appears on Home only;
-  - check that NEW SESSION works;
-  - check a real test purchase on the production build from the internal track with a licence-tester account. The develop app ID cannot buy the product, so use its simulated purchase instead; see [PLAY_BILLING_SETUP.md](PLAY_BILLING_SETUP.md).
+- Install the production build from the Play internal track and confirm it opens straight to the home screen (no trial or purchase screen).
 - Sound download from CONFIG › AUDIO SYSTEMS, then play a few events.
 - Weather with both city and device location, and CLOAK on and off.

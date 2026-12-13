@@ -16,7 +16,6 @@ import android.view.inputmethod.InputMethodInfo
 import android.view.inputmethod.InputMethodManager
 import android.view.inputmethod.InputMethodSubtype
 import com.gungreeneyes.trekui.KeyboardLook
-import com.gungreeneyes.trekui.core.SuiteClient
 import com.gungreeneyes.trekui.keyboard.logic.FieldRules
 import com.gungreeneyes.trekui.keyboard.logic.Key
 import com.gungreeneyes.trekui.keyboard.logic.Language
@@ -26,7 +25,6 @@ import com.gungreeneyes.trekui.keyboard.logic.ShiftState
 import com.gungreeneyes.trekui.keyboard.logic.Sizing
 import com.gungreeneyes.trekui.keyboard.logic.Suggestions
 import com.gungreeneyes.trekui.keyboard.logic.WordEdit
-import com.gungreeneyes.trekui.licensing.Licensing
 import java.text.BreakIterator
 import java.util.Locale
 
@@ -37,9 +35,6 @@ import java.util.Locale
  *
  * Privacy: nothing is learned (and no completions are shown) in password fields or when the app asks
  * for `IME_FLAG_NO_PERSONALIZED_LEARNING`; the app has no network permission at all.
- *
- * Licensing never blocks typing: when the trial session is over the strip shows a slim UNLOCK chip that
- * opens :core's purchase screen. The settings activity runs the session itself.
  */
 class TrekKeyboardService : InputMethodService() {
     private var view: KeyboardView? = null
@@ -109,10 +104,6 @@ class TrekKeyboardService : InputMethodService() {
         rebuildLayout()
         updateAutoCaps()
         if (suggest) words.refreshDictionary(language.code)
-        if (!siblingsChecked) {
-            siblingsChecked = true
-            SuiteClient.checkSiblingsAsync(this, null)
-        }
         updateStrip()
     }
 
@@ -240,14 +231,7 @@ class TrekKeyboardService : InputMethodService() {
                     SUGGESTIONS, Locale.forLanguageTag(language.code))
             }
         }
-        v.setStrip(list, unlockChip(), getString(R.string.unlock_chip), voiceIme != null)
-    }
-
-    /** The UNLOCK chip shows once the trial session is over (typing is never blocked). */
-    private fun unlockChip(): Boolean = try {
-        !Licensing.isUnlocked(this) && Licensing.trialRemainingMillis(this) <= 0
-    } catch (e: RuntimeException) {
-        false
+        v.setStrip(list, voiceIme != null)
     }
 
     /** Counts [word] as typed unless this field forbids learning. */
@@ -364,11 +348,6 @@ class TrekKeyboardService : InputMethodService() {
             shift.typed()
             updateAutoCaps()
             updateStrip()
-        }
-
-        override fun onUnlock() {
-            requestHideSelf(0)
-            Licensing.openPurchaseScreen(this@TrekKeyboardService)
         }
 
         override fun onVoice() {
@@ -489,9 +468,6 @@ class TrekKeyboardService : InputMethodService() {
 
         /** Chars read before the cursor to find the last grapheme (longer than any emoji sequence). */
         const val GRAPHEME_LOOKBACK = 32
-
-        /** A sibling-unlock check from the keyboard runs at most once per process. */
-        var siblingsChecked = false
 
         @Suppress("DEPRECATION")
         fun subtypeLocale(s: InputMethodSubtype): String =

@@ -1,6 +1,6 @@
 // App module, the TrekUI launcher. The shared app setup (SDK levels, version, develop/production flavors,
 // release signing, R8, lint, ktlint/detekt) is the trekui.android.application convention in build-logic/:
-//   develop    - com.gungreeneyes.trekui.dev: installs beside the store build, same 12-hour trial
+//   develop    - com.gungreeneyes.trekui.dev: installs beside the store build
 //   production - com.gungreeneyes.trekui: the Google Play build, "TrekUI Launcher"
 plugins {
     alias(libs.plugins.trekui.android.application)
@@ -36,7 +36,6 @@ dependencies {
     implementation(libs.androidx.core)
     implementation(libs.androidx.activity)
     implementation(libs.androidx.window)
-    implementation(libs.billing)
     implementation(libs.profileinstaller)
 
     testImplementation(libs.junit)

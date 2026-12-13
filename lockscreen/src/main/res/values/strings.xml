@@ -29,22 +29,18 @@
     <string name="wake_no_camera">No camera app found</string>
     <string name="wake_unlock_hint">SWIPE UP TO UNLOCK</string>
     <string name="wake_unlock_spoken">Unlock</string>
-    <string name="wake_trial_chip">UNLOCK APP</string>
-    <string name="wake_trial_spoken">Unlock the full version of TrekUI Lock Screen, after you unlock the device</string>
 
     <!-- Settings -->
     <string name="settings_title">LOCK SCREEN</string>
     <string name="settings_footer">TREKUI LOCK SCREEN %1$s</string>
     <string name="settings_preview">PREVIEW</string>
     <string name="settings_setup">SET UP</string>
-    <string name="settings_unlock">UNLOCK</string>
     <string name="row_wake">Wake screen</string>
     <string name="row_access">Notification access</string>
     <string name="row_overlay">Display over other apps</string>
     <string name="row_sensitive">Sensitive content</string>
     <string name="row_interface">Interface</string>
     <string name="row_color">Color theme</string>
-    <string name="row_licence">Licence</string>
     <string name="state_active">On. Shows when the screen turns on while the phone is locked.</string>
     <string name="state_active_needs_overlay">On, but Android may block it from appearing until you allow Display over other apps below.</string>
     <string name="state_off_app">Off. The normal lock screen shows.</string>
@@ -57,8 +53,6 @@
     <string name="sensitive_on">Shown. Private notifications are listed in full on a locked phone (unless Android\'s own lock-screen setting hides them).</string>
     <string name="sensitive_off">Hidden. Private notifications show only the app name until you unlock.</string>
     <string name="interface_following">%1$s (following TrekUI Launcher)</string>
-    <string name="licence_unlocked">Unlocked. One purchase unlocks every TrekUI app.</string>
-    <string name="licence_trial">Free trial. One purchase unlocks every TrekUI app. The wake screen never stops you unlocking your phone.</string>
     <string name="settings_security_note">TrekUI Lock Screen is a look, not a lock: unlocking always goes through Android\'s own PIN, pattern, password or biometric check. Nothing it reads leaves your device.</string>
     <string name="action_turn_on">TURN ON</string>
     <string name="action_turn_off">TURN OFF</string>

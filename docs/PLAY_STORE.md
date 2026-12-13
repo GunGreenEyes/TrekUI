@@ -3,8 +3,9 @@
 This is a step-by-step list for publishing **TrekUI Launcher** (`com.gungreeneyes.trekui`, the `production` flavor) on Google Play. The answers below come from the app as it is built today:
 
 - the permissions in `app/src/main/AndroidManifest.xml`;
-- the network code in `Http`, `Weather`, `Govee`, `Nest` and the sound downloader;
-- Play Billing in `licensing/`.
+- the network code in `Http`, `Weather`, `Govee`, `Nest` and the sound downloader.
+
+The app is **paid up front** (US$0.99, from release 48): no trial, no in-app products, no billing code.
 
 If any of those change, re-check the matching section here.
 
@@ -18,7 +19,7 @@ If any of those change, re-check the matching section here.
 
 - [ ] **Developer account.** You need a Google Play developer account (one-time US$25 fee) with identity verification completed.
   - **New personal accounts:** you must run a **closed test with at least 12 testers for 14 continuous days** before you can apply for production access. Plan for it: see [RELEASE.md](RELEASE.md#play-tracks).
-- [ ] **Payments profile.** Set up a merchant (payments) profile with a bank account and tax info. You cannot sell the $0.99 unlock without one.
+- [ ] **Payments profile.** Set up a merchant (payments) profile with a bank account and tax info. You cannot sell a paid app without one.
 - [ ] **Read section 9 (IP risk) before choosing the store title and graphics.**
 
 ## 1. Create the app
@@ -30,7 +31,7 @@ If any of those change, re-check the matching section here.
 | App name | 30 characters max: **TrekUI Launcher**. See section 9. |
 | Default language | English (United States), en-US |
 | App or game | App |
-| Free or paid | **Free**. The unlock is an in-app product. Free apps can never become paid later. |
+| Free or paid | **Paid**. Free apps can never become paid later, so choose Paid here. |
 | Declarations | Accept the Developer Program Policies and the US export laws declaration |
 
 The **package name is fixed by the first upload**: `com.gungreeneyes.trekui`. The develop flavor (`.dev`) is never uploaded.
@@ -41,25 +42,14 @@ The **package name is fixed by the first upload**: `com.gungreeneyes.trekui`. Th
 2. Upload it by hand to **Testing › Internal testing**. The API cannot create an app's first release.
 3. Accept **Play App Signing** (Google-managed app signing key). The key in `TREKUI_KEYSTORE_BASE64` is the **upload key**.
 
-## 2. Monetize: the unlock product
-
-Step-by-step Billing setup and test purchases: [PLAY_BILLING_SETUP.md](PLAY_BILLING_SETUP.md).
-
-**Monetize › Products › In-app products** (this needs an uploaded AAB that declares `com.android.vending.BILLING`, which the app does).
+## 2. Price (Monetize › App pricing)
 
 | Field | Value |
 |---|---|
-| Product ID | `trekui_unlock`. This must equal `UNLOCK_PRODUCT_ID` in `app/build.gradle.kts`, and it can never be changed or reused. |
-| Type | One-time product (non-consumable; the app acknowledges and never consumes it) |
-| Name | TrekUI Unlock |
-| Description | Use TrekUI as your permanent home screen. One-time purchase, no ads, no subscription. |
-| Default price | US$0.99. Let Play convert it to local prices, then check the rounding. |
-| Status | Active |
+| Price | **Paid, US$0.99**. Let Play convert it to local prices, then check the rounding. |
+| In-app products | none |
 
-Also:
-
-- [ ] **Licence testers.** Under **Setup › License testing**, add tester Gmail accounts so they can buy with test cards and get no charge.
-- [ ] **Optional.** Under **Monetization setup › Licensing**, copy the **Base64 RSA public key** into `licensing/PurchaseVerifier.BASE64_PUBLIC_KEY` to turn on signature checks. It is a public key, so it is safe to commit.
+- [ ] **Licence testers.** Under **Setup › License testing**, add tester Gmail accounts: they can install the paid app from a testing track without being charged.
 
 ## 3. App content (Policy › App content)
 
@@ -73,7 +63,7 @@ Also:
 
 ### App access
 
-- [ ] **All functionality is available without special access.** There is no login. The trial runs for 12 hours per session, which is enough for review. Optionally add this note:
+- [ ] **All functionality is available without special access.** There is no login, no trial and no purchase screen. Optionally add this note:
 
   > "Nest thermostat and Govee light controls need the user's own devices/accounts and are optional; everything else works offline without an account."
 
@@ -91,10 +81,10 @@ Also:
 | Gambling (real or simulated) | No | |
 | User interaction: users can communicate or share content | No | No chat, no accounts, no user-generated content shared with others |
 | Shares user location with other users | No | Weather coordinates go to a weather API, not to other users |
-| Digital purchases | **Yes** | The $0.99 in-app unlock |
+| Digital purchases | **No** | Paid up front on Play; the app sells nothing inside it |
 | Unrestricted internet / web browser | No | Web search hands off to the user's browser |
 
-- **Expected result:** with no controlled-substance, violence, language or sexual content, probably **PEGI 3 / USK 0 / ESRB Everyone** (one step higher if you declare mild fantasy violence). The in-app purchase is shown as an interactive element and does not raise the age rating. Ship the rating you get. Never under-declare to get a lower one; the rating is enforced, and a wrong one can get the app suspended.
+- **Expected result:** with no controlled-substance, violence, language or sexual content, probably **PEGI 3 / USK 0 / ESRB Everyone** (one step higher if you declare mild fantasy violence). Ship the rating you get. Never under-declare to get a lower one; the rating is enforced, and a wrong one can get the app suspended.
 
 ### Target audience and content
 
@@ -134,7 +124,7 @@ These answers are derived from the code. "Collected" in Play's sense means data 
 | Messages, photos, videos, audio files | No | No | Imported sound files stay on the device and are excluded from backup. |
 | Files and docs | No | No | Exported files are written to a location the user picks and never sent anywhere. |
 | Health, fitness, financial info | No | No | |
-| **Financial info › Purchase history** | **No**, by the developer | No | Google Play Billing processes the purchase under Google's own policies. The app gets an entitlement on the device and sends nothing to the developer. |
+| **Financial info › Purchase history** | No | No | Google Play sells the app under Google's own policies; the app has no billing code. |
 | App activity (app interactions, installed apps, search history) | No | No | The installed-app list is read on the device via `LauncherApps` and never leaves it. App search runs on the device; a web search opens the user's browser. |
 | Web browsing | No | No | |
 | App info and performance (crash logs, diagnostics) | No | No | No analytics or crash SDK. Play Console vitals come from Android/Google, not from the app. |
@@ -159,7 +149,7 @@ If Play's form asks whether the data is "shared" for these, answer **No**. They 
 | `WRITE_SETTINGS` | Special app access | No form. The user grants it in system settings (brightness, auto-rotate, setting a ringtone). |
 | Notification listener (`MediaListener`) | Special app access | No form. It is used for track info in the media panel and the shade's notification list; nothing is stored or sent. Say so in the description. |
 | `REQUEST_DELETE_PACKAGES` | Normal | No form. It is for the drawer's Uninstall option; Android always asks the user to confirm. |
-| `EXPAND_STATUS_BAR`, `SET_WALLPAPER`, `CHANGE_WIFI_MULTICAST_STATE`, `ACCESS_NETWORK_STATE`, `INTERNET`, `BLUETOOTH` (≤ API 30), `BILLING` | Normal | Nothing to declare. |
+| `EXPAND_STATUS_BAR`, `SET_WALLPAPER`, `CHANGE_WIFI_MULTICAST_STATE`, `ACCESS_NETWORK_STATE`, `INTERNET`, `BLUETOOTH` (≤ API 30) | Normal | Nothing to declare. |
 
 ### Accessibility API disclosure (LOCK SCREEN, LCA-T20)
 
@@ -230,7 +220,7 @@ The listing text lives in `fastlane/metadata/<app>/android/en-US/` (the launcher
 ## 6. Pricing and distribution
 
 - [ ] **Countries/regions:** all, or a chosen list.
-- [ ] **Price:** free, with the in-app product `trekui_unlock` at US$0.99 (section 2). No subscriptions and no ads.
+- [ ] **Price:** Paid, US$0.99 (Monetize › App pricing). No in-app products, subscriptions or ads.
 - [ ] **Devices:** phones, tablets and foldables. Exclude Wear OS, TV and Auto if Play offers them; the manifest has no leanback or watch features.
 - [ ] **Programs:** do not opt into *Designed for Families*. You may skip Google Play Pass.
 - [ ] **Managed Google Play / enterprise:** optional.
@@ -251,7 +241,7 @@ The listing text lives in `fastlane/metadata/<app>/android/en-US/` (the launcher
 - [ ] The Accessibility API declaration for `LockService` (LOCK SCREEN) is submitted with its video, and the in-app disclosure matches section 4
 - [ ] Content rating is done (no controlled substances declared) and target audience is 18+
 - [ ] Ads: No. App access: all functionality available.
-- [ ] `trekui_unlock` is active at US$0.99, and a licence-tester purchase and restore both work
+- [ ] The app is set to Paid at US$0.99, and a licence tester can install it from the testing track
 - [ ] The listing has the icon, feature graphic, 4 or more phone screenshots and tablet screenshots, plus the originality notice in the description
 - [ ] No recordings are in the AAB. Check with `unzip -l app-production-release.aab | grep -E '\.(mp3|ogg|wav)$'`, which should print nothing.
 - [ ] `targetSdk` meets Play's current target API requirement (37 today)

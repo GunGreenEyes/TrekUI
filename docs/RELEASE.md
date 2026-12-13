@@ -179,4 +179,4 @@ If a bad build is already in production, **halt the rollout** in Play Console, b
 - [ ] the emulator matrix is green, and the screenshots on the Pages site look right
 - [ ] the production APK contains no `res/raw` recordings (the release build never uses `personal_sounds/`)
 - [ ] Data safety and permissions declarations still match each app's manifest ([PLAY_STORE.md](PLAY_STORE.md))
-- [ ] the in-app product `trekui_unlock` is active, and a licence-tester purchase works
+- [ ] each app is set to **Paid** at US$0.99 (Monetize › App pricing); there are no in-app products

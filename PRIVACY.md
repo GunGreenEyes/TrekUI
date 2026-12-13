@@ -1,6 +1,6 @@
 # Privacy Policy: TrekUI apps
 
-*Effective: 13 December 2026. Applies to the four TrekUI apps for Android and their test (`.dev`) builds:*
+*Effective: 13 December 2026 (version 48). Applies to the four TrekUI apps for Android and their test (`.dev`) builds:*
 
 - *TrekUI Launcher (`com.gungreeneyes.trekui`), covered by every section up to "Companion apps";*
 - *TrekUI Messages (`com.gungreeneyes.trekui.messages`), TrekUI Keyboard (`com.gungreeneyes.trekui.keyboard`) and TrekUI Lock Screen (`com.gungreeneyes.trekui.lockscreen`), covered in "[Companion apps](#companion-apps)" and by "Children", "Changes" and "Contact".*
@@ -39,7 +39,6 @@ Placing calls: if you allow "make phone calls", the console dialer places calls 
 | You link and use a Nest thermostat | **Google** (`www.googleapis.com` OAuth, `smartdevicemanagement.googleapis.com`) | The OAuth authorisation code and tokens from your own Google Device Access project; thermostat readings and commands | Read and set your thermostat |
 | Automatically, at most once a day while the home screen is used, and when you open settings | **mindattic.com** (`mindattic.com/gungreeneyes/trekui/sfx/`), a static file folder run by the developer | A plain HTTPS GET for `manifest.json` and any changed sound file: no identifier, no account, no analytics. Like any web server, it sees your IP address in its access log. | Fix or add the app's own (synthesized) sounds without an app update |
 | You tap DOWNLOAD SOUND LIBRARY | The public web pages listed in the app's sound catalogue and GitHub | Ordinary HTTPS downloads; no personal data | Fetch sound clips, which are then processed and kept on your device |
-| You buy or restore the unlock | **Google Play** (Play Billing) | Handled by Google Play under [Google's privacy policy](https://policies.google.com/privacy). The app receives only whether you own the unlock. | One-time $0.99 unlock |
 | You tap a web search or a link | Your browser | Whatever you search for, handled by your browser | Web search hand-off |
 
 The Govee API key, the Nest tokens and the Home Assistant token are stored only in the app's private storage on your device (the Home Assistant address and token are also excluded from Android backup and layout export). They are sent only to Govee or Google respectively, when you use those devices.
@@ -48,14 +47,16 @@ Open-Meteo, Govee and Google have their own privacy policies: [Open-Meteo](https
 
 ## Storage, backup and deletion
 
-- **On your device.** Your settings, layout and licence state are stored in the app's private storage.
+- **On your device.** Your settings and layout are stored in the app's private storage.
 - **Android backup.** If you have Android backup turned on, Android may include the settings in your device backup to your Google account, encrypted by Android. Downloaded and imported sound files are excluded from backup and device transfer.
 - **Deleting your data.** Clear the app's storage (**Settings › Apps › TrekUI › Storage › Clear data**) or uninstall the app. Because there is no account or server, there is nothing else to delete and nothing for us to hand over.
 - **Exported files.** If you export your layout or app art, the file goes where you save it, and you control it.
 
 ## Companion apps
 
-None of the companion apps has a developer server, account, analytics, advertising, crash-reporting SDK or tracking identifier. Each one stores its settings in its own private storage, with Android backup turned off. Uninstalling an app deletes everything it stored. The one-time unlock is bought through **Google Play** (Play Billing), handled under [Google's privacy policy](https://policies.google.com/privacy); one purchase unlocks every TrekUI app, which the apps check with each other on the device through a permission only apps signed by the same developer can hold.
+None of the companion apps has a developer server, account, analytics, advertising, crash-reporting SDK or tracking identifier, and **none of them has internet access**. Each one stores its settings in its own private storage, with Android backup turned off. Uninstalling an app deletes everything it stored. When the launcher is installed, the companions read its interface choice on the device, through a permission only apps signed by the same developer can hold.
+
+Every TrekUI app is bought once on Google Play; Google handles the purchase under [Google's privacy policy](https://policies.google.com/privacy). The apps have no in-app purchases.
 
 ### TrekUI Messages
 
@@ -68,7 +69,7 @@ TrekUI Messages is an SMS and MMS app that you choose as your default messaging 
 | Phone state (your SIM cards) | Choose which SIM sends a message | Read on the device only |
 | Notifications | Show incoming messages, with inline reply | On the device only |
 
-Message content, contacts and phone numbers are never sent to any server. Apart from your carrier, the app's only network use is Google Play Billing. To delete your messages, delete them in the app (or any messaging app) or clear the system message store; uninstalling the app removes its own settings.
+Message content, contacts and phone numbers are never sent to any server. The app has no internet permission; messages go only through your carrier. To delete your messages, delete them in the app (or any messaging app) or clear the system message store; uninstalling the app removes its own settings.
 
 ### TrekUI Keyboard
 
@@ -78,7 +79,6 @@ TrekUI Keyboard is an on-screen keyboard. **It has no internet permission, so no
 - To suggest words, it keeps a list of words you type often (the word and a use count only, no context or times, at most 3000 words) in its private storage, excluded from backup. Nothing is learned in password fields, incognito or private fields, or fields that ask for no suggestions. **FORGET LEARNED WORDS** in its settings deletes the list.
 - It can read your personal dictionary on the device to improve suggestions, only while it is your current keyboard, and never changes it.
 - Android shows a standard notice when you turn on any keyboard, saying it "may be able to collect all the text you type"; this keyboard cannot send it anywhere.
-- Buying or restoring the unlock goes through the Google Play Store app on your device.
 
 ### TrekUI Lock Screen
 
@@ -90,7 +90,7 @@ TrekUI Lock Screen shows a console "wake screen" over your lock screen. Unlockin
 | Media sessions | Show what is playing, with play/pause and skip | On the device only |
 | Battery level and the time | Shown on the wake screen | On the device only |
 
-"Display over other apps", if you allow it, only lets the wake screen appear when the screen turns on. The app's only network use is Google Play Billing.
+"Display over other apps", if you allow it, only lets the wake screen appear when the screen turns on. The app has no internet permission.
 
 ## Children
 

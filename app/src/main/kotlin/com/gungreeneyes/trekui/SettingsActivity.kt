@@ -42,7 +42,6 @@ import androidx.core.app.NotificationManagerCompat
 import androidx.core.view.WindowInsetsCompat
 import com.gungreeneyes.trekui.core.SuiteContract
 import com.gungreeneyes.trekui.core.SuiteProvider
-import com.gungreeneyes.trekui.licensing.Licensing
 import java.io.File
 import java.util.Locale
 
@@ -467,9 +466,6 @@ class SettingsActivity : Activity() {
     /** DEFAULT HOME: role status, Android's home settings and the system dark-mode hint. */
     private fun homeSection() {
         section("DEFAULT HOME", pal.c(0), "HOME")
-        if (!Licensing.isUnlocked(this)) {
-            action("UNLOCK TREKUI", pal.c(0)) { Licensing.openPurchaseScreen(this) }
-        }
         val isDefault = MainActivity.isDefaultHome(this)
         list.addView(
             Ui.bold(

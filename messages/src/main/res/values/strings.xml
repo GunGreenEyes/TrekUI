@@ -62,7 +62,6 @@
     <string name="following_launcher_note">The TrekUI launcher is installed, so Messages uses the interface and sub-theme chosen in the launcher\'s CONFIG. Change it there.</string>
     <string name="config_reports_on">DELIVERY REPORTS: ON</string>
     <string name="config_reports_off">DELIVERY REPORTS: OFF</string>
-    <string name="config_unlock">UNLOCK</string>
 
     <!-- Thread -->
     <string name="to_hint">To: number, or several separated by commas</string>

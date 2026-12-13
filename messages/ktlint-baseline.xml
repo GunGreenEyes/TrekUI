@@ -13,14 +13,14 @@
         <error line="44" column="121" source="standard:max-line-length" />
     </file>
     <file name="src/main/kotlin/com/gungreeneyes/trekui/messages/ConversationListActivity.kt">
-        <error line="45" column="30" source="standard:property-wrapping" />
-        <error line="45" column="120" source="standard:max-line-length" />
-        <error line="143" column="121" source="standard:max-line-length" />
+        <error line="43" column="30" source="standard:property-wrapping" />
+        <error line="43" column="120" source="standard:max-line-length" />
+        <error line="139" column="121" source="standard:max-line-length" />
+        <error line="140" column="121" source="standard:max-line-length" />
         <error line="144" column="121" source="standard:max-line-length" />
-        <error line="148" column="121" source="standard:max-line-length" />
-        <error line="179" column="121" source="standard:max-line-length" />
-        <error line="202" column="121" source="standard:max-line-length" />
-        <error line="264" column="121" source="standard:max-line-length" />
+        <error line="175" column="121" source="standard:max-line-length" />
+        <error line="198" column="121" source="standard:max-line-length" />
+        <error line="260" column="121" source="standard:max-line-length" />
     </file>
     <file name="src/main/kotlin/com/gungreeneyes/trekui/messages/ConversationRowView.kt">
         <error line="103" column="121" source="standard:max-line-length" />

@@ -35,7 +35,6 @@
     <ID>CyclomaticComplexMethod:DrawerView.kt$DrawerView$private fun refilter(animateGrid: Boolean)</ID>
     <ID>CyclomaticComplexMethod:EraBoot.kt$EraBoot$private fun console(cv: Canvas, t: Long, w: Int, h: Int, al: Float): Boolean</ID>
     <ID>CyclomaticComplexMethod:EraBoot.kt$EraBoot$private fun glassBoot(cv: Canvas, t: Long, w: Int, h: Int, al: Float): Boolean</ID>
-    <ID>CyclomaticComplexMethod:Govee.kt$Govee$@JvmStatic @Throws(IOException::class) fun probe(c: Context, ip: String?): Device?</ID>
     <ID>CyclomaticComplexMethod:Govee.kt$Govee$@JvmStatic fun power(c: Context, id: String?, force: Boolean?, cb: Done)</ID>
     <ID>CyclomaticComplexMethod:Govee.kt$Govee$@JvmStatic fun wifiInterface(): NetworkInterface?</ID>
     <ID>CyclomaticComplexMethod:HomeAssistant.kt$HomeAssistant$@JvmStatic fun climateState(e: Entity, fahrenheit: Boolean): Nest.State</ID>
@@ -64,7 +63,6 @@
     <ID>CyclomaticComplexMethod:ThermostatDialog.kt$ThermostatDialog$private fun render()</ID>
     <ID>CyclomaticComplexMethod:ThermostatDialog.kt$ThermostatDialog.Scale$override fun onDraw(cv: Canvas)</ID>
     <ID>CyclomaticComplexMethod:Weather.kt$Weather$fun describe(code: Int): String</ID>
-    <ID>CyclomaticComplexMethod:WeatherPanel.kt$WeatherPanel$@SuppressLint("MissingPermission") // permission checked @Suppress("DEPRECATION") // requestSingleUpdate only below API 30 private fun locate()</ID>
     <ID>CyclomaticComplexMethod:WeatherPanel.kt$WeatherPanel$fun refresh(force: Boolean)</ID>
     <ID>CyclomaticComplexMethod:WeatherPanel.kt$WeatherPanel$private fun render()</ID>
     <ID>CyclomaticComplexMethod:WeatherPanel.kt$WeatherPanel.WxIcon$override fun onDraw(cv: Canvas)</ID>
@@ -91,7 +89,6 @@
     <ID>LongMethod:CollectiveHub.kt$CollectiveHub$override fun onLayout(changed: Boolean, l: Int, t: Int, r: Int, b: Int)</ID>
     <ID>LongMethod:CommandCascade.kt$CommandCascade$override fun dispatchDraw(cv: Canvas)</ID>
     <ID>LongMethod:DialerView.kt$DialerView$private fun buildKeypad()</ID>
-    <ID>LongMethod:DrawerView.kt$DrawerView$private fun appMenu(app: AppInfo)</ID>
     <ID>LongMethod:EraBoot.kt$EraBoot$private fun console(cv: Canvas, t: Long, w: Int, h: Int, al: Float): Boolean</ID>
     <ID>LongMethod:EraBoot.kt$EraBoot$private fun glassBoot(cv: Canvas, t: Long, w: Int, h: Int, al: Float): Boolean</ID>
     <ID>LongMethod:GroupEditor.kt$GroupEditor$@JvmStatic fun pickApps(c: Context, groupId: String, onChanged: Runnable?)</ID>
@@ -1498,7 +1495,6 @@
     <ID>MaxLineLength:AppInfo.kt$AppInfo.Companion$"zendesk"</ID>
     <ID>MaxLineLength:AppInfo.kt$AppInfo.Companion$ApplicationInfo.CATEGORY_AUDIO, ApplicationInfo.CATEGORY_VIDEO, ApplicationInfo.CATEGORY_IMAGE -&gt; return CAT_MEDIA</ID>
     <ID>MaxLineLength:AppInfo.kt$AppInfo.Companion$any(p, "settings", "lool", "smartthings", "oneconnect", "wearable", "bixby", "knox", "store", "vending")</ID>
-    <ID>MaxLineLength:AppInfo.kt$AppInfo.Companion$if ((ai.flags and ApplicationInfo.FLAG_IS_GAME) != 0 || ai.category == ApplicationInfo.CATEGORY_GAME) return CAT_GAMES</ID>
     <ID>MaxLineLength:AppInfo.kt$AppInfo.Companion$if (any(p, "maps", "waze", "uber", "lyft", "transit", "navigation", "gps", "airbnb", "expedia", "tripadvisor")) return CAT_NAV</ID>
     <ID>MaxLineLength:AppInfo.kt$AppInfo.Companion$p</ID>
     <ID>MaxLineLength:AppRepo.kt$AppRepo.&lt;no name provided&gt;$override</ID>
@@ -1559,12 +1555,10 @@
     <ID>MaxLineLength:DialerView.kt$DialerView.Companion$ContactsContract.CommonDataKinds.Phone.CONTACT_ID</ID>
     <ID>MaxLineLength:DialerView.kt$DialerView.Companion$ContactsContract.CommonDataKinds.Phone.getTypeLabel(res, cur.getInt(3), cur.getString(4)).toString()</ID>
     <ID>MaxLineLength:DialerView.kt$DialerView.Companion$val proj = arrayOf(CallLog.Calls.NUMBER, CallLog.Calls.CACHED_NAME, CallLog.Calls.TYPE, CallLog.Calls.DATE, CallLog.Calls.DURATION)</ID>
-    <ID>MaxLineLength:DrawerView.kt$DrawerView$q.setQueryFlags(LauncherApps.ShortcutQuery.FLAG_MATCH_DYNAMIC or LauncherApps.ShortcutQuery.FLAG_MATCH_MANIFEST)</ID>
     <ID>MaxLineLength:DrawerView.kt$DrawerView.Adapter$label.setPadding(Ui.dp(c, Ui.HAIR.toFloat()), Ui.dp(c, Ui.GUTTER.toFloat()), Ui.dp(c, Ui.HAIR.toFloat()), 0)</ID>
     <ID>MaxLineLength:DrawerViewTest.kt$DrawerViewTest$assertThat(DrawerView.matchRank("google maps", "com.google.android.apps.maps", "maps")).isEqualTo(DrawerView.MATCH_CONTAINS)</ID>
     <ID>MaxLineLength:DrawerViewTest.kt$DrawerViewTest$assertThat(DrawerView.matchRank("maps", "com.google.android.apps.maps", "ma")).isEqualTo(DrawerView.MATCH_PREFIX)</ID>
     <ID>MaxLineLength:DrawerViewTest.kt$DrawerViewTest$assertThat(DrawerView.matchRank("photos", "com.google.android.apps.photos", "google")).isEqualTo(DrawerView.MATCH_CONTAINS)</ID>
-    <ID>MaxLineLength:EntitlementTest.kt$EntitlementTest.Companion$PurchaseRecord(listOf(product), state, "token-$product", "GPA.1234", 1_700_000_000_000L, false, signatureValid)</ID>
     <ID>MaxLineLength:EraBoot.kt$EraBoot$EraDraw.block23(cv, -side * (1 - e), y, side - side * (1 - e), y + sh - gap, Ui.alpha(sideCols[i], al), d, false)</ID>
     <ID>MaxLineLength:EraBoot.kt$EraBoot$EraDraw.frameCorner25(cv, d, Ui.alpha(pal.c(1), al * fill), side, bar, depth, w * 0.7f, dp(14f), dp(40f), false)</ID>
     <ID>MaxLineLength:EraBoot.kt$EraBoot$EraDraw.frameCorner25(cv, d, Ui.alpha(pal.c(2), al * fill), side, bar, depth, w * 0.9f, dp(14f), dp(40f), false)</ID>
@@ -1919,7 +1913,6 @@
     <ID>MaxLineLength:SettingsActivity.kt$SettingsActivity$summary.append(if (summary.isNotEmpty()) " • " else "").append("“").append(label.uppercase(Locale.getDefault())).append("”")</ID>
     <ID>MaxLineLength:SettingsActivity.kt$SettingsActivity$text.addView(Ui.oneLine(Ui.text(this, summary.toString(), 12f, if (custom.color &gt;= 0) pal.c(custom.color) else pal.c(2))))</ID>
     <ID>MaxLineLength:SettingsActivity.kt$SettingsActivity$this</ID>
-    <ID>MaxLineLength:SettingsActivity.kt$SettingsActivity$toast(getString(if (applied) R.string.toast_wallpaper_applied else R.string.toast_wallpaper_failed), false)</ID>
     <ID>MaxLineLength:SettingsActivity.kt$SettingsActivity$toast(if (restored) "PREVIOUS " + PhoneSounds.NAMES[type] + " RESTORED" else "COULD NOT RESTORE", false)</ID>
     <ID>MaxLineLength:SettingsActivity.kt$SettingsActivity$toggle</ID>
     <ID>MaxLineLength:SettingsActivity.kt$SettingsActivity$val</ID>
@@ -2005,7 +1998,6 @@
     <ID>MaxLineLength:Tile.kt$Tile.Companion$l.add(app(r, "CAMERA", resolve(c, Intent(MediaStore.INTENT_ACTION_STILL_IMAGE_CAMERA)), "com.sec.android.app.camera"))</ID>
     <ID>MaxLineLength:Tile.kt$Tile.Companion$l.add(app(r, "CHRONO", resolve(c, Intent(AlarmClock.ACTION_SHOW_ALARMS)), "com.sec.android.app.clockpackage", "com.google.android.deskclock"))</ID>
     <ID>MaxLineLength:Tile.kt$Tile.Companion$l.add(app(r, "CONTACTS", resolve(c, category(Intent.CATEGORY_APP_CONTACTS)), "com.samsung.android.app.contacts", "com.google.android.contacts"))</ID>
-    <ID>MaxLineLength:Tile.kt$Tile.Companion$l.add(app(r, "FILES", resolve(c, category(Intent.CATEGORY_APP_FILES)), "com.sec.android.app.myfiles", "com.google.android.apps.nbu.files"))</ID>
     <ID>MaxLineLength:Tile.kt$Tile.Companion$l.add(app(r, "GALLERY", resolve(c, category(Intent.CATEGORY_APP_GALLERY)), "com.sec.android.gallery3d", "com.google.android.apps.photos"))</ID>
     <ID>MaxLineLength:Tile.kt$Tile.Companion$l.add(app(r, "MAIL", resolve(c, category(Intent.CATEGORY_APP_EMAIL)), "com.google.android.gm", "com.samsung.android.email.provider"))</ID>
     <ID>MaxLineLength:Tile.kt$Tile.Companion$l.add(app(r, "MEDIA", resolve(c, category(Intent.CATEGORY_APP_MUSIC)), "com.google.android.youtube", "com.spotify.music"))</ID>
@@ -2034,7 +2026,6 @@
     <ID>NestedBlockDepth:CalendarPanel.kt$CalendarPanel.Companion$private fun query(resolver: ContentResolver): List&lt;Ev&gt;?</ID>
     <ID>NestedBlockDepth:CollectiveHub.kt$CollectiveHub$private fun relax(w: Int, h: Int)</ID>
     <ID>NestedBlockDepth:DialerView.kt$DialerView.Companion$private fun loadContacts(resolver: ContentResolver, res: Resources): List&lt;Contact&gt;</ID>
-    <ID>NestedBlockDepth:DrawerView.kt$DrawerView$private fun appMenu(app: AppInfo)</ID>
     <ID>NestedBlockDepth:Govee.kt$Govee$@JvmStatic @Throws(IOException::class) fun lanScan(c: Context, windowMs: Int): List&lt;Device&gt;</ID>
     <ID>NestedBlockDepth:Govee.kt$Govee$@Throws(IOException::class) private fun lanPower(ip: String, force: Boolean?): Boolean</ID>
     <ID>NestedBlockDepth:HomeGestureDetector.kt$HomeGestureDetector$fun onEvent(e: MotionEvent): Result</ID>
@@ -2046,7 +2037,6 @@
     <ID>NestedBlockDepth:MediaCapture.kt$MediaCapture.Companion$private fun drain(pfd: ParcelFileDescriptor, timeoutMs: Long): String</ID>
     <ID>NestedBlockDepth:MediaPanel.kt$MediaPanel$private fun attach()</ID>
     <ID>NestedBlockDepth:Nest.kt$Nest$@JvmStatic fun codeFrom(pasted: String?): String</ID>
-    <ID>NestedBlockDepth:PhoneSounds.kt$PhoneSounds$private fun removeOldCopies(c: Context, t: Int, keep: Uri, name: String)</ID>
     <ID>NestedBlockDepth:SettingsActivity.kt$SettingsActivity$@TargetApi(29) private fun exportImage(resolver: ContentResolver, collection: Uri, asset: String, name: String, folder: String): Boolean</ID>
     <ID>NestedBlockDepth:SettingsActivity.kt$SettingsActivity$private fun importSounds(requestCode: Int, uris: List&lt;Uri&gt;): SoundImporter.Report</ID>
     <ID>NestedBlockDepth:Stations.kt$Stations.Science$override fun paint(cv: Canvas, w: Float, h: Float)</ID>
@@ -2090,7 +2080,6 @@
     <ID>ReturnCount:HomeScenarios.kt$HomeScenarios$private fun isDefaultHome(): Boolean</ID>
     <ID>ReturnCount:Http.kt$Http$@JvmStatic fun isLocalHostName(host: String?): Boolean</ID>
     <ID>ReturnCount:IconFactory.kt$IconFactory$@JvmStatic fun resolveGlyph(core: String?, choice: String?, auto: Boolean, pkg: String?, label: String?, category: Int): String?</ID>
-    <ID>ReturnCount:IconFactory.kt$IconFactory$@JvmStatic fun style(c: Context, a: AppInfo, p: Palette, style: Int, tone: Int): Drawable?</ID>
     <ID>ReturnCount:IconPackParser.kt$IconPackParser$fun element(name: String?, attrs: Map&lt;String, String?&gt;)</ID>
     <ID>ReturnCount:IconPackParser.kt$IconPackParser.Companion$@JvmStatic fun component(raw: String?): String?</ID>
     <ID>ReturnCount:IconPackParser.kt$IconPackParser.Result$fun drawableFor(pkg: String?, cls: String?): String?</ID>
@@ -2203,8 +2192,6 @@
     <ID>SwallowedException:SysStats.kt$SysStats$e: SecurityException</ID>
     <ID>SwallowedException:SystemsPanel.kt$SystemsPanel$e: Exception</ID>
     <ID>SwallowedException:Tile.kt$Tile.Companion$e: Exception</ID>
-    <ID>SwallowedException:TrialScenarios.kt$TrialScenarios.Companion$e: ClassNotFoundException</ID>
-    <ID>SwallowedException:TrialScenarios.kt$TrialScenarios.Companion$e: ReflectiveOperationException</ID>
     <ID>SwallowedException:WeatherPanel.kt$WeatherPanel$e: Exception</ID>
     <ID>SwallowedException:WeatherPanel.kt$WeatherPanel$e: RuntimeException</ID>
     <ID>SwallowedException:WidgetHost.kt$WidgetHost$e: RuntimeException</ID>
@@ -2265,7 +2252,6 @@
     <ID>TooGenericExceptionCaught:WidgetPickActivity.kt$WidgetPickActivity$e: RuntimeException</ID>
     <ID>TooGenericExceptionCaught:WidgetPickActivity.kt$WidgetPickActivity.Companion$e: RuntimeException</ID>
     <ID>TooGenericExceptionThrown:AppHooks.kt$AppHooks$throw RuntimeException(cause)</ID>
-    <ID>TooGenericExceptionThrown:AppScenario.kt$AppScenario$throw RuntimeException(ex)</ID>
     <ID>TooManyFunctions:AppGroups.kt$AppGroups</ID>
     <ID>TooManyFunctions:AppRepo.kt$AppRepo</ID>
     <ID>TooManyFunctions:BootSequence.kt$BootSequence : View</ID>

@@ -1,12 +1,15 @@
 # Monetization
 
-TrekUI is free to download and has no ads. An unlicensed copy has every feature, but each
-**session** ends after `TRIAL_SESSION_MINUTES` (24 h in production). The launcher then shows a screen
-explaining that a one-time **$0.99** purchase is needed to use it as a permanent launcher.
-Restarting the launcher, or the device, starts a new session.
+**Current model (from release 48, TUK-T42): every TrekUI app is a paid app on Google Play, US$0.99 up
+front.** Every feature is included. There is no trial, no in-app purchase, no ads and no subscription, and the
+apps contain no licensing or billing code: Google Play handles the purchase, refunds and installs on the buyer's
+other devices.
 
-This page covers what other launchers do (researched 2026-11-17), the Play policy constraints
-that apply, the design we chose, and how to change it.
+The owner chose this on 2026-12-13, replacing the earlier "free to try, $0.99 to keep" design (12-hour trial
+sessions and a shared `trekui_unlock` in-app purchase, releases 45-47, never published on Play). The research
+below is kept as background; sections 3 and 4 describe that retired design.
+
+Play rule to remember: a listing created as **Free** can never become Paid. Create each app as Paid.
 
 ---
 
@@ -53,7 +56,7 @@ Prices are from the US Google Play listings fetched on 2026-11-17 unless a note 
 We found no official Play guidance specifically about time-limited trials of a *one-time*
 product. The design above follows the general disclosure and non-interference rules.
 
-## 3. Chosen design
+## 3. Retired design (releases 45-47)
 
 Package `com.gungreeneyes.trekui.licensing`:
 
@@ -121,22 +124,11 @@ None of these hooks do anything in the store build.
 - **Instrumentation tests:** call `Licensing.debugSetUnlocked(ctx, true|false|null)` and
   `Licensing.debugSetTrialSeconds(ctx, n)` directly.
 
-## 4. Changing the price or the limit
+## 4. Changing the price
 
-- **Price:** change it in Play Console under Monetize, Products, In-app products, `trekui_unlock`,
-  Edit price. No app update is needed: the button shows the localized price from Play. The `$0.99`
-  text in `PurchaseActivity` (`FALLBACK_PRICE` and the body copy) is shown only before Play
-  answers, so update it to match.
-- **Session length:** edit `buildConfigField("long", "TRIAL_SESSION_MINUTES", …)` in
-  `app/build.gradle.kts`. It is set in `defaultConfig` (production) and overridden in the `develop`
-  flavor. A value of 0 or less disables the limit. The purchase screen's wording follows it
-  automatically.
-- **Product ID:** `UNLOCK_PRODUCT_ID` in `app/build.gradle.kts`. It must match the Play Console
-  product exactly, and a product ID can never be reused once created.
-- **NEW SESSION countdown:** `PurchaseActivity.RELAUNCH_DELAY_SECONDS`.
-- **Signature verification:** set `PurchaseVerifier.BASE64_PUBLIC_KEY`.
-
-Play Console setup and testing: see [PLAY_BILLING_SETUP.md](PLAY_BILLING_SETUP.md).
+Edit it in Play Console › Monetize › App pricing, for each of the four apps. No app update is needed:
+nothing in the code shows or depends on the price. (The retired design's `PurchaseActivity`, `TrialClock`,
+`TRIAL_SESSION_MINUTES` and `UNLOCK_PRODUCT_ID` were removed in 48.)
 
 ## Sources
 

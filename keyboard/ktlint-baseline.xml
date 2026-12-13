@@ -13,21 +13,21 @@
         <error line="70" column="5" source="standard:spacing-between-declarations-with-comments" />
     </file>
     <file name="src/main/kotlin/com/gungreeneyes/trekui/keyboard/KeyboardSettingsActivity.kt">
-        <error line="104" column="121" source="standard:max-line-length" />
-        <error line="127" column="121" source="standard:max-line-length" />
-        <error line="150" column="121" source="standard:max-line-length" />
-        <error line="191" column="121" source="standard:max-line-length" />
-        <error line="244" column="72" source="standard:statement-wrapping" />
-        <error line="244" column="88" source="standard:statement-wrapping" />
-        <error line="244" column="99" source="standard:statement-wrapping" />
-        <error line="245" column="82" source="standard:statement-wrapping" />
-        <error line="245" column="107" source="standard:statement-wrapping" />
-        <error line="245" column="118" source="standard:statement-wrapping" />
-        <error line="248" column="74" source="standard:statement-wrapping" />
-        <error line="248" column="95" source="standard:statement-wrapping" />
-        <error line="248" column="106" source="standard:statement-wrapping" />
-        <error line="377" column="121" source="standard:max-line-length" />
-        <error line="384" column="121" source="standard:max-line-length" />
+        <error line="100" column="121" source="standard:max-line-length" />
+        <error line="122" column="121" source="standard:max-line-length" />
+        <error line="145" column="121" source="standard:max-line-length" />
+        <error line="186" column="121" source="standard:max-line-length" />
+        <error line="239" column="72" source="standard:statement-wrapping" />
+        <error line="239" column="88" source="standard:statement-wrapping" />
+        <error line="239" column="99" source="standard:statement-wrapping" />
+        <error line="240" column="82" source="standard:statement-wrapping" />
+        <error line="240" column="107" source="standard:statement-wrapping" />
+        <error line="240" column="118" source="standard:statement-wrapping" />
+        <error line="243" column="74" source="standard:statement-wrapping" />
+        <error line="243" column="95" source="standard:statement-wrapping" />
+        <error line="243" column="106" source="standard:statement-wrapping" />
+        <error line="363" column="121" source="standard:max-line-length" />
+        <error line="370" column="121" source="standard:max-line-length" />
     </file>
     <file name="src/main/kotlin/com/gungreeneyes/trekui/keyboard/KeyboardTheme.kt">
         <error line="29" column="5" source="standard:spacing-between-declarations-with-comments" />
@@ -37,15 +37,15 @@
         <error line="49" column="9" source="standard:spacing-between-declarations-with-comments" />
         <error line="51" column="9" source="standard:spacing-between-declarations-with-comments" />
         <error line="53" column="9" source="standard:spacing-between-declarations-with-comments" />
-        <error line="58" column="9" source="standard:spacing-between-declarations-with-comments" />
-        <error line="113" column="5" source="standard:spacing-between-declarations-with-comments" />
-        <error line="310" column="121" source="standard:max-line-length" />
-        <error line="358" column="121" source="standard:max-line-length" />
-        <error line="389" column="121" source="standard:max-line-length" />
-        <error line="433" column="121" source="standard:max-line-length" />
+        <error line="57" column="9" source="standard:spacing-between-declarations-with-comments" />
+        <error line="107" column="5" source="standard:spacing-between-declarations-with-comments" />
+        <error line="292" column="121" source="standard:max-line-length" />
+        <error line="326" column="121" source="standard:max-line-length" />
+        <error line="357" column="121" source="standard:max-line-length" />
+        <error line="401" column="121" source="standard:max-line-length" />
     </file>
     <file name="src/main/kotlin/com/gungreeneyes/trekui/keyboard/TrekKeyboardService.kt">
-        <error line="60" column="5" source="standard:spacing-between-declarations-with-comments" />
+        <error line="55" column="5" source="standard:spacing-between-declarations-with-comments" />
     </file>
     <file name="src/main/kotlin/com/gungreeneyes/trekui/keyboard/logic/Key.kt">
         <error line="33" column="9" source="standard:spacing-between-declarations-with-comments" />

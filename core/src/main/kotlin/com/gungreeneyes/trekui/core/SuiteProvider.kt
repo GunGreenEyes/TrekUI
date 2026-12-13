@@ -7,11 +7,11 @@ import android.database.Cursor
 import android.database.MatrixCursor
 import android.net.Uri
 import com.gungreeneyes.trekui.TrekPrefs
-import com.gungreeneyes.trekui.licensing.Licensing
 
 /**
- * Read-only provider every TrekUI app registers so its siblings can ask "are you unlocked?" and
- * "which interface / sub-theme / sound set did the user choose?" (rows defined by [SuiteContract]).
+ * Read-only provider every TrekUI app registers so its siblings can ask "which interface / sub-theme /
+ * sound set did the user choose?" and "is the launcher's LOCK SCREEN switch on?" (rows defined by
+ * [SuiteContract]).
  *
  * Registration in each app's manifest (the permission itself is declared by :core's manifest):
  * ```
@@ -45,10 +45,6 @@ open class SuiteProvider : ContentProvider() {
         val c = context ?: return null
         val path = uri.pathSegments.firstOrNull() ?: ""
         return when (path) {
-            SuiteContract.PATH_UNLOCK -> row(
-                SuiteContract.UNLOCK_COLUMNS,
-                SuiteContract.unlockRow(c.packageName, Licensing.isShareableUnlock(c), Licensing.unlockSource(c).name),
-            )
             SuiteContract.PATH_THEME -> row(
                 SuiteContract.THEME_COLUMNS,
                 SuiteContract.themeRow(c.packageName, currentTheme(c)),

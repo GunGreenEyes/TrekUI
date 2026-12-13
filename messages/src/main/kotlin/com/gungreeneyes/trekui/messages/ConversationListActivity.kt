@@ -18,17 +18,15 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.graphics.drawable.toDrawable
 import com.gungreeneyes.trekui.MessagesLook
 import com.gungreeneyes.trekui.TrekPrefs
-import com.gungreeneyes.trekui.licensing.Licensing
 import com.gungreeneyes.trekui.messages.data.PhoneNumbers
 import com.gungreeneyes.trekui.messages.data.ThreadGrouper
 import java.util.Locale
 
 /**
  * The main screen: every conversation, newest first, in the console frame. Sidebar: NEW, SEARCH,
- * BLOCKED, CONFIG (interface / sub-theme when the launcher is absent, delivery reports, unlock) and
+ * BLOCKED, CONFIG (interface / sub-theme when the launcher is absent, delivery reports) and
  * SET DEFAULT while Messages is not the default SMS app (a banner explains why). Search filters by name
  * and number and finds message text (SMS and MMS), grouped per conversation with a match count.
- * Licensing runs here ([Licensing.init] / [Licensing.onAppResumed]).
  */
 class ConversationListActivity : BaseScreen() {
     private val rows = ArrayList<ConversationRowView.Row>()
@@ -48,7 +46,6 @@ class ConversationListActivity : BaseScreen() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        Licensing.init(this)
         observer = object : ContentObserver(main) {
             override fun onChange(selfChange: Boolean) {
                 main.removeCallbacks(reloadTask)
@@ -59,7 +56,6 @@ class ConversationListActivity : BaseScreen() {
 
     override fun onResume() {
         super.onResume()
-        Licensing.onAppResumed(this)
         try {
             contentResolver.registerContentObserver(MessageStore.CHANGES, true, observer)
         } catch (ignored: SecurityException) {
@@ -351,15 +347,13 @@ class ConversationListActivity : BaseScreen() {
         }
     }
 
-    /** CONFIG: interface (own choice only while the launcher is absent), delivery reports, unlock. */
+    /** CONFIG: interface (own choice only while the launcher is absent) and delivery reports. */
     private fun config() {
         val following = MessagesTheme.followingLauncher()
         val reports = MessagesSettings.deliveryReports(this)
-        val unlocked = Licensing.isUnlocked(this)
         val items = buildList {
             add(getString(if (following) R.string.config_interface_following else R.string.config_interface))
             add(getString(if (reports) R.string.config_reports_on else R.string.config_reports_off))
-            if (!unlocked) add(getString(R.string.config_unlock))
             add(getString(R.string.cancel))
         }
         MessagesLook.options(this, getString(R.string.btn_config), items.toTypedArray()) { which ->
@@ -370,7 +364,6 @@ class ConversationListActivity : BaseScreen() {
                 )
                 which == 0 -> pickInterface()
                 which == 1 -> MessagesSettings.setDeliveryReports(this, !reports)
-                which == 2 && !unlocked -> Licensing.openPurchaseScreen(this)
             }
         }
     }

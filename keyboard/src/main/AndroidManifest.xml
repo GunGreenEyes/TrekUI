@@ -4,9 +4,8 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
-    <!-- Play Billing pulls in Google's datatransport (library telemetry), which requests network access.
-         A keyboard must not be able to send anything: strip both. Purchases still work, because Billing
-         talks to the Play Store app over IPC, not over the network. -->
+    <!-- A keyboard must not be able to send anything: if a library ever brings network access in,
+         strip it from the merged manifest. -->
     <uses-permission android:name="android.permission.INTERNET" tools:node="remove" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" tools:node="remove" />
 
@@ -43,7 +42,7 @@
                 android:resource="@xml/method" />
         </service>
 
-        <!-- Setup (enable + select) and settings; the app's launcher entry. Licensing runs here. -->
+        <!-- Setup (enable + select) and settings; the app's launcher entry. -->
         <activity
             android:name=".KeyboardSettingsActivity"
             android:exported="true"
@@ -66,13 +65,5 @@
             android:exported="true"
             android:readPermission="${trekuiSuitePermission}"
             android:writePermission="${trekuiSuitePermission}" />
-
-        <!-- Purchase / unlock screen from :core. -->
-        <activity
-            android:name="com.gungreeneyes.trekui.licensing.PurchaseActivity"
-            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|density|uiMode"
-            android:excludeFromRecents="true"
-            android:exported="false"
-            android:windowSoftInputMode="stateAlwaysHidden" />
     </application>
 </manifest>

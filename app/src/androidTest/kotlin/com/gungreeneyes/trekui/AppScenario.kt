@@ -58,7 +58,6 @@ abstract class AppScenario {
         media = MediaCapture(instrumentation, id)
         scenario = Gherkin(id)
         resetPreferences()
-        forceLicence(true, 0)
         media.startVideo()
     }
 
@@ -102,37 +101,6 @@ abstract class AppScenario {
             .putBoolean("bootSeq", false)
         Interface.COMMAND.apply(e)
         e.putInt("ver", sp.getInt("ver", 0) + 1).commit()
-    }
-
-    /**
-     * Debug-build licence hooks from `com.gungreeneyes.trekui.licensing.Licensing`, called by
-     * reflection so these tests keep compiling while that package evolves.
-     *
-     * @param unlocked     true forces unlocked, false locked, null clears the override
-     * @param trialSeconds session length override in seconds, 0 restores the BuildConfig value
-     * @return false when the licensing package or its hooks are not present
-     */
-    protected fun forceLicence(unlocked: Boolean?, trialSeconds: Int): Boolean {
-        return try {
-            val lic = Class.forName("com.gungreeneyes.trekui.licensing.Licensing")
-            val setUnlocked = lic.getMethod("debugSetUnlocked", Context::class.java, Boolean::class.javaObjectType)
-            val setSeconds = lic.getMethod("debugSetTrialSeconds", Context::class.java, Int::class.java)
-            instrumentation.runOnMainSync {
-                try {
-                    setUnlocked.invoke(null, context, unlocked)
-                    setSeconds.invoke(null, context, trialSeconds)
-                } catch (ex: ReflectiveOperationException) {
-                    throw RuntimeException(ex)
-                }
-            }
-            true
-        } catch (e: ReflectiveOperationException) {
-            Log.i(TAG, "licensing hooks unavailable: $e")
-            false
-        } catch (e: RuntimeException) {
-            Log.i(TAG, "licensing hooks unavailable: $e")
-            false
-        }
     }
 
     /**

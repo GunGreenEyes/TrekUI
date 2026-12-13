@@ -29,7 +29,6 @@ import android.widget.Toast
 import androidx.core.content.ContextCompat
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
-import com.gungreeneyes.trekui.licensing.Licensing
 import com.gungreeneyes.trekui.lockscreen.logic.DecimalDate
 import java.lang.ref.WeakReference
 import java.util.Calendar
@@ -46,13 +45,10 @@ import kotlin.math.roundToInt
  * "dismiss without credentials" API. Unlocking is always [KeyguardManager.requestDismissKeyguard] (on
  * Android 6.0-7.1, which lack it, `FLAG_DISMISS_KEYGUARD`: see [legacyDismissKeyguard]): the system asks for
  * the PIN, pattern, password or biometric and only then lets anything behind it show. A
- * notification's intent, the purchase screen and the non-secure camera are only opened after that
+ * notification's intent and the non-secure camera are only opened after that
  * succeeds. CAMERA uses [MediaStore.INTENT_ACTION_STILL_IMAGE_CAMERA_SECURE] (the camera app's locked mode,
  * which cannot open the gallery), and TORCH only switches the flash. BACK simply reveals the system
  * keyguard.
- *
- * **Licensing.** The wake screen never blocks: when the trial session is over it only shows a small UNLOCK
- * APP chip, which opens the purchase screen after the device has been unlocked.
  */
 class WakeActivity : Activity(), WakeView.Actions, LockHub.Observer {
     private val main = Handler(Looper.getMainLooper())
@@ -231,7 +227,6 @@ class WakeActivity : Activity(), WakeView.Actions, LockHub.Observer {
 
         m.torchAvailable = torchCamera != null
         m.torchOn = torchOn
-        m.trialChip = !Licensing.isUnlocked(this) && Licensing.trialRemainingMillis(this) <= 0
         m.listenerOn = LockListener.isConnected()
         m.items = LockHub.items
         view.setModel(m)
@@ -391,7 +386,7 @@ class WakeActivity : Activity(), WakeView.Actions, LockHub.Observer {
         }
     }
 
-    // ---- camera, unlock, notifications, purchase --------------------------------------------------
+    // ---- camera, unlock, notifications -----------------------------------------------------------
 
     override fun camera() {
         try {
@@ -427,10 +422,6 @@ class WakeActivity : Activity(), WakeView.Actions, LockHub.Observer {
                 // the app withdrew it
             }
         }
-    }
-
-    override fun purchase() {
-        unlockThen { Licensing.openPurchaseScreen(applicationContext) }
     }
 
     /**

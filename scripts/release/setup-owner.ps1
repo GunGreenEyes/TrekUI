@@ -88,11 +88,11 @@ Step 'Play Console (only you can do these; answers are in docs/PLAY_STORE.md)'
    3. Setup > API access: create a service account, grant it Release + store-listing rights on all four apps,
       download its JSON key, then:  .\scripts\release\setup-owner.ps1 -ServiceAccountJson <that file>
    4. For EACH app (com.gungreeneyes.trekui, .messages, .keyboard, .lockscreen):
-        a. Create app: Free, English (US).
+        a. Create app: Paid (a Free app can never become paid), English (US).
         b. First build (once, for all four):  .\scripts\release\ship.ps1 -NoPlay   (check first with -DryRun).
            Download each AAB from the GitHub Release it creates and upload it by hand under
            Testing > Internal testing; accept Play App Signing. Later releases upload automatically.
-        c. Monetize > In-app products: trekui_unlock, one-time, US$0.99, Active.
+        c. Monetize > App pricing: US$0.99. No in-app products.
         d. App content: privacy policy URL, ads = No, content rating (no controlled substances), audience 18+,
            data safety, plus Accessibility API (launcher) / SMS permissions (Messages) declarations.
         e. Store listing: icon, feature graphic, screenshots, descriptions (fastlane/metadata/<app>).

@@ -37,7 +37,7 @@
         android:theme="@style/LockTheme.App"
         android:enableOnBackInvokedCallback="true">
 
-        <!-- Setup and settings: the app's launcher entry (licensing runs here). -->
+        <!-- Setup and settings: the app's launcher entry. -->
         <activity
             android:name=".SettingsActivity"
             android:exported="true"
@@ -82,13 +82,5 @@
             android:exported="true"
             android:readPermission="${trekuiSuitePermission}"
             android:writePermission="${trekuiSuitePermission}" />
-
-        <!-- Purchase / unlock screen from :core. -->
-        <activity
-            android:name="com.gungreeneyes.trekui.licensing.PurchaseActivity"
-            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|density|uiMode"
-            android:excludeFromRecents="true"
-            android:exported="false"
-            android:windowSoftInputMode="stateAlwaysHidden" />
     </application>
 </manifest>

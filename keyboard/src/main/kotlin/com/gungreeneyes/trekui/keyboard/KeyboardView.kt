@@ -23,8 +23,8 @@ import kotlin.math.abs
 import kotlin.math.roundToInt
 
 /**
- * The keyboard, drawn on one Canvas: a suggestion strip (completions, the UNLOCK chip when the trial
- * session is over, the voice key when a voice keyboard exists) above the rows of keys of the current
+ * The keyboard, drawn on one Canvas: a suggestion strip (completions, and the voice key when a voice
+ * keyboard exists) above the rows of keys of the current
  * [KeyLayout]. Keys are painted with the active interface's own cell drawables ([KeyboardLook.cell]),
  * so they look like the launcher's controls in Command, Imperial, Collective, and the console eras;
  * function keys use [KeyIcons].
@@ -53,7 +53,6 @@ internal class KeyboardView(context: Context, private val listener: Listener) : 
         /** Move the cursor one step left (-1) or right (+1). */
         fun onCursor(direction: Int)
         fun onSuggestion(word: String)
-        fun onUnlock()
         fun onVoice()
         /** The empty side in one-handed mode was tapped: move the keys to the other side. */
         fun onSwapHand()
@@ -71,8 +70,6 @@ internal class KeyboardView(context: Context, private val listener: Listener) : 
     private val text = Paint(Paint.ANTI_ALIAS_FLAG).apply { textAlign = Paint.Align.CENTER }
     private val fillPaint = Paint(Paint.ANTI_ALIAS_FLAG)
     private val edge = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.STROKE }
-    private var unlockCell: Drawable? = null
-    private var unlockCellPressed: Drawable? = null
     private val tmp = RectF()
     private val density: Float = context.resources.displayMetrics.density
 
@@ -82,8 +79,6 @@ internal class KeyboardView(context: Context, private val listener: Listener) : 
     private var enterLabel: String? = null
     private var spaceLabel = ""
     private var suggestions: List<String> = emptyList()
-    private var unlockLabel = "UNLOCK"
-    private var unlockChip = false
     private var voiceKey = false
     private var rowPx = 1
     private var oneHanded = Sizing.ONE_HANDED_OFF
@@ -93,7 +88,6 @@ internal class KeyboardView(context: Context, private val listener: Listener) : 
 
     private val slots = mutableListOf<Slot>()
     private val stripRect = RectF()
-    private val unlockRect = RectF()
     private val voiceRect = RectF()
     private val swapRect = RectF()
     private val suggestionRects = mutableListOf<RectF>()
@@ -110,7 +104,7 @@ internal class KeyboardView(context: Context, private val listener: Listener) : 
     private var swiping = false
     private var repeated = false
     private var wordsDeleted = 0
-    /** Strip target on down: suggestion index, or [TARGET_UNLOCK], [TARGET_VOICE], [TARGET_SWAP]; [TARGET_NONE]. */
+    /** Strip target on down: suggestion index, or [TARGET_VOICE], [TARGET_SWAP]; [TARGET_NONE]. */
     private var stripTarget = TARGET_NONE
 
     // ---- popup -----------------------------------------------------------------------------------------
@@ -169,11 +163,9 @@ internal class KeyboardView(context: Context, private val listener: Listener) : 
         invalidate()
     }
 
-    fun setStrip(suggestions: List<String>?, unlock: Boolean, unlockLabel: String, voice: Boolean) {
+    fun setStrip(suggestions: List<String>?, voice: Boolean) {
         this.suggestions = suggestions.orEmpty()
-        val relayout = unlock != unlockChip || voice != voiceKey
-        unlockChip = unlock
-        this.unlockLabel = unlockLabel
+        val relayout = voice != voiceKey
         voiceKey = voice
         if (relayout) rebuild()
         invalidate()
@@ -196,8 +188,6 @@ internal class KeyboardView(context: Context, private val listener: Listener) : 
             s.normal = null
             s.pressed = null
         }
-        unlockCell = null
-        unlockCellPressed = null
         invalidate()
     }
 
@@ -231,17 +221,9 @@ internal class KeyboardView(context: Context, private val listener: Listener) : 
         stripRect.set(0f, 0f, w.toFloat(), stripPx.toFloat())
         var right = (w - pad).toFloat()
         voiceRect.setEmpty()
-        unlockRect.setEmpty()
         if (voiceKey) {
             voiceRect.set(right - stripPx, 0f, right, stripPx.toFloat())
             right -= stripPx
-        }
-        if (unlockChip) {
-            text.textSize = stripPx * 0.36f
-            text.typeface = heavy
-            val cw = text.measureText(unlockLabel) + 28 * density
-            unlockRect.set(right - cw, stripPx * 0.16f, right - 4 * density, stripPx * 0.84f)
-            right -= cw + 4 * density
         }
         val n = 3
         val cell = (right - pad) / n
@@ -309,20 +291,6 @@ internal class KeyboardView(context: Context, private val listener: Listener) : 
                 fillPaint.color = KeyboardLook.grid()
                 c.drawRect(r.left, r.top + stripPx * 0.25f, r.left + maxOf(1f, density), r.bottom - stripPx * 0.25f, fillPaint)
             }
-        }
-        if (!unlockRect.isEmpty) {
-            val normal = unlockCell ?: KeyboardLook.cell(context, KeyboardLook.accent(0), KeyboardLook.PILL, 999f)
-                .also { unlockCell = it }
-            val pressed = unlockCellPressed ?: KeyboardLook.cell(
-                context, KeyboardLook.mix(KeyboardLook.accent(0), Color.WHITE, 0.3f), KeyboardLook.PILL, 999f,
-            ).also { unlockCellPressed = it }
-            val d = if (stripTarget == TARGET_UNLOCK) pressed else normal
-            d.setBounds(unlockRect.left.roundToInt(), unlockRect.top.roundToInt(),
-                unlockRect.right.roundToInt(), unlockRect.bottom.roundToInt())
-            d.draw(c)
-            text.typeface = heavy
-            text.color = KeyboardLook.ink()
-            drawFitted(c, unlockLabel, unlockRect.centerX(), unlockRect.centerY(), stripPx * 0.36f, unlockRect.width())
         }
         if (!voiceRect.isEmpty) {
             icons.mic(c, voiceRect.centerX(), voiceRect.centerY(), stripPx * 0.9f,
@@ -635,9 +603,6 @@ internal class KeyboardView(context: Context, private val listener: Listener) : 
 
     private fun stripHit(x: Float, y: Float): Int {
         if (swapRect.contains(x, y)) return TARGET_SWAP
-        if (!unlockRect.isEmpty && x >= unlockRect.left - 4 * density && x <= unlockRect.right + 4 * density) {
-            return TARGET_UNLOCK
-        }
         if (!voiceRect.isEmpty && voiceRect.contains(x, y)) return TARGET_VOICE
         for (i in 0 until minOf(suggestionRects.size, suggestions.size)) {
             if (suggestionRects[i].contains(x, minOf(y, stripPx - 1f))) return i
@@ -651,7 +616,6 @@ internal class KeyboardView(context: Context, private val listener: Listener) : 
         invalidate()
         if (target != stripHit(x, minOf(y, stripPx - 1f)) && target != TARGET_SWAP) return
         when {
-            target == TARGET_UNLOCK -> listener.onUnlock()
             target == TARGET_VOICE -> listener.onVoice()
             target == TARGET_SWAP -> listener.onSwapHand()
             target in suggestions.indices -> listener.onSuggestion(suggestions[target])
@@ -680,7 +644,6 @@ internal class KeyboardView(context: Context, private val listener: Listener) : 
         const val REPEAT_MS = 55L
 
         const val TARGET_NONE = -1
-        const val TARGET_UNLOCK = -2
         const val TARGET_VOICE = -3
         const val TARGET_SWAP = -4
 

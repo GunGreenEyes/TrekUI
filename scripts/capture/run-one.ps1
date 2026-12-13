@@ -188,7 +188,7 @@ try {
     if ($TestFilter) {
         $slices += ,@('-e', 'tests_regex', $TestFilter)
     } else {
-        foreach ($cls in @('HomeScenarios', 'SettingsScenarios', 'RotationScenarios', 'TrialScenarios')) {
+        foreach ($cls in @('HomeScenarios', 'SettingsScenarios', 'RotationScenarios')) {
             $slices += ,@('-e', 'class', "com.gungreeneyes.trekui.$cls")
         }
         foreach ($iface in @('COMMAND', 'COMMAND_REVEAL', 'IMPERIAL', 'IMPERIAL_REVEAL', 'COLLECTIVE', 'COLLECTIVE_HUB',

@@ -21,7 +21,6 @@ import androidx.core.view.WindowInsetsCompat
 import com.gungreeneyes.trekui.LockLook
 import com.gungreeneyes.trekui.ScreenMetrics
 import com.gungreeneyes.trekui.TrekPrefs
-import com.gungreeneyes.trekui.licensing.Licensing
 import com.gungreeneyes.trekui.lockscreen.logic.EnableRule
 import kotlin.math.max
 import kotlin.math.min
@@ -33,8 +32,7 @@ import kotlin.math.min
  * Rows: WAKE SCREEN (the app's own switch, with the launcher's SUITE › LOCK SCREEN state explained),
  * NOTIFICATION ACCESS (setup flow: a prominent disclosure, then Android's notification-access screen),
  * DISPLAY OVER APPS (Android 10+: lets the listener start the wake screen from the background), SENSITIVE
- * CONTENT, INTERFACE / COLOR THEME (own picker only while the launcher is absent), PREVIEW and the licence.
- * Licensing runs here ([Licensing.init] / [Licensing.onAppResumed]), never on the wake screen.
+ * CONTENT, INTERFACE / COLOR THEME (own picker only while the launcher is absent) and PREVIEW.
  */
 class SettingsActivity : ComponentActivity() {
     private lateinit var root: FrameLayout
@@ -43,13 +41,11 @@ class SettingsActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         WindowCompat.setDecorFitsSystemWindows(window, false)
-        Licensing.init(this)
         rebuild()
     }
 
     override fun onResume() {
         super.onResume()
-        Licensing.onAppResumed(this)
         LockTheme.refresh(this, ::rebuild)
         LockSettings.refreshLauncherFlag(this, ::rebuild)
         LockListener.refreshNow()
@@ -103,7 +99,6 @@ class SettingsActivity : ComponentActivity() {
         column.orientation = LinearLayout.VERTICAL
         addSide(column, getString(R.string.settings_preview), 2, "side_preview") { openPreview() }
         addSide(column, getString(R.string.settings_setup), 3, "side_setup") { showAccessDisclosure() }
-        addSide(column, getString(R.string.settings_unlock), 4, "side_unlock") { Licensing.openPurchaseScreen(this) }
         val scroll = ScrollView(this)
         scroll.isVerticalScrollBarEnabled = false
         scroll.addView(column)
@@ -198,13 +193,6 @@ class SettingsActivity : ComponentActivity() {
                 }
             }
         }
-
-        val unlocked = Licensing.isUnlocked(this)
-        row(
-            list, "row_licence", getString(R.string.row_licence),
-            getString(if (unlocked) R.string.licence_unlocked else R.string.licence_trial),
-            if (unlocked) null else getString(R.string.settings_unlock), 6,
-        ) { Licensing.openPurchaseScreen(this) }
 
         val note = LockLook.text(this, getString(R.string.settings_security_note), 14f, LockLook.textLo())
         note.setPadding(0, LockLook.dp(this, 12f), 0, 0)

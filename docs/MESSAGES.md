@@ -2,7 +2,7 @@
 
 `:messages` is a complete default SMS/MMS app (`com.gungreeneyes.trekui.messages`, develop flavor
 `com.gungreeneyes.trekui.messages.dev`) drawn in the TrekUI interfaces. It depends on `:core` for the look
-(console frame, cells, dialogs, fonts, sounds), licensing and the suite contract, and works with or without
+(console frame, cells, dialogs, fonts, sounds) and the suite contract, and works with or without
 the launcher installed.
 
 ## Features
@@ -40,8 +40,7 @@ the launcher installed.
   → `TrekPrefs.setThemeOverride`, refreshed on every screen resume and cached for cold starts); without it,
   CONFIG › INTERFACE offers the app's own interface and sub-theme picker. Portrait and landscape, phone to
   tablet (`ScreenMetrics`), edge-to-edge with keyboard insets.
-- **Licensing:** the same 12-hour session trial and the same `trekui_unlock` product as every TrekUI app.
-  One purchase unlocks every TrekUI app; an unlocked sibling unlocks Messages through the suite provider.
+- **Pricing:** a one-time purchase on Google Play, like every TrekUI app; no trial and no in-app purchase.
 
 ## Default SMS components
 
@@ -91,7 +90,7 @@ permissions, declare **Default SMS handler** as the core functionality and use t
 > SMS app through Android's role request on first use; it declares every component Android requires of a
 > default SMS app (SMS_DELIVER and WAP_PUSH_DELIVER receivers, a RESPOND_VIA_MESSAGE service and a SENDTO
 > activity). Messages stay on the device in the system SMS/MMS store; the app sends no message content, contacts or
-> phone numbers to any server (its only network use is Google Play Billing for the optional unlock). READ_CONTACTS only shows contact names next
+> phone numbers to any server (it has no internet permission). READ_CONTACTS only shows contact names next
 > to numbers; READ_PHONE_STATE only lists the SIM cards for choosing which SIM sends.
 
 The video Play asks for should show: installing, the role prompt, sending and receiving an SMS and a picture

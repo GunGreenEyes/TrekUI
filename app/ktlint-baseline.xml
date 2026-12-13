@@ -2,7 +2,6 @@
 <baseline version="1.0">
     <file name="src/androidTest/kotlin/com/gungreeneyes/trekui/AppScenario.kt">
         <error line="3" column="1" source="standard:import-ordering" />
-        <error line="115" column="80" source="standard:function-expression-body" />
     </file>
     <file name="src/androidTest/kotlin/com/gungreeneyes/trekui/HomeScenarios.kt">
         <error line="3" column="1" source="standard:import-ordering" />
@@ -235,43 +234,43 @@
         <error line="3" column="1" source="standard:import-ordering" />
     </file>
     <file name="src/main/kotlin/com/gungreeneyes/trekui/MainActivity.kt">
-        <error line="735" column="121" source="standard:max-line-length" />
-        <error line="778" column="121" source="standard:max-line-length" />
-        <error line="847" column="121" source="standard:max-line-length" />
-        <error line="902" column="121" source="standard:max-line-length" />
-        <error line="964" column="120" source="standard:max-line-length" />
-        <error line="990" column="121" source="standard:max-line-length" />
-        <error line="1353" column="121" source="standard:max-line-length" />
-        <error line="1377" column="121" source="standard:max-line-length" />
-        <error line="1384" column="121" source="standard:max-line-length" />
-        <error line="1531" column="121" source="standard:max-line-length" />
-        <error line="1554" column="121" source="standard:max-line-length" />
-        <error line="1600" column="121" source="standard:max-line-length" />
-        <error line="1612" column="121" source="standard:max-line-length" />
-        <error line="1624" column="121" source="standard:max-line-length" />
-        <error line="1640" column="121" source="standard:max-line-length" />
-        <error line="1645" column="121" source="standard:max-line-length" />
-        <error line="1746" column="121" source="standard:max-line-length" />
-        <error line="1771" column="121" source="standard:max-line-length" />
-        <error line="1795" column="121" source="standard:max-line-length" />
-        <error line="1822" column="121" source="standard:max-line-length" />
-        <error line="1974" column="121" source="standard:max-line-length" />
-        <error line="2045" column="121" source="standard:max-line-length" />
-        <error line="2107" column="57" source="standard:function-expression-body" />
-        <error line="2110" column="121" source="standard:max-line-length" />
-        <error line="2229" column="121" source="standard:max-line-length" />
-        <error line="2242" column="121" source="standard:max-line-length" />
-        <error line="2256" column="121" source="standard:max-line-length" />
-        <error line="2276" column="121" source="standard:max-line-length" />
-        <error line="2449" column="121" source="standard:max-line-length" />
-        <error line="2459" column="121" source="standard:max-line-length" />
-        <error line="2492" column="9" source="standard:spacing-between-declarations-with-comments" />
-        <error line="2530" column="9" source="standard:spacing-between-declarations-with-comments" />
-        <error line="2645" column="121" source="standard:max-line-length" />
-        <error line="2659" column="23" source="standard:property-wrapping" />
-        <error line="2659" column="121" source="standard:max-line-length" />
-        <error line="2673" column="121" source="standard:max-line-length" />
-        <error line="2675" column="121" source="standard:max-line-length" />
+        <error line="729" column="121" source="standard:max-line-length" />
+        <error line="772" column="121" source="standard:max-line-length" />
+        <error line="841" column="121" source="standard:max-line-length" />
+        <error line="896" column="121" source="standard:max-line-length" />
+        <error line="958" column="120" source="standard:max-line-length" />
+        <error line="984" column="121" source="standard:max-line-length" />
+        <error line="1347" column="121" source="standard:max-line-length" />
+        <error line="1371" column="121" source="standard:max-line-length" />
+        <error line="1378" column="121" source="standard:max-line-length" />
+        <error line="1525" column="121" source="standard:max-line-length" />
+        <error line="1548" column="121" source="standard:max-line-length" />
+        <error line="1594" column="121" source="standard:max-line-length" />
+        <error line="1606" column="121" source="standard:max-line-length" />
+        <error line="1618" column="121" source="standard:max-line-length" />
+        <error line="1634" column="121" source="standard:max-line-length" />
+        <error line="1639" column="121" source="standard:max-line-length" />
+        <error line="1740" column="121" source="standard:max-line-length" />
+        <error line="1765" column="121" source="standard:max-line-length" />
+        <error line="1789" column="121" source="standard:max-line-length" />
+        <error line="1816" column="121" source="standard:max-line-length" />
+        <error line="1968" column="121" source="standard:max-line-length" />
+        <error line="2039" column="121" source="standard:max-line-length" />
+        <error line="2101" column="57" source="standard:function-expression-body" />
+        <error line="2104" column="121" source="standard:max-line-length" />
+        <error line="2223" column="121" source="standard:max-line-length" />
+        <error line="2236" column="121" source="standard:max-line-length" />
+        <error line="2250" column="121" source="standard:max-line-length" />
+        <error line="2270" column="121" source="standard:max-line-length" />
+        <error line="2443" column="121" source="standard:max-line-length" />
+        <error line="2453" column="121" source="standard:max-line-length" />
+        <error line="2486" column="9" source="standard:spacing-between-declarations-with-comments" />
+        <error line="2524" column="9" source="standard:spacing-between-declarations-with-comments" />
+        <error line="2639" column="121" source="standard:max-line-length" />
+        <error line="2653" column="23" source="standard:property-wrapping" />
+        <error line="2653" column="121" source="standard:max-line-length" />
+        <error line="2667" column="121" source="standard:max-line-length" />
+        <error line="2669" column="121" source="standard:max-line-length" />
     </file>
     <file name="src/main/kotlin/com/gungreeneyes/trekui/MediaPanel.kt">
         <error line="141" column="121" source="standard:max-line-length" />
@@ -408,132 +407,132 @@
         <error line="40" column="1" source="standard:spacing-between-declarations-with-annotations" />
     </file>
     <file name="src/main/kotlin/com/gungreeneyes/trekui/SettingsActivity.kt">
-        <error line="208" column="121" source="standard:max-line-length" />
-        <error line="217" column="121" source="standard:max-line-length" />
-        <error line="337" column="121" source="standard:max-line-length" />
-        <error line="367" column="121" source="standard:max-line-length" />
-        <error line="422" column="121" source="standard:max-line-length" />
-        <error line="476" column="121" source="standard:max-line-length" />
-        <error line="495" column="121" source="standard:max-line-length" />
-        <error line="496" column="121" source="standard:max-line-length" />
-        <error line="498" column="121" source="standard:max-line-length" />
-        <error line="501" column="121" source="standard:max-line-length" />
-        <error line="509" column="121" source="standard:max-line-length" />
-        <error line="518" column="121" source="standard:max-line-length" />
+        <error line="207" column="121" source="standard:max-line-length" />
+        <error line="216" column="121" source="standard:max-line-length" />
+        <error line="336" column="121" source="standard:max-line-length" />
+        <error line="366" column="121" source="standard:max-line-length" />
+        <error line="421" column="121" source="standard:max-line-length" />
+        <error line="472" column="121" source="standard:max-line-length" />
+        <error line="491" column="121" source="standard:max-line-length" />
+        <error line="492" column="121" source="standard:max-line-length" />
+        <error line="494" column="121" source="standard:max-line-length" />
+        <error line="497" column="121" source="standard:max-line-length" />
+        <error line="505" column="121" source="standard:max-line-length" />
+        <error line="514" column="121" source="standard:max-line-length" />
+        <error line="519" column="121" source="standard:max-line-length" />
         <error line="523" column="121" source="standard:max-line-length" />
         <error line="527" column="121" source="standard:max-line-length" />
-        <error line="531" column="121" source="standard:max-line-length" />
+        <error line="530" column="121" source="standard:max-line-length" />
         <error line="534" column="121" source="standard:max-line-length" />
-        <error line="538" column="121" source="standard:max-line-length" />
-        <error line="601" column="121" source="standard:max-line-length" />
-        <error line="612" column="121" source="standard:max-line-length" />
-        <error line="621" column="121" source="standard:max-line-length" />
-        <error line="653" column="121" source="standard:max-line-length" />
-        <error line="713" column="121" source="standard:max-line-length" />
-        <error line="732" column="121" source="standard:max-line-length" />
-        <error line="762" column="121" source="standard:max-line-length" />
-        <error line="803" column="121" source="standard:max-line-length" />
-        <error line="846" column="121" source="standard:max-line-length" />
+        <error line="597" column="121" source="standard:max-line-length" />
+        <error line="608" column="121" source="standard:max-line-length" />
+        <error line="617" column="121" source="standard:max-line-length" />
+        <error line="649" column="121" source="standard:max-line-length" />
+        <error line="709" column="121" source="standard:max-line-length" />
+        <error line="728" column="121" source="standard:max-line-length" />
+        <error line="758" column="121" source="standard:max-line-length" />
+        <error line="799" column="121" source="standard:max-line-length" />
+        <error line="842" column="121" source="standard:max-line-length" />
+        <error line="848" column="121" source="standard:max-line-length" />
         <error line="852" column="121" source="standard:max-line-length" />
-        <error line="856" column="121" source="standard:max-line-length" />
-        <error line="861" column="121" source="standard:max-line-length" />
-        <error line="867" column="121" source="standard:max-line-length" />
-        <error line="877" column="121" source="standard:max-line-length" />
-        <error line="884" column="121" source="standard:max-line-length" />
+        <error line="857" column="121" source="standard:max-line-length" />
+        <error line="863" column="121" source="standard:max-line-length" />
+        <error line="873" column="121" source="standard:max-line-length" />
+        <error line="880" column="121" source="standard:max-line-length" />
+        <error line="915" column="121" source="standard:max-line-length" />
         <error line="919" column="121" source="standard:max-line-length" />
         <error line="923" column="121" source="standard:max-line-length" />
-        <error line="927" column="121" source="standard:max-line-length" />
-        <error line="935" column="121" source="standard:max-line-length" />
-        <error line="947" column="121" source="standard:max-line-length" />
-        <error line="958" column="121" source="standard:max-line-length" />
-        <error line="976" column="121" source="standard:max-line-length" />
-        <error line="983" column="121" source="standard:max-line-length" />
-        <error line="1005" column="121" source="standard:max-line-length" />
-        <error line="1024" column="121" source="standard:max-line-length" />
-        <error line="1120" column="121" source="standard:max-line-length" />
-        <error line="1121" column="121" source="standard:max-line-length" />
-        <error line="1128" column="121" source="standard:max-line-length" />
-        <error line="1150" column="121" source="standard:max-line-length" />
-        <error line="1151" column="121" source="standard:max-line-length" />
-        <error line="1183" column="121" source="standard:max-line-length" />
-        <error line="1214" column="121" source="standard:max-line-length" />
-        <error line="1219" column="121" source="standard:max-line-length" />
-        <error line="1231" column="121" source="standard:max-line-length" />
-        <error line="1327" column="121" source="standard:max-line-length" />
-        <error line="1328" column="121" source="standard:max-line-length" />
-        <error line="1335" column="121" source="standard:max-line-length" />
-        <error line="1337" column="121" source="standard:max-line-length" />
-        <error line="1342" column="121" source="standard:max-line-length" />
-        <error line="1360" column="121" source="standard:max-line-length" />
-        <error line="1362" column="121" source="standard:max-line-length" />
-        <error line="1402" column="121" source="standard:max-line-length" />
-        <error line="1421" column="121" source="standard:max-line-length" />
-        <error line="1460" column="121" source="standard:max-line-length" />
-        <error line="1489" column="121" source="standard:max-line-length" />
+        <error line="931" column="121" source="standard:max-line-length" />
+        <error line="943" column="121" source="standard:max-line-length" />
+        <error line="954" column="121" source="standard:max-line-length" />
+        <error line="972" column="121" source="standard:max-line-length" />
+        <error line="979" column="121" source="standard:max-line-length" />
+        <error line="1001" column="121" source="standard:max-line-length" />
+        <error line="1020" column="121" source="standard:max-line-length" />
+        <error line="1116" column="121" source="standard:max-line-length" />
+        <error line="1117" column="121" source="standard:max-line-length" />
+        <error line="1124" column="121" source="standard:max-line-length" />
+        <error line="1146" column="121" source="standard:max-line-length" />
+        <error line="1147" column="121" source="standard:max-line-length" />
+        <error line="1179" column="121" source="standard:max-line-length" />
+        <error line="1210" column="121" source="standard:max-line-length" />
+        <error line="1215" column="121" source="standard:max-line-length" />
+        <error line="1227" column="121" source="standard:max-line-length" />
+        <error line="1323" column="121" source="standard:max-line-length" />
+        <error line="1324" column="121" source="standard:max-line-length" />
+        <error line="1331" column="121" source="standard:max-line-length" />
+        <error line="1333" column="121" source="standard:max-line-length" />
+        <error line="1338" column="121" source="standard:max-line-length" />
+        <error line="1356" column="121" source="standard:max-line-length" />
+        <error line="1358" column="121" source="standard:max-line-length" />
+        <error line="1398" column="121" source="standard:max-line-length" />
+        <error line="1417" column="121" source="standard:max-line-length" />
+        <error line="1456" column="121" source="standard:max-line-length" />
+        <error line="1485" column="121" source="standard:max-line-length" />
+        <error line="1487" column="121" source="standard:max-line-length" />
         <error line="1491" column="121" source="standard:max-line-length" />
-        <error line="1495" column="121" source="standard:max-line-length" />
-        <error line="1497" column="121" source="standard:max-line-length" />
-        <error line="1498" column="121" source="standard:max-line-length" />
-        <error line="1509" column="121" source="standard:max-line-length" />
-        <error line="1518" column="121" source="standard:max-line-length" />
-        <error line="1527" column="121" source="standard:max-line-length" />
-        <error line="1535" column="121" source="standard:max-line-length" />
-        <error line="1546" column="121" source="standard:max-line-length" />
+        <error line="1493" column="121" source="standard:max-line-length" />
+        <error line="1494" column="121" source="standard:max-line-length" />
+        <error line="1505" column="121" source="standard:max-line-length" />
+        <error line="1514" column="121" source="standard:max-line-length" />
+        <error line="1523" column="121" source="standard:max-line-length" />
+        <error line="1531" column="121" source="standard:max-line-length" />
+        <error line="1542" column="121" source="standard:max-line-length" />
+        <error line="1578" column="121" source="standard:max-line-length" />
         <error line="1582" column="121" source="standard:max-line-length" />
         <error line="1586" column="121" source="standard:max-line-length" />
-        <error line="1590" column="121" source="standard:max-line-length" />
+        <error line="1598" column="121" source="standard:max-line-length" />
+        <error line="1600" column="121" source="standard:max-line-length" />
+        <error line="1601" column="121" source="standard:max-line-length" />
         <error line="1602" column="121" source="standard:max-line-length" />
-        <error line="1604" column="121" source="standard:max-line-length" />
-        <error line="1605" column="121" source="standard:max-line-length" />
-        <error line="1606" column="121" source="standard:max-line-length" />
-        <error line="1612" column="121" source="standard:max-line-length" />
-        <error line="1710" column="121" source="standard:max-line-length" />
-        <error line="1719" column="121" source="standard:max-line-length" />
-        <error line="1746" column="121" source="standard:max-line-length" />
-        <error line="1774" column="121" source="standard:max-line-length" />
-        <error line="1808" column="121" source="standard:max-line-length" />
+        <error line="1608" column="121" source="standard:max-line-length" />
+        <error line="1706" column="121" source="standard:max-line-length" />
+        <error line="1715" column="121" source="standard:max-line-length" />
+        <error line="1742" column="121" source="standard:max-line-length" />
+        <error line="1770" column="121" source="standard:max-line-length" />
+        <error line="1804" column="121" source="standard:max-line-length" />
+        <error line="1805" column="121" source="standard:max-line-length" />
         <error line="1809" column="121" source="standard:max-line-length" />
-        <error line="1813" column="121" source="standard:max-line-length" />
-        <error line="1814" column="121" source="standard:max-line-length" />
-        <error line="1841" column="121" source="standard:max-line-length" />
-        <error line="1862" column="121" source="standard:max-line-length" />
-        <error line="1884" column="121" source="standard:max-line-length" />
-        <error line="1900" column="121" source="standard:max-line-length" />
-        <error line="1911" column="121" source="standard:max-line-length" />
-        <error line="1950" column="121" source="standard:max-line-length" />
-        <error line="1969" column="121" source="standard:max-line-length" />
-        <error line="1995" column="121" source="standard:max-line-length" />
-        <error line="2006" column="121" source="standard:max-line-length" />
-        <error line="2007" column="121" source="standard:max-line-length" />
-        <error line="2051" column="121" source="standard:max-line-length" />
-        <error line="2120" column="121" source="standard:max-line-length" />
-        <error line="2134" column="121" source="standard:max-line-length" />
-        <error line="2145" column="121" source="standard:max-line-length" />
-        <error line="2154" column="121" source="standard:max-line-length" />
-        <error line="2159" column="121" source="standard:max-line-length" />
-        <error line="2177" column="121" source="standard:max-line-length" />
+        <error line="1810" column="121" source="standard:max-line-length" />
+        <error line="1837" column="121" source="standard:max-line-length" />
+        <error line="1858" column="121" source="standard:max-line-length" />
+        <error line="1880" column="121" source="standard:max-line-length" />
+        <error line="1896" column="121" source="standard:max-line-length" />
+        <error line="1907" column="121" source="standard:max-line-length" />
+        <error line="1946" column="121" source="standard:max-line-length" />
+        <error line="1965" column="121" source="standard:max-line-length" />
+        <error line="1991" column="121" source="standard:max-line-length" />
+        <error line="2002" column="121" source="standard:max-line-length" />
+        <error line="2003" column="121" source="standard:max-line-length" />
+        <error line="2047" column="121" source="standard:max-line-length" />
+        <error line="2116" column="121" source="standard:max-line-length" />
+        <error line="2130" column="121" source="standard:max-line-length" />
+        <error line="2141" column="121" source="standard:max-line-length" />
+        <error line="2150" column="121" source="standard:max-line-length" />
+        <error line="2155" column="121" source="standard:max-line-length" />
+        <error line="2173" column="121" source="standard:max-line-length" />
+        <error line="2175" column="121" source="standard:max-line-length" />
         <error line="2179" column="121" source="standard:max-line-length" />
-        <error line="2183" column="121" source="standard:max-line-length" />
-        <error line="2196" column="121" source="standard:max-line-length" />
-        <error line="2198" column="121" source="standard:max-line-length" />
-        <error line="2217" column="121" source="standard:max-line-length" />
-        <error line="2237" column="23" source="standard:property-wrapping" />
-        <error line="2237" column="121" source="standard:max-line-length" />
+        <error line="2192" column="121" source="standard:max-line-length" />
+        <error line="2194" column="121" source="standard:max-line-length" />
+        <error line="2213" column="121" source="standard:max-line-length" />
+        <error line="2233" column="23" source="standard:property-wrapping" />
+        <error line="2233" column="121" source="standard:max-line-length" />
+        <error line="2234" column="121" source="standard:max-line-length" />
         <error line="2238" column="121" source="standard:max-line-length" />
-        <error line="2242" column="121" source="standard:max-line-length" />
-        <error line="2258" column="121" source="standard:max-line-length" />
-        <error line="2261" column="121" source="standard:max-line-length" />
-        <error line="2292" column="121" source="standard:max-line-length" />
-        <error line="2306" column="121" source="standard:max-line-length" />
-        <error line="2326" column="121" source="standard:max-line-length" />
-        <error line="2357" column="121" source="standard:max-line-length" />
-        <error line="2368" column="121" source="standard:max-line-length" />
-        <error line="2455" column="121" source="standard:max-line-length" />
-        <error line="2458" column="121" source="standard:max-line-length" />
-        <error line="2566" column="120" source="standard:max-line-length" />
-        <error line="2569" column="121" source="standard:max-line-length" />
-        <error line="2645" column="121" source="standard:max-line-length" />
-        <error line="2647" column="121" source="standard:max-line-length" />
+        <error line="2254" column="121" source="standard:max-line-length" />
+        <error line="2257" column="121" source="standard:max-line-length" />
+        <error line="2288" column="121" source="standard:max-line-length" />
+        <error line="2302" column="121" source="standard:max-line-length" />
+        <error line="2322" column="121" source="standard:max-line-length" />
+        <error line="2353" column="121" source="standard:max-line-length" />
+        <error line="2364" column="121" source="standard:max-line-length" />
+        <error line="2451" column="121" source="standard:max-line-length" />
+        <error line="2454" column="121" source="standard:max-line-length" />
+        <error line="2562" column="120" source="standard:max-line-length" />
+        <error line="2565" column="121" source="standard:max-line-length" />
+        <error line="2641" column="121" source="standard:max-line-length" />
+        <error line="2643" column="121" source="standard:max-line-length" />
     </file>
     <file name="src/main/kotlin/com/gungreeneyes/trekui/ShadeView.kt">
         <error line="180" column="121" source="standard:max-line-length" />
@@ -766,8 +765,5 @@
         <error line="3" column="1" source="standard:import-ordering" />
         <error line="96" column="121" source="standard:max-line-length" />
         <error line="97" column="121" source="standard:max-line-length" />
-    </file>
-    <file name="src/test/kotlin/com/gungreeneyes/trekui/licensing/EntitlementTest.kt">
-        <error line="209" column="121" source="standard:max-line-length" />
     </file>
 </baseline>

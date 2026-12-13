@@ -35,7 +35,7 @@
         android:theme="@style/MessagesTheme"
         android:enableOnBackInvokedCallback="true">
 
-        <!-- Conversation list: the app's main screen (licensing runs here). -->
+        <!-- Conversation list: the app's main screen. -->
         <activity
             android:name=".ConversationListActivity"
             android:exported="true"
@@ -155,13 +155,5 @@
             android:exported="true"
             android:readPermission="${trekuiSuitePermission}"
             android:writePermission="${trekuiSuitePermission}" />
-
-        <!-- Purchase / unlock screen from :core. -->
-        <activity
-            android:name="com.gungreeneyes.trekui.licensing.PurchaseActivity"
-            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|density|uiMode"
-            android:excludeFromRecents="true"
-            android:exported="false"
-            android:windowSoftInputMode="stateAlwaysHidden" />
     </application>
 </manifest>

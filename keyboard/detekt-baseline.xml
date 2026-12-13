@@ -6,7 +6,6 @@
     <ID>CyclomaticComplexMethod:KeyboardView.kt$KeyboardView$private fun drawKey(c: Canvas, s: Slot)</ID>
     <ID>CyclomaticComplexMethod:KeyboardView.kt$KeyboardView$private fun move(x: Float, y: Float)</ID>
     <ID>CyclomaticComplexMethod:KeyboardView.kt$KeyboardView$private fun release(commit: Boolean)</ID>
-    <ID>LongMethod:KeyboardView.kt$KeyboardView$private fun rebuild()</ID>
     <ID>LongParameterList:KeyIcons.kt$KeyIcons$(c: Canvas, cx: Float, cy: Float, s: Float, color: Int, on: Boolean, locked: Boolean)</ID>
     <ID>LongParameterList:KeyboardLook.kt$KeyboardLook$(c: Context, title: View?, footer: View?, sidebar: View?, content: View, sidebarDp: Float)</ID>
     <ID>LongParameterList:KeyboardView.kt$KeyboardView$(c: Canvas, s: String?, cx: Float, cy: Float, size: Float, maxW: Float)</ID>
@@ -77,8 +76,6 @@
     <ID>MagicNumber:KeyboardView.kt$KeyboardView$0.2f</ID>
     <ID>MagicNumber:KeyboardView.kt$KeyboardView$0.32f</ID>
     <ID>MagicNumber:KeyboardView.kt$KeyboardView$0.35f</ID>
-    <ID>MagicNumber:KeyboardView.kt$KeyboardView$0.36f</ID>
-    <ID>MagicNumber:KeyboardView.kt$KeyboardView$0.3f</ID>
     <ID>MagicNumber:KeyboardView.kt$KeyboardView$0.42f</ID>
     <ID>MagicNumber:KeyboardView.kt$KeyboardView$0.44f</ID>
     <ID>MagicNumber:KeyboardView.kt$KeyboardView$0.48f</ID>
@@ -86,7 +83,6 @@
     <ID>MagicNumber:KeyboardView.kt$KeyboardView$0.5f</ID>
     <ID>MagicNumber:KeyboardView.kt$KeyboardView$0.6f</ID>
     <ID>MagicNumber:KeyboardView.kt$KeyboardView$0.75f</ID>
-    <ID>MagicNumber:KeyboardView.kt$KeyboardView$0.84f</ID>
     <ID>MagicNumber:KeyboardView.kt$KeyboardView$0.85f</ID>
     <ID>MagicNumber:KeyboardView.kt$KeyboardView$0.88f</ID>
     <ID>MagicNumber:KeyboardView.kt$KeyboardView$0.8f</ID>
@@ -106,7 +102,6 @@
     <ID>MagicNumber:KeyboardView.kt$KeyboardView$6f</ID>
     <ID>MagicNumber:KeyboardView.kt$KeyboardView$8</ID>
     <ID>MagicNumber:KeyboardView.kt$KeyboardView$9</ID>
-    <ID>MagicNumber:KeyboardView.kt$KeyboardView$999f</ID>
     <ID>MagicNumber:KeyboardView.kt$KeyboardView.Companion$3</ID>
     <ID>MagicNumber:KeyboardView.kt$KeyboardView.Companion$30</ID>
     <ID>MagicNumber:KeyboardView.kt$KeyboardView.Companion$4</ID>
@@ -158,17 +153,14 @@
     <ID>SwallowedException:KeyboardSettingsActivity.kt$KeyboardSettingsActivity$e: PackageManager.NameNotFoundException</ID>
     <ID>SwallowedException:KeyboardSettingsActivity.kt$KeyboardSettingsActivity$e: RuntimeException</ID>
     <ID>SwallowedException:KeyboardTheme.kt$KeyboardTheme$e: PackageManager.NameNotFoundException</ID>
-    <ID>SwallowedException:TrekKeyboardService.kt$TrekKeyboardService$e: RuntimeException</ID>
     <ID>SwallowedException:WordStore.kt$WordStore$e: IOException</ID>
     <ID>SwallowedException:WordStore.kt$WordStore$e: RuntimeException</ID>
     <ID>TooGenericExceptionCaught:KeyboardLook.kt$KeyboardLook$e: RuntimeException</ID>
     <ID>TooGenericExceptionCaught:KeyboardSettingsActivity.kt$KeyboardSettingsActivity$e: RuntimeException</ID>
-    <ID>TooGenericExceptionCaught:TrekKeyboardService.kt$TrekKeyboardService$e: RuntimeException</ID>
     <ID>TooGenericExceptionCaught:WordStore.kt$WordStore$e: RuntimeException</ID>
     <ID>TooManyFunctions:KeyboardLook.kt$KeyboardLook</ID>
     <ID>TooManyFunctions:KeyboardSettingsActivity.kt$KeyboardSettingsActivity : Activity</ID>
     <ID>TooManyFunctions:KeyboardView.kt$KeyboardView : View</ID>
-    <ID>TooManyFunctions:KeyboardView.kt$KeyboardView$Listener</ID>
     <ID>TooManyFunctions:Layouts.kt$Layouts</ID>
     <ID>TooManyFunctions:TrekKeyboardService.kt$TrekKeyboardService : InputMethodService</ID>
     <ID>TooManyFunctions:TrekKeyboardService.kt$TrekKeyboardService$Keys : Listener</ID>

@@ -28,10 +28,10 @@ On Windows, use `gradlew.bat` and set `JAVA_HOME` to the JDK 21. If Gradle waits
 
 **Flavors:**
 
-| Flavor | Application ID | Name | Trial | Notes |
-|---|---|---|---|---|
-| `develop` | `com.gungreeneyes.trekui.dev` | TrekUI Dev | 12 hours (720 min) | Use this for everything you build and test |
-| `production` | `com.gungreeneyes.trekui` | TrekUI | 12 hours | Google Play |
+| Flavor | Application ID | Name | Notes |
+|---|---|---|---|
+| `develop` | `com.gungreeneyes.trekui.dev` | TrekUI Dev | Use this for everything you build and test |
+| `production` | `com.gungreeneyes.trekui` | TrekUI | Google Play: a paid app ($0.99 up front), no in-app purchases |
 
 Build types are `debug` and `release` (R8, upload-key signing). The version lives in `version.properties`.
 
@@ -85,7 +85,7 @@ scripts/release/ship.sh --track internal          # Windows: .\scripts\release\s
 | What | Where |
 |---|---|
 | Launcher code | `app/src/main/kotlin/com/gungreeneyes/trekui/` |
-| Shared code (look, sounds, suite contract, licensing in `…/licensing/`) | `core/src/main/kotlin/com/gungreeneyes/trekui/` |
+| Shared code (look, sounds, suite contract) | `core/src/main/kotlin/com/gungreeneyes/trekui/` |
 | Companion code | `messages/`, `keyboard/`, `lockscreen/` `src/main/kotlin/com/gungreeneyes/trekui/…` |
 | Bundled shared assets (fonts, glyphs, sound manifest) | `core/src/main/assets/` |
 | Launcher assets (badges, quick-panel and app-theme art, wallpapers) | `app/src/main/assets/` |
@@ -101,6 +101,6 @@ scripts/release/ship.sh --track internal          # Windows: .\scripts\release\s
 ## Useful facts
 
 - **Settings flow:** settings live in `Prefs` (`SharedPreferences("trekui")`). After a change that affects the home, call `Prefs.bump()`, and `MainActivity` rebuilds its UI on the next resume.
-- **Testing the trial:** debug builds accept intent extras that force the trial state (`Licensing.EXTRA_DEBUG_*`), which is useful in tests.
+- **Pricing:** every app is paid up front on Google Play (from 48). There is no trial, licensing or billing code; don't add any without the owner's say-so.
 - **Phones as test devices:** `adb install -r app/build/outputs/apk/develop/debug/*.apk`, then press Home and choose TrekUI Dev.
 - **No network for weather in tests:** the weather panel shows placeholders without network, and that is expected.

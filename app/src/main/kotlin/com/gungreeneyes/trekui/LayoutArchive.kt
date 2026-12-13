@@ -90,7 +90,7 @@ internal object LayoutArchive {
         "ha_", // Home Assistant URL, token and entity list (HomeAssistant)
         "appWidget", // hosted widget ids are allocated per device (WidgetSlots)
         "redAlertSince", "redAlertUntil", // a red alert in progress (RedAlert)
-        "ent.", "trial.", "debug.", // licensing state (kept in its own file; listed for safety)
+        "ent.", "trial.", "debug.", // licensing state of builds before 48 (never exported)
     )
 
     /** Lower-case fragments that mark a key as credential-like wherever they appear. */

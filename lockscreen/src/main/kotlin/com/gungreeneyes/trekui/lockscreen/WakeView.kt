@@ -52,7 +52,6 @@ class WakeView(context: Context, private val actions: Actions) : View(context) {
         /** -1 previous, 0 play/pause, 1 next. */
         fun media(command: Int)
         fun openItem(item: LockItem)
-        fun purchase()
     }
 
     /** Everything the view draws; filled by [WakeActivity]. */
@@ -70,7 +69,6 @@ class WakeView(context: Context, private val actions: Actions) : View(context) {
         var mediaPlaying = false
         var torchAvailable = false
         var torchOn = false
-        var trialChip = false
         var listenerOn = true
         var items: List<LockItem> = emptyList()
     }
@@ -235,7 +233,6 @@ class WakeView(context: Context, private val actions: Actions) : View(context) {
             drawActions(canvas, actionsRect)
         }
 
-        if (model.trialChip) drawTrialChip(canvas, area, bar)
         canvas.restore()
     }
 
@@ -532,26 +529,6 @@ class WakeView(context: Context, private val actions: Actions) : View(context) {
         val fm = text.fontMetrics
         c.drawText(fit, 0, fit.length, r.centerX(), r.centerY() - (fm.ascent + fm.descent) / 2f, text)
         text.textAlign = Paint.Align.LEFT
-    }
-
-    /** The trial-ended chip: opens the purchase screen, but only after the device is unlocked. */
-    private fun drawTrialChip(c: Canvas, area: RectF, bar: Float) {
-        text.typeface = heavy
-        text.textSize = sp(12f)
-        val label = s(R.string.wake_trial_chip)
-        val w = text.measureText(label) + dp(20f)
-        val h = max(dp(28f), bar + dp(8f))
-        val chip = RectF(area.right - w, area.top + bar + dp(8f), area.right, area.top + bar + dp(8f) + h)
-        cell(c, chip, LockLook.alert(), LockLook.alert(), true)
-        text.color = LockLook.ink()
-        text.textAlign = Paint.Align.CENTER
-        val fm = text.fontMetrics
-        c.drawText(label, chip.centerX(), chip.centerY() - (fm.ascent + fm.descent) / 2f, text)
-        text.textAlign = Paint.Align.LEFT
-        // a bigger touch target than the chip itself
-        val hit = RectF(chip)
-        hit.inset(0f, -dp(8f))
-        regions.add(Region(4, hit, s(R.string.wake_trial_spoken), actions::purchase))
     }
 
     /** A cell in the interface's geometry: pill or rounded (rails), chamfered, square lattice or paper card. */

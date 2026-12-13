@@ -8,7 +8,7 @@ A suite of four Android apps (a home-screen launcher, an SMS/MMS app, a keyboard
 
 ### History
 
-TrekUI began as a Java app and was converted module by module to Kotlin, with every unit test and instrumented scenario converted alongside the code; no Java sources remain. The application IDs, signing key, `trekui_unlock` product and version numbering never changed, so every release installs over the last as an ordinary update and users keep their settings and their unlock. Google Play uploads, the privacy policy and the scheduled maintenance tasks all come from this repository. The remaining phases of the plan (Compose, DataStore) are in [docs/KOTLIN_PORT.md](docs/KOTLIN_PORT.md).
+TrekUI began as a Java app and was converted module by module to Kotlin, with every unit test and instrumented scenario converted alongside the code; no Java sources remain. The application IDs, signing key and version numbering never changed, so every release installs over the last as an ordinary update and users keep their settings. From release 48 every app is sold up front on Google Play, with no trial and no in-app purchase. Google Play uploads, the privacy policy and the scheduled maintenance tasks all come from this repository. The remaining phases of the plan (Compose, DataStore) are in [docs/KOTLIN_PORT.md](docs/KOTLIN_PORT.md).
 
 ## Screenshots
 
@@ -39,7 +39,7 @@ More on the [project site's gallery](https://gungreeneyes.github.io/TrekUI/#gall
 - [Supported devices](#supported-devices)
 - [Install on a test device](#install-on-a-test-device)
 - [Features](#features)
-- [Free to try, $0.99 to keep](#free-to-try-099-to-keep)
+- [Pricing](#pricing)
 - [Permissions and privacy](#permissions-and-privacy)
 - [Build from source](#build-from-source)
 - [Releasing and staying current](#releasing-and-staying-current)
@@ -48,7 +48,7 @@ More on the [project site's gallery](https://gungreeneyes.github.io/TrekUI/#gall
 
 ## The four apps
 
-All four share one `:core` library (look, fonts, sounds, licensing, the suite contract), one version number and one signing key. Each works on its own; installed together, the companions follow the launcher's interface and sub-theme.
+All four share one `:core` library (look, fonts, sounds, the suite contract), one version number and one signing key. Each works on its own; installed together, the companions follow the launcher's interface and sub-theme.
 
 | App | Module | Package (develop build) | What it is |
 |---|---|---|---|
@@ -69,7 +69,7 @@ The five interfaces, all starship consoles: COMMAND (11 colour themes), IMPERIAL
 - phones in landscape and in multi-window;
 - large display-size and font settings.
 
-The floor is `minSdk` **23 (Android 6.0)**, the lowest AndroidX and Play Billing allow, and `targetSdk` is **37**. Phones from 2016 shipped Android 6.0 to 7.1, so all of them are covered. Newer APIs are guarded by version checks with a fallback for Android 6.0–7.1; the few features those versions cannot offer at all are listed in [docs/PLATFORM_UPDATES.md](docs/PLATFORM_UPDATES.md#features-that-need-a-newer-android). No screen hard-codes sizes or orientation: everything is sized from the window by `ScreenMetrics` (size classes, margins, columns, a UI scale clamped to 0.85–1.6), edge-to-edge, with status bar, navigation bar, display cutouts and keyboard insets handled on every API level.
+The floor is `minSdk` **23 (Android 6.0)**, the lowest AndroidX allows, and `targetSdk` is **37**. Phones from 2016 shipped Android 6.0 to 7.1, so all of them are covered. Newer APIs are guarded by version checks with a fallback for Android 6.0–7.1; the few features those versions cannot offer at all are listed in [docs/PLATFORM_UPDATES.md](docs/PLATFORM_UPDATES.md#features-that-need-a-newer-android). No screen hard-codes sizes or orientation: everything is sized from the window by `ScreenMetrics` (size classes, margins, columns, a UI scale clamped to 0.85–1.6), edge-to-edge, with status bar, navigation bar, display cutouts and keyboard insets handled on every API level.
 
 ### How it is tested
 
@@ -120,8 +120,8 @@ Without a checkout, download the APKs from [GitHub Releases](https://github.com/
 
 ### 2. Pick the right APK
 
-- **`production-release`** is what testers should install. It is the store build: normal package names, 12-hour trial sessions, no test hooks.
-- **`develop-debug`** installs **next to** it as a separate app ("TrekUI Dev", "TrekUI Messages Dev", and so on; package suffix `.dev`). It has 12-hour trial sessions and test hooks (in the launcher's purchase screen, long-press the header to simulate the purchase; debug intent extras are listed in [docs/MONETIZATION.md](docs/MONETIZATION.md#test-hooks)). The develop apps share the unlock with each other, not with the production apps.
+- **`production-release`** is what testers should install. It is the store build: normal package names, no test hooks.
+- **`develop-debug`** installs **next to** it as a separate app ("TrekUI Dev", "TrekUI Messages Dev", and so on; package suffix `.dev`). The develop apps follow each other's interface choice, not the production apps'.
 
 ### 3. Signing: what installs over what
 
@@ -225,14 +225,13 @@ Choose the interface in **CONFIG › INTERFACE** (family, then interface), and i
 - Shift and caps lock, long-press accents and digits, space-bar cursor, swipe left from DELETE to remove words; enter key labelled GO / SEARCH / SEND / NEXT / DONE.
 - Up to three word completions (no autocorrect); nothing is learned in password or incognito fields.
 - Synthesized key clicks, vibration, S–XL key heights per orientation, one-handed mode, number row.
-- Typing never stops when a trial session ends; a small UNLOCK chip appears instead.
 
 ### TrekUI Lock Screen
 
 - Big clock, date, an original decimal date (each year is 1000 units), next alarm, battery and charging, media controls.
 - The notification list, never less private than Android's own lock screen (secret notifications never shown; private ones as the app name unless SHOW SENSITIVE CONTENT is on and Android allows it).
 - CAMERA (the camera's secure mode) and TORCH.
-- Swipe up or tap UNLOCK to hand over to Android's keyguard. No foreground service, accessibility service or device admin; an ended trial never blocks unlocking.
+- Swipe up or tap UNLOCK to hand over to Android's keyguard. No foreground service, accessibility service or device admin.
 
 ### Sounds
 
@@ -240,13 +239,12 @@ No recordings ship with any app. The launcher plays its own synthesized sounds; 
 
 The launcher's own sounds can be fixed or added without an app update: it checks the sound update channel at `https://mindattic.com/gungreeneyes/trekui/sfx/` (checksum-verified, falls back to the built-in sounds; publish with `python -I tools/sounds/publish-sfx.py`). See [docs/SOUNDS.md](docs/SOUNDS.md#sound-update-channel-mindatticcom).
 
-## Free to try, $0.99 to keep
+## Pricing
 
-- Every app is free, has **no ads and no subscriptions**, and every feature works from the first launch.
-- Without a licence, each **trial session lasts 12 hours**. When it ends, a purchase screen offers the one-time **$0.99 unlock** (`trekui_unlock`, Google Play in-app purchase), another session, or another home app. The launcher shows it only on its own home screen, never over another app; the keyboard and lock screen never block typing or unlocking.
-- **One purchase in any of the four apps unlocks all of them.** It is permanent, restores on your other devices signed in to the same Google account, and works offline once granted.
+- Each app is a **one-time $0.99 purchase on Google Play** (from release 48). Every feature is included: **no trial, no in-app purchases, no ads and no subscriptions**.
+- Google Play handles the purchase, refunds and installs on your other devices; the apps contain no licensing or billing code.
 
-Design and Play policy notes: [docs/MONETIZATION.md](docs/MONETIZATION.md).
+Background: [docs/MONETIZATION.md](docs/MONETIZATION.md).
 
 ## Permissions and privacy
 
@@ -254,12 +252,12 @@ None of the apps has analytics, ads or accounts, and no app sends data to a deve
 
 | App | Network use | Notable permissions |
 |---|---|---|
-| Launcher | What you turn on: weather (Open-Meteo), your Govee / Nest / Home Assistant devices, sound downloads, Google Play for the purchase; plus a daily check of mindattic.com for updated app sounds (a plain GET, no identifier) | optional contacts, call log, calendar and approximate location; notification access (shade, media, badges) if you grant it; call phone |
-| Messages | Google Play Billing only; message content stays in the system SMS/MMS store | SMS and MMS (default SMS handler), contacts (names), phone state (SIM list), notifications |
-| Keyboard | **None**: `INTERNET` is removed from the manifest | the input-method binding and billing |
-| Lock Screen | Google Play Billing only; notifications are held in memory while shown | notification access, optional "display over other apps" |
+| Launcher | What you turn on: weather (Open-Meteo), your Govee / Nest / Home Assistant devices, sound downloads; plus a daily check of mindattic.com for updated app sounds (a plain GET, no identifier) | optional contacts, call log, calendar and approximate location; notification access (shade, media, badges) if you grant it; call phone |
+| Messages | **None** (no `INTERNET` permission); messages go only through your carrier and stay in the system SMS/MMS store | SMS and MMS (default SMS handler), contacts (names), phone state (SIM list), notifications |
+| Keyboard | **None**: `INTERNET` is removed from the manifest | the input-method binding |
+| Lock Screen | **None** (no `INTERNET` permission); notifications are held in memory while shown | notification access, optional "display over other apps" |
 
-Details: [PRIVACY.md](PRIVACY.md) (the launcher's policy, also at the [project site](https://gungreeneyes.github.io/TrekUI/privacy.html)), [docs/MESSAGES.md](docs/MESSAGES.md), [docs/KEYBOARD.md](docs/KEYBOARD.md#privacy), [docs/LOCKSCREEN.md](docs/LOCKSCREEN.md) and the Play declarations in [docs/PLAY_STORE.md](docs/PLAY_STORE.md).
+Details: [PRIVACY.md](PRIVACY.md) (every app's policy, also at the [project site](https://gungreeneyes.github.io/TrekUI/privacy.html)), [docs/MESSAGES.md](docs/MESSAGES.md), [docs/KEYBOARD.md](docs/KEYBOARD.md#privacy), [docs/LOCKSCREEN.md](docs/LOCKSCREEN.md) and the Play declarations in [docs/PLAY_STORE.md](docs/PLAY_STORE.md).
 
 ## Build from source
 
@@ -284,10 +282,10 @@ Common tasks (on Windows use `gradlew.bat`):
 
 Prefix a task with a module to build one app, e.g. `./gradlew :messages:assembleDevelopDebug`.
 
-| Flavor | Package | App name | Trial session |
-|---|---|---|---|
-| `develop` | `…` + `.dev` | "… Dev" | 12 hours (720 min) |
-| `production` | `com.gungreeneyes.trekui[.messages/.keyboard/.lockscreen]` | TrekUI, TrekUI Messages, … | 12 hours |
+| Flavor | Package | App name |
+|---|---|---|
+| `develop` | `…` + `.dev` | "… Dev" |
+| `production` | `com.gungreeneyes.trekui[.messages/.keyboard/.lockscreen]` | TrekUI, TrekUI Messages, … |
 
 Build types are `debug` (no shrinking) and `release` (R8, signed with the upload key from `signing/release.properties` or `TREKUI_*` variables, else the debug key). The version lives only in `version.properties`: one whole number for `versionName` and `versionCode` alike (this release **45**, the next **46**).
 
@@ -306,7 +304,7 @@ More: [docs/BUILD.md](docs/BUILD.md) (toolchain, flavors, signing, troubleshooti
 
 ```
 app/                 TrekUI Launcher (Kotlin, Canvas-drawn views, no XML layouts)
-core/                shared library: look, fonts, sounds, licensing (trials + Play Billing), suite contract
+core/                shared library: look, fonts, sounds, suite contract
 */src/main/kotlin/   each module's sources (package com.gungreeneyes.trekui…)
 messages/            TrekUI Messages: default SMS/MMS app
 keyboard/            TrekUI Keyboard: input method
@@ -327,14 +325,13 @@ tools/               art, glyph, font and sound-catalogue generators (Python/Nod
 
 | Doc | Covers |
 |---|---|
-| [ARCHITECTURE.md](docs/ARCHITECTURE.md) | code structure, interfaces, panels, licensing, responsive layout |
+| [ARCHITECTURE.md](docs/ARCHITECTURE.md) | code structure, interfaces, panels, responsive layout |
 | [BUILD.md](docs/BUILD.md) | toolchain, flavors, build types, `dist`, versioning, signing |
 | [TESTING.md](docs/TESTING.md) | unit tests, Robolectric screenshots, instrumented scenarios, emulator matrix |
 | [RELEASE.md](docs/RELEASE.md) | pipelines, ship script, one-time setup, Play tracks, hotfixes |
 | [PLAY_STORE.md](docs/PLAY_STORE.md) | Play Console checklist and declarations |
-| [PLAY_BILLING_SETUP.md](docs/PLAY_BILLING_SETUP.md) | the in-app product and licence testing |
 | [PLATFORM_UPDATES.md](docs/PLATFORM_UPDATES.md) | supported phones and queued platform upgrades |
-| [MONETIZATION.md](docs/MONETIZATION.md) | trial and unlock design, test hooks |
+| [MONETIZATION.md](docs/MONETIZATION.md) | pricing decision and launcher market research |
 | [MESSAGES.md](docs/MESSAGES.md) · [KEYBOARD.md](docs/KEYBOARD.md) · [LOCKSCREEN.md](docs/LOCKSCREEN.md) | the companion apps |
 | [SOUNDS.md](docs/SOUNDS.md) | synthesized sounds and the download catalogue |
 | [REMOTE_DEVELOPMENT.md](docs/REMOTE_DEVELOPMENT.md) | working from a phone |

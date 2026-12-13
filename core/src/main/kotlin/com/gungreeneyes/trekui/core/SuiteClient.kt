@@ -3,56 +3,14 @@ package com.gungreeneyes.trekui.core
 import android.content.Context
 import android.content.pm.PackageManager
 import android.net.Uri
-import android.os.Handler
-import android.os.Looper
-import com.gungreeneyes.trekui.licensing.Licensing
-import java.util.concurrent.ExecutorService
-import java.util.concurrent.Executors
 
 /**
- * Reads sibling TrekUI apps' [SuiteProvider]s: "is any installed sibling unlocked?" (one purchase
- * unlocks every TrekUI app). A sibling only counts when it is signed with this app's key and actually owns
- * the provider authority, so a look-alike package installed from elsewhere can never grant an unlock.
- *
- * Queries run on one background daemon thread ("trekui-suite"); results are posted to the main thread.
+ * Reads the launcher's [SuiteProvider]: its interface / sub-theme / sound-set choice and its LOCK SCREEN
+ * switch, which the companion apps follow. The launcher only counts when it is signed with this app's key
+ * and actually owns the provider authority, so a look-alike package installed from elsewhere is never read.
+ * Every call blocks; callers run it off the main thread.
  */
 object SuiteClient {
-    /** Result of [checkSiblingsAsync], delivered on the main thread. */
-    fun interface Callback {
-        fun onDone(unlockedBySibling: Boolean)
-    }
-
-    private val IO: ExecutorService = Executors.newSingleThreadExecutor { r ->
-        Thread(r, "trekui-suite").apply { isDaemon = true }
-    }
-    private val MAIN = Handler(Looper.getMainLooper())
-
-    /**
-     * Asks every installed sibling (in the background) whether it owns its own purchase; the first that
-     * does gets cached through [Licensing.grantFromSibling]. A cached grant whose sibling now answers that
-     * it owns no purchase (refunded) is revoked first. `callback` may be null.
-     */
-    @JvmStatic
-    fun checkSiblingsAsync(context: Context, callback: Callback?) {
-        val app = context.applicationContext
-        IO.execute {
-            val grantor = Licensing.suiteGrantSource(app)
-            if (grantor != null && ownsPurchase(app, grantor) == false) Licensing.revokeSiblingGrant(app, grantor)
-            val from = firstUnlockedSibling(app)
-            val granted = from != null && Licensing.grantFromSibling(app, from)
-            if (callback != null) MAIN.post { callback.onDone(granted) }
-        }
-    }
-
-    /** The package of the first trusted sibling reporting its own purchase, or null. Blocking. */
-    @JvmStatic
-    fun firstUnlockedSibling(context: Context): String? =
-        SuiteContract.siblingPackages(context.packageName).firstOrNull { pkg -> ownsPurchase(context, pkg) == true }
-
-    /** Does trusted sibling `pkg` report its own purchase? Null when it can't be trusted or read. Blocking. */
-    private fun ownsPurchase(context: Context, pkg: String): Boolean? =
-        SuiteContract.parseOwnPurchase(query(context, pkg, SuiteContract.PATH_UNLOCK))
-
     /** The launcher's published theme choice, or null (not installed, untrusted, or no answer). Blocking. */
     @JvmStatic
     fun launcherTheme(context: Context): SuiteTheme? {

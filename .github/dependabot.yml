@@ -15,8 +15,6 @@ updates:
     labels: [dependencies, platform-upgrade]
     groups:
       # First matching group wins, so the narrow groups come before the broad ones.
-      play-billing:
-        patterns: ["com.android.billingclient*"]
       test-libraries:
         patterns: ["junit*", "org.robolectric*", "com.google.truth*", "androidx.test*"]
       android-gradle-plugin:

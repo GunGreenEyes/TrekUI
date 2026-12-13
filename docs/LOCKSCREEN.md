@@ -41,12 +41,11 @@ The launcher's switch is read across processes, so it is cached. It is refreshed
 ### Security: why it never weakens the lock
 
 - The activity only *occludes* the keyguard (`showWhenLocked`). It never calls a dismiss-without-credentials API, holds no Device Admin, and has no AccessibilityService.
-- Every way past it calls `KeyguardManager.requestDismissKeyguard`, so Android asks for the PIN, pattern, password or biometric. A notification's `contentIntent`, the purchase screen and the regular camera run only in `onDismissSucceeded`. Cancelling the bouncer leaves the wake screen up.
+- Every way past it calls `KeyguardManager.requestDismissKeyguard`, so Android asks for the PIN, pattern, password or biometric. A notification's `contentIntent` and the regular camera run only in `onDismissSucceeded`. Cancelling the bouncer leaves the wake screen up.
 - CAMERA uses `MediaStore.INTENT_ACTION_STILL_IMAGE_CAMERA_SECURE`, the camera app's own locked mode, which cannot browse the gallery. If a device has no secure camera, the regular camera opens only after a real unlock.
 - TORCH only calls `CameraManager.setTorchMode`, which needs no permission.
 - Media keys send play, pause, previous and next to the active session, as Android's own lock screen does.
 - BACK just finishes the activity, and the system keyguard is still there.
-- The licence never gates unlocking. After a trial session ends, a small **UNLOCK APP** chip appears. It opens the purchase screen ("One purchase unlocks every TrekUI app.") only after the device has been unlocked.
 
 ### Privacy of the notification list
 
@@ -104,7 +103,7 @@ These system values are hidden Secure settings. Where Android does not let apps 
 
 - **Data collected:** none. **Data shared:** none.
 - Notification content, media metadata, battery state and the clock are read **on the device only**. They are held in memory while the wake screen shows, never written to storage (only the app's own switches and theme choice are stored, in private preferences, with backup off), and never sent.
-- The app has no analytics, ads or crash-reporting SDKs. The only network use is Google Play Billing for the one-time unlock, which Google handles.
+- The app has no analytics, ads or crash-reporting SDKs, and no internet permission.
 - Encryption in transit: not applicable (no app data is sent).
 - Deletion: uninstalling removes everything; there is nothing server-side.
 

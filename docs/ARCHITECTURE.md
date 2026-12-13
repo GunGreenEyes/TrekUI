@@ -10,7 +10,7 @@ There are **no XML layouts and no fragments**. Every screen is built in code fro
 
 The conversion from Java kept behaviour and shape, so the Kotlin follows a few patterns worth knowing before reading the code:
 
-- **Static helpers are `object`s.** Former all-static classes are Kotlin `object`s: `Skin`, `Ui`, `ConsoleDialog`, `SubThemes`, `Era`, `Sfx`, `SuiteContract`, `SuiteClient` and `Licensing` in `:core`; `HomeLogic`, `SettingsLogic`, `LayoutArchive`, `IconFactory`, `Http`, `WidgetSlots`, `RedAlertLogic`, `HomeGestures` and `AppGroups` in `:app`. Classes with instances and a static factory keep a private constructor and a `companion object` (`Palette`, `ScreenMetrics`, `SoundCatalog`, `Prefs`, `AppRepo`).
+- **Static helpers are `object`s.** Former all-static classes are Kotlin `object`s: `Skin`, `Ui`, `ConsoleDialog`, `SubThemes`, `Era`, `Sfx`, `SuiteContract` and `SuiteClient` in `:core`; `HomeLogic`, `SettingsLogic`, `LayoutArchive`, `IconFactory`, `Http`, `WidgetSlots`, `RedAlertLogic`, `HomeGestures` and `AppGroups` in `:app`. Classes with instances and a static factory keep a private constructor and a `companion object` (`Palette`, `ScreenMetrics`, `SoundCatalog`, `Prefs`, `AppRepo`).
 - **`@JvmStatic` and `@JvmField`.** Many members still carry them from the mixed-language period, when Java callers had to keep compiling. They are harmless now. Keep them where a test looks a member up by name through Java reflection, where they must stay real static methods and fields with un-mangled names: the instrumented tests' `AppHooks` and `AppScenario` (`MainActivity.openConfig` / `requestDefaultHome` and its `drawer` field, `AppRepo.get`, the `Skin.faction` field, `Licensing.debugSetUnlocked` / `debugSetTrialSeconds`) and the Robolectric screenshot tests, which reset static fields by name between renders.
 - **`internal` vs public.** Kotlin has no package-private visibility, and `internal` is per module. `:core` and `:app` share the package `com.gungreeneyes.trekui`, so what the Java code shared package-privately is now `public` in `:core` (`Skin`, `Ui`, `Palette`, `ConsoleFrame`, `ConsoleDialog`, `TrekPrefs`, …), while classes used only inside one app module are `internal` (in `:app`: `MainActivity`, `Prefs`, `AppRepo`, `Tile`, `Panel`, `Http` and most others; in the companions: the `MessagesLook`, `KeyboardLook` and `LockLook` facades). Tighten a `:core` declaration to `internal` only once every user is in `:core`.
 - **Constants** are `const val` (in an `object` or a `companion object`); tables and nested-class fields that callers read directly are `@JvmField`.
@@ -36,7 +36,6 @@ flowchart TD
     MA --> SA[SettingsActivity<br/>CONFIG]
     SA --> PREFS[(Prefs<br/>SharedPreferences)]
     MA --> PREFS
-    MA --> LIC[licensing.Licensing]
     PANELS --> HTTP[Http] 
     SKIN[Skin / Ui / Palette / IconFactory] -.styles.-> LF & RL & DR & SH & DI
 ```
@@ -48,7 +47,6 @@ flowchart TD
 1. **`onCreate`**
    - Loads `Prefs` and the skin (`Skin.load`).
    - Starts `AppRepo`.
-   - Wires licensing (`Licensing.init`).
    - Calls `buildUi()`.
    - Plays the start-up sequence once per boot, when enabled.
 2. **`buildUi()`**
@@ -57,7 +55,6 @@ flowchart TD
 3. **`onResume`**
    - Rebuilds the tree if the prefs version changed. `SettingsActivity` calls `Prefs.bump()` after any change that affects the home, so CONFIG never has to talk to the home directly.
    - Resumes the panels.
-   - Tells licensing the home is in front.
 4. **`onPause`** pauses every `Panel`, so nothing polls while another app is in front.
 5. **Window insets** (status bar, navigation bar and display cutout) are read in `readInsets` and applied as padding in `applyInsets`, so the layout is edge-to-edge on every API level.
 
@@ -189,38 +186,12 @@ flowchart LR
 - **`Prefs`** (`:app`, an `internal` subclass of `:core`'s `open class TrekPrefs`) is one shared instance (`Prefs.get(context)`, from its `companion object`) over `SharedPreferences("trekui")`. It stores the interface, palette, tiles, dock, slot assignments, panel order, the weather location mode, and the device credentials the user enters (Govee API key, Nest OAuth tokens).
   - Any change that alters the home calls `bump()`, and the home rebuilds on its next resume.
 - **CONFIG › SUITE** (LCA-T35, `SettingsActivity.suiteSection` + `SuiteSettings`): KEYBOARD (active input method, `InputMethodManager.showInputMethodPicker`, the enable screen), LOCK SCREEN (`TrekPrefs.lockscreenEnabled`, key `suiteLockscreen`, published on the suite provider's additive `lockscreen` path; `SuiteClient.launcherLockscreenEnabled` reads it) and MESSAGES (default SMS: `Telephony.Sms.Intents.ACTION_CHANGE_DEFAULT` up to Android 9, `SuiteContract.ACTION_REQUEST_SMS_ROLE` sent to TrekUI Messages on 10+ since `RoleManager` only requests roles for the caller; falls back to the default-apps screen; the previous SMS app is kept in `suitePrevSms` for RESTORE). INSTALL opens `SuiteContract.marketUri` / `playUrl`. Picking a sub-theme or flipping LOCK SCREEN calls `SuiteProvider.notifyChanged` so running companions re-read at once.
-- **Licensing state** has its own store (`licensing.PrefsKeyValueStore`).
 - **Layout files and snapshots** (`LayoutArchive`, `LayoutSnapshots`) cover the `trekui` prefs minus credentials, device-bound and transient keys. Applying one replaces those layout keys, leaves the excluded ones alone and calls `bump()`.
 - **Backups.** Android Auto Backup covers the prefs. Imported and downloaded sound files are excluded (`res/xml/backup_rules.xml`, `data_extraction_rules.xml`).
 
-## Licensing
+## Pricing
 
-`com.gungreeneyes.trekui.licensing` lives in `:core` (`core/src/main/kotlin/com/gungreeneyes/trekui/licensing/`) and is self-contained, so all four apps share it. `MainActivity` calls only `Licensing`, a Kotlin `object` whose entry points are `@JvmStatic`.
-
-```mermaid
-sequenceDiagram
-    participant MA as MainActivity
-    participant L as Licensing
-    participant T as TrialClock
-    participant E as Entitlement
-    participant B as BillingManager (Play Billing)
-    MA->>L: init(activity) in onCreate
-    L->>B: connect, restore purchases
-    B-->>E: owned / not owned
-    MA->>L: onHomeResumed(activity)
-    L->>E: unlocked?
-    alt not unlocked
-        L->>T: session expired? (monotonic clock, resets per boot)
-        T-->>L: expired
-        L->>MA: start PurchaseActivity (buy / restore / new session / switch home)
-    end
-```
-
-- **Sessions:** the length is `BuildConfig.TRIAL_SESSION_MINUTES`: 720 (12 hours) in both flavors.
-- **Product:** `BuildConfig.UNLOCK_PRODUCT_ID` = `trekui_unlock`.
-- **Interruptions:** the purchase screen only ever replaces the home screen, never another app.
-
-Design notes are in [docs/MONETIZATION.md](MONETIZATION.md).
+There is no licensing code. Every TrekUI app is sold up front on Google Play (from release 48, TUK-T42), so nothing in the apps checks a licence, counts a trial or talks to Play Billing. Background: [docs/MONETIZATION.md](MONETIZATION.md).
 
 ## Responsive layout
 
@@ -243,7 +214,7 @@ Layout code asks `ScreenMetrics` instead of hard-coding pixel sizes, column coun
 
 ## Build-time structure
 
-- **Flavors:** `develop` (`.dev` suffix, "TrekUI Dev", 12-hour trial) and `production` (`com.gungreeneyes.trekui`, "TrekUI"). See [BUILD.md](BUILD.md).
+- **Flavors:** `develop` (`.dev` suffix, "TrekUI Dev") and `production` (`com.gungreeneyes.trekui`, "TrekUI"). See [BUILD.md](BUILD.md).
 - **Sources:** Kotlin only, in `src/main/kotlin/` of each module, compiled by AGP 9's built-in Kotlin support (JVM target 17). Tests are in `src/test/kotlin/` and, for the launcher's instrumented scenarios, `app/src/androidTest/kotlin/`.
 - **Assets:** generated by the scripts in `tools/` (Python and Node). Generated output is committed under `core/src/main/assets/` (fonts, glyphs, sounds) and `app/src/main/assets/` (faction badges, quick-panel and app-theme art, wallpapers), so building needs no Python.
 

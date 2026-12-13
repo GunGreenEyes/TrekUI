@@ -14,14 +14,13 @@ import com.gungreeneyes.trekui.TrekPrefs
  * the Play build without a duplicate-permission conflict; develop builds only see develop siblings.
  *
  * Paths (one row each):
- * - `unlock`: [COL_VERSION], [COL_PACKAGE], [COL_UNLOCKED] (1/0), [COL_SOURCE] (Entitlement.Source name).
  * - `theme`: [COL_VERSION], [COL_PACKAGE], [COL_FACTION], [COL_SUB_THEME], [COL_LETTERING],
  *   [COL_SOUND_SET] (may be empty). Every app answers with its own current choice; companions only read
  *   the launcher's. The sub-theme is clamped into the faction's list (`SubThemes`) when read.
  * - `lockscreen`: [COL_VERSION], [COL_PACKAGE], [COL_ENABLED] (1/0): the launcher's SUITE › LOCK SCREEN
  *   switch; the wake-screen companion stays off while it reads 0.
  *
- * All values travel as strings; [parseUnlock] and [parseTheme] validate them, so a
+ * All values travel as strings; [parseTheme] and [parseLockscreen] validate them, so a
  * malformed or newer-format row reads as "no answer" instead of crashing the caller.
  *
  * Constants are `const val`s (Java `switch` cases and annotations keep working); the column arrays and
@@ -30,9 +29,6 @@ import com.gungreeneyes.trekui.TrekPrefs
 object SuiteContract {
     /** Contract version written into every row; readers accept this and newer (additive changes only). */
     const val VERSION = 1
-
-    /** The one-time Play product every TrekUI app sells; one purchase unlocks all of them. */
-    const val UNLOCK_PRODUCT_ID = "trekui_unlock"
 
     /** Base package of the suite (the launcher's application id). */
     const val BASE = "com.gungreeneyes.trekui"
@@ -56,7 +52,6 @@ object SuiteContract {
     /** Authority suffix after the application id. */
     const val AUTHORITY_SUFFIX = ".suite"
 
-    const val PATH_UNLOCK = "unlock"
     const val PATH_THEME = "theme"
 
     /** The launcher's LOCK SCREEN switch for the wake-screen companion (additive, LCA-T35). */
@@ -64,16 +59,11 @@ object SuiteContract {
 
     const val COL_VERSION = "version"
     const val COL_PACKAGE = "package"
-    const val COL_UNLOCKED = "unlocked"
-    const val COL_SOURCE = "source"
     const val COL_FACTION = "faction"
     const val COL_SUB_THEME = "sub_theme"
     const val COL_LETTERING = "lettering"
     const val COL_SOUND_SET = "sound_set"
     const val COL_ENABLED = "enabled"
-
-    @JvmField
-    val UNLOCK_COLUMNS: Array<String> = arrayOf(COL_VERSION, COL_PACKAGE, COL_UNLOCKED, COL_SOURCE)
 
     @JvmField
     val THEME_COLUMNS: Array<String> =
@@ -151,16 +141,6 @@ object SuiteContract {
 
     // ---- rows ------------------------------------------------------------------------------------
 
-    /** The `unlock` row an app publishes (mutable, insertion-ordered). */
-    @JvmStatic
-    fun unlockRow(pkg: String?, unlocked: Boolean, source: String?): MutableMap<String, String?> =
-        linkedMapOf(
-            COL_VERSION to VERSION.toString(),
-            COL_PACKAGE to pkg,
-            COL_UNLOCKED to if (unlocked) "1" else "0",
-            COL_SOURCE to (source ?: ""),
-        )
-
     /** The `theme` row an app publishes (mutable, insertion-ordered). */
     @JvmStatic
     fun themeRow(pkg: String?, t: SuiteTheme): MutableMap<String, String?> =
@@ -177,28 +157,6 @@ object SuiteContract {
     @JvmStatic
     fun values(row: Map<String, String?>, columns: Array<String>): Array<Any?> =
         Array(columns.size) { row[columns[it]] }
-
-    /**
-     * Reads an `unlock` row: TRUE / FALSE, or null when the row is missing, of an unsupported
-     * version, or malformed.
-     */
-    @JvmStatic
-    fun parseUnlock(row: Map<String, String?>?): Boolean? =
-        if (row == null || !versionOk(row)) null else parseFlag(row[COL_UNLOCKED])
-
-    /**
-     * Reads an `unlock` row as "this sibling owns its own purchase": TRUE / FALSE, or null when there is
-     * no valid answer. An unlock that only comes from a suite grant (source [SOURCE_SUITE], published by
-     * older versions) counts as FALSE, so grants never vouch for each other.
-     */
-    @JvmStatic
-    fun parseOwnPurchase(row: Map<String, String?>?): Boolean? {
-        val unlocked = parseUnlock(row) ?: return null
-        return unlocked && row?.get(COL_SOURCE) != SOURCE_SUITE
-    }
-
-    /** The `source` value of an unlock that only comes from a sibling's grant (Entitlement.Source.SUITE). */
-    const val SOURCE_SUITE = "SUITE"
 
     /**
      * Reads a `theme` row into a [SuiteTheme], or null when the row is missing, of an

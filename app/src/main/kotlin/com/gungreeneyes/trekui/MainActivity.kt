@@ -55,7 +55,6 @@ import android.window.OnBackInvokedDispatcher
 import androidx.core.content.ContextCompat
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
-import com.gungreeneyes.trekui.licensing.Licensing
 import java.text.SimpleDateFormat
 import java.util.Calendar
 import java.util.Date
@@ -114,9 +113,6 @@ import kotlin.math.min
  * The instrumented tests reach `openDrawer`, `openConfig`, the `drawer` field and the static
  * `requestDefaultHome` by reflection (`AppHooks`), so those keep their JVM names: none of them is
  * `internal` (Kotlin would mangle the name) and `requestDefaultHome` is [JvmStatic].
- *
- * ## LICENSING HOOKS
- * `Licensing.init` in [onCreate] and `Licensing.onHomeResumed` in [onResume], marked `// HOOK(licensing)`.
  */
 internal class MainActivity : Activity(), AppRepo.Listener {
 
@@ -241,7 +237,6 @@ internal class MainActivity : Activity(), AppRepo.Listener {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        Licensing.init(this) // HOOK(licensing): trial clock / purchase screen
         prefs = Prefs.get(this)
         prefs.dropRetiredData(this) // the interfaces removed in 44 leave records and keys behind
         LayoutSnapshots.checkUpgrade(this) // LCA-T16: snapshot the layout when the versionCode changed
@@ -274,7 +269,6 @@ internal class MainActivity : Activity(), AppRepo.Listener {
 
     override fun onResume() {
         super.onResume()
-        Licensing.onHomeResumed(this) // HOOK(licensing): session check on every return home
         MediaListener.setOnBadges(badgeRefresh) // LCA-T23: unread badges while home is in front
         Cloak.check(this)
         if (prefs.version() != builtVersion) {
@@ -356,7 +350,7 @@ internal class MainActivity : Activity(), AppRepo.Listener {
     /** Pressing Home while already home closes whatever is open, or scrolls back to the top. */
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
-        setIntent(intent) // keep getIntent() current (licensing debug extras read it)
+        setIntent(intent) // keep getIntent() current
         if (Intent.ACTION_MAIN != intent.action) return
         openDialog?.let { if (it.isShowing) it.dismiss() }
         if (GroupPanel.close(this)) return // LCA-T20

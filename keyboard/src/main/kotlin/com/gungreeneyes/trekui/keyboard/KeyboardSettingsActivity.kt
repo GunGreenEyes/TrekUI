@@ -26,15 +26,13 @@ import androidx.core.view.WindowInsetsCompat
 import com.gungreeneyes.trekui.KeyboardLook
 import com.gungreeneyes.trekui.TrekPrefs
 import com.gungreeneyes.trekui.keyboard.logic.Language
-import com.gungreeneyes.trekui.licensing.Licensing
 
 /**
  * TrekUI Keyboard's setup and settings screen, drawn in the active interface's console frame like the
  * launcher's CONFIG: a two-step setup (enable the keyboard in Android's list, then pick it as the current
  * keyboard) with a field to try it, the interface choice (read-only while following the launcher),
- * languages, size presets, one-handed mode, sound and haptics, suggestions and learning, license and a
- * privacy summary. The app's launcher entry; licensing ([Licensing.init] / onAppResumed) runs here
- * and never in the keyboard itself.
+ * languages, size presets, one-handed mode, sound and haptics, suggestions and learning, and a privacy
+ * summary. The app's launcher entry.
  */
 class KeyboardSettingsActivity : Activity() {
     /** A sidebar shortcut to a section. */
@@ -52,13 +50,11 @@ class KeyboardSettingsActivity : Activity() {
         super.onCreate(savedInstanceState)
         WindowCompat.setDecorFitsSystemWindows(window, false)
         prefs = KeyboardPrefs.get(this)
-        Licensing.init(this)
         build()
     }
 
     override fun onResume() {
         super.onResume()
-        Licensing.onAppResumed(this)
         KeyboardTheme.refresh(this, ::rebuild)
         rebuild()
     }
@@ -120,7 +116,6 @@ class KeyboardSettingsActivity : Activity() {
         sizeSection()
         soundSection()
         wordsSection()
-        licenseSection()
         privacySection()
 
         val frame = KeyboardLook.frame(this, titleView, footer, sidebar(scroll), scroll, 80f)
@@ -299,15 +294,6 @@ class KeyboardSettingsActivity : Activity() {
         action(getString(R.string.clear_words), KeyboardLook.darken(KeyboardLook.alert(), 0.1f)) {
             WordStore.get(this).clear()
             Toast.makeText(this, R.string.clear_words_done, Toast.LENGTH_SHORT).show()
-        }
-    }
-
-    private fun licenseSection() {
-        section(getString(R.string.section_license), KeyboardLook.accent(0), getString(R.string.side_license))
-        val unlocked = Licensing.isUnlocked(this)
-        note(getString(if (unlocked) R.string.license_unlocked else R.string.license_trial))
-        if (!unlocked) {
-            action(getString(R.string.license_unlock), KeyboardLook.accent(0)) { Licensing.openPurchaseScreen(this) }
         }
     }
 

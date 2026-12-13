@@ -14,14 +14,14 @@
         <error line="120" column="5" source="standard:spacing-between-declarations-with-comments" />
     </file>
     <file name="src/main/kotlin/com/gungreeneyes/trekui/lockscreen/SettingsActivity.kt">
-        <error line="181" column="121" source="standard:max-line-length" />
-        <error line="247" column="121" source="standard:max-line-length" />
+        <error line="176" column="121" source="standard:max-line-length" />
+        <error line="235" column="121" source="standard:max-line-length" />
     </file>
     <file name="src/main/kotlin/com/gungreeneyes/trekui/lockscreen/WakeView.kt">
-        <error line="113" column="1" source="standard:spacing-between-declarations-with-annotations" />
-        <error line="214" column="22" source="standard:property-wrapping" />
-        <error line="214" column="120" source="standard:max-line-length" />
-        <error line="281" column="121" source="standard:max-line-length" />
+        <error line="111" column="1" source="standard:spacing-between-declarations-with-annotations" />
+        <error line="212" column="22" source="standard:property-wrapping" />
+        <error line="212" column="120" source="standard:max-line-length" />
+        <error line="278" column="121" source="standard:max-line-length" />
     </file>
     <file name="src/main/kotlin/com/gungreeneyes/trekui/lockscreen/logic/WakeTrigger.kt">
         <error line="27" column="121" source="standard:max-line-length" />
