@@ -1,0 +1,4 @@
+• First release of TrekUI Messages on Google Play
+• A full SMS and MMS app styled as a starship console, matching the TrekUI Launcher look
+• Conversations, new messages, blocked numbers and notifications with quick reply
+• Fits phones, tablets and foldables, portrait and landscape

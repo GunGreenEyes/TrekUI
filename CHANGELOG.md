@@ -2,6 +2,19 @@
 
 This file records the notable changes to TrekUI Launcher. From 6 on, versions are whole numbers (6, 7, 8, ...); `versionCode` is a separate integer that rises every release. Both live in `version.properties`. Versions before 6.2 were earlier private builds; their entries below are summaries.
 
+## 49 (versionCode 49, 2026-12-13)
+
+- Robolectric fetches its Android runtime jars from Google's Maven Central mirror as well, so Central's 429s no longer fail the unit tests (TUK-T46)
+- ship.sh and ship.ps1 take --notes-dir / -NotesDir: hand-written Play notes per app replace the ones built from commit subjects, for a first release (TUK-T45)
+- CI resolves Maven Central through Google's mirror first, so a 429 from Central no longer fails a build; store-shots keeps the system lock screen out of the app shots and hides Android's debug notices on the wake screen; push-mirror.ps1 (TUK-T46)
+- Play release kit: the complete Play Store release guide, generated store listings and Claude in Chrome prompt, store-screenshot capture for the companions (phone, tablets, foldable), CI skips docs/website-images (TUK-T45)
+- Website and gallery images move into docs/website-images/ (from the TrekUI-Website-Images folder; CI checkouts skip them) (TUK-T45)
+- TrekUI moves to MindAttic: com.mindattic.trekui.* app ids and packages, github.com/mindattic/TrekUI as home, GunGreenEyes credited as creator (TUK-T45)
+- Bug hunt fixes: nightly triage saw every open issue as one, deprecated APIs gone, no !! left in main sources (TUK-T44)
+- Play Console prompt for 48 regenerated: all four apps paid at $0.99, the existing Free launcher draft handled, every description embedded, paths into dist/48; generator in tools/ (TUK-T42)
+- CI caches Robolectric's Android runtime jars, so a dropped Maven Central download no longer fails the unit tests (TUK-T43)
+- dist/48: the signed release 48 APKs and AABs (paid up front, no trial) and the Play Console setup prompt, built from the v48 tag's code (TUK-T42)
+
 ## 48 (versionCode 48, 2026-12-13)
 
 - Nightly issue triage script: starts a Claude CLI on new or updated GitHub issues to fix the valid ones and ship to the internal track (TUK-T41)
