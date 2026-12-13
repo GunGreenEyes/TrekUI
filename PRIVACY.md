@@ -1,6 +1,9 @@
-# Privacy Policy: TrekUI Launcher
+# Privacy Policy: TrekUI apps
 
-*Effective: 18 November 2026. Applies to TrekUI Launcher for Android (`com.gungreeneyes.trekui`) and its test build TrekUI Dev (`com.gungreeneyes.trekui.dev`).*
+*Effective: 13 December 2026. Applies to the four TrekUI apps for Android and their test (`.dev`) builds:*
+
+- *TrekUI Launcher (`com.gungreeneyes.trekui`), covered by every section up to "Companion apps";*
+- *TrekUI Messages (`com.gungreeneyes.trekui.messages`), TrekUI Keyboard (`com.gungreeneyes.trekui.keyboard`) and TrekUI Lock Screen (`com.gungreeneyes.trekui.lockscreen`), covered in "[Companion apps](#companion-apps)" and by "Children", "Changes" and "Contact".*
 
 TrekUI Launcher is a home-screen app. It was built to keep your data on your phone.
 
@@ -50,9 +53,48 @@ Open-Meteo, Govee and Google have their own privacy policies: [Open-Meteo](https
 - **Deleting your data.** Clear the app's storage (**Settings › Apps › TrekUI › Storage › Clear data**) or uninstall the app. Because there is no account or server, there is nothing else to delete and nothing for us to hand over.
 - **Exported files.** If you export your layout or app art, the file goes where you save it, and you control it.
 
+## Companion apps
+
+None of the companion apps has a developer server, account, analytics, advertising, crash-reporting SDK or tracking identifier. Each one stores its settings in its own private storage, with Android backup turned off. Uninstalling an app deletes everything it stored. The one-time unlock is bought through **Google Play** (Play Billing), handled under [Google's privacy policy](https://policies.google.com/privacy); one purchase unlocks every TrekUI app, which the apps check with each other on the device through a permission only apps signed by the same developer can hold.
+
+### TrekUI Messages
+
+TrekUI Messages is an SMS and MMS app that you choose as your default messaging app.
+
+| Data | Why | Where it goes |
+|---|---|---|
+| Your text and picture messages (SMS/MMS) | Send, receive, store and show your conversations, which is what the app is for | Kept in Android's own message store on your device. Messages travel only through your mobile carrier, as with any messaging app; picture messages use your carrier's MMS service over mobile data. Never sent to the developer or anyone else. |
+| Contacts | Show names next to phone numbers and pick recipients | Read on the device only |
+| Phone state (your SIM cards) | Choose which SIM sends a message | Read on the device only |
+| Notifications | Show incoming messages, with inline reply | On the device only |
+
+Message content, contacts and phone numbers are never sent to any server. Apart from your carrier, the app's only network use is Google Play Billing. To delete your messages, delete them in the app (or any messaging app) or clear the system message store; uninstalling the app removes its own settings.
+
+### TrekUI Keyboard
+
+TrekUI Keyboard is an on-screen keyboard. **It has no internet permission, so nothing you type can leave your device through it.**
+
+- Keystrokes go straight to the app you are typing in; they are not logged.
+- To suggest words, it keeps a list of words you type often (the word and a use count only, no context or times, at most 3000 words) in its private storage, excluded from backup. Nothing is learned in password fields, incognito or private fields, or fields that ask for no suggestions. **FORGET LEARNED WORDS** in its settings deletes the list.
+- It can read your personal dictionary on the device to improve suggestions, only while it is your current keyboard, and never changes it.
+- Android shows a standard notice when you turn on any keyboard, saying it "may be able to collect all the text you type"; this keyboard cannot send it anywhere.
+- Buying or restoring the unlock goes through the Google Play Store app on your device.
+
+### TrekUI Lock Screen
+
+TrekUI Lock Screen shows a console "wake screen" over your lock screen. Unlocking always uses your phone's own PIN, pattern, password or biometric.
+
+| Data | Why | Where it goes |
+|---|---|---|
+| Notifications (with notification access, which you turn on) | Notice when the screen turns on, and list your notifications on the wake screen; private notifications show only the app name unless you choose otherwise | Read on the device only, held in memory while shown, never stored or sent |
+| Media sessions | Show what is playing, with play/pause and skip | On the device only |
+| Battery level and the time | Shown on the wake screen | On the device only |
+
+"Display over other apps", if you allow it, only lets the wake screen appear when the screen turns on. The app's only network use is Google Play Billing.
+
 ## Children
 
-TrekUI Launcher is not directed at children. It is intended for adults (18+). We do not knowingly collect any information from anyone, including children.
+The TrekUI apps are not directed at children. They are intended for adults (18+). We do not knowingly collect any information from anyone, including children.
 
 ## Changes
 
@@ -62,4 +104,4 @@ If this policy changes, the new version will be published at this address with a
 
 For questions about privacy, open an issue at <https://github.com/GunGreenEyes/TrekUI/issues>, or use the developer contact email shown on the Google Play listing.
 
-*TrekUI Launcher is an independent app with no third-party sponsors.*
+*The TrekUI apps are independent apps with no third-party sponsors.*
