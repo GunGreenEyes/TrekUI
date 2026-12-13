@@ -76,8 +76,19 @@ REC_PID=$!
 # ---- instrumented tests ------------------------------------------------------------------------------
 log "connectedDevelopDebugAndroidTest on ${RUN_ID} (${ORIENTATION})"
 # trekuiDevice names the files MediaCapture writes: <scenario>__<device>__api<N>__<orientation>.png
+RESULTS_DIR=app/build/outputs/androidTest-results/connected
 run_tests() {
+  rm -rf "$RESULTS_DIR"
   ./gradlew --no-daemon --console=plain :app:connectedDevelopDebugAndroidTest "-Pandroid.testInstrumentationRunnerArguments.trekuiDevice=${DEVICE}"
+  local rc=$?
+  # AGP 9's test engine ends with BUILD SUCCESSFUL even when the emulator drops off adb mid-run; only its
+  # JUnit XML says "Test run failed to complete. Expected 30 tests, received 16". Count that as a failure,
+  # so the retry below (and the workflow's fresh-emulator attempt) runs instead of a partial run passing.
+  if [ $rc -eq 0 ] && grep -rqs 'failed to complete' "$RESULTS_DIR"; then
+    echo "::warning::the instrumented test run did not complete (emulator lost mid-run)"
+    rc=1
+  fi
+  return $rc
 }
 run_tests
 TEST_RC=$?
@@ -176,7 +187,12 @@ mkdir -p build/ci-logs && cp "$WORK/logcat.txt" "build/ci-logs/logcat-${RUN_ID}.
 python3 .github/scripts/emulator-meta.py \
   --out "$OUT_DIR" --device "$DEVICE" --api "$API" --orientation "$ORIENTATION" \
   --profile "$PROFILE" --target "$TARGET" --exit-code "$TEST_RC" \
-  --results app/build/outputs/androidTest-results/connected
+  --results "$RESULTS_DIR"
+# Belt and braces: whatever Gradle returned, a run meta.json records as failed fails the job.
+if [ $TEST_RC -eq 0 ] && grep -qs '"status": *"failed"' "$OUT_DIR/meta.json"; then
+  echo "::error::meta.json records a failed or incomplete test run"
+  TEST_RC=1
+fi
 
 echo "Captured into $OUT_DIR:"; ls -la "$OUT_DIR"
 
