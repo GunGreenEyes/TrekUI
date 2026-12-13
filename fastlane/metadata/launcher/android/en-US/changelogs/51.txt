@@ -1,0 +1,6 @@
+• First release of TrekUI Launcher on Google Play
+• Five starship-console home screens: Command, Imperial, Collective, Classic Console and Next Console
+• Live panels for time, weather, battery, calendar and notifications; searchable app drawer
+• Optional sound effects, downloaded in the app
+• Fits phones, tablets and foldables, portrait and landscape
+• Works with TrekUI Messages, Keyboard and Lock Screen

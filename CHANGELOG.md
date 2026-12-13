@@ -2,6 +2,16 @@
 
 This file records the notable changes to TrekUI Launcher. From 6 on, versions are whole numbers (6, 7, 8, ...); `versionCode` is a separate integer that rises every release. Both live in `version.properties`. Versions before 6.2 were earlier private builds; their entries below are summaries.
 
+## 51 (versionCode 51, 2026-12-13)
+
+- Hosted files move to mindattic.com/trekui/: the sound update channel checks /trekui/sfx/ and the site gallery reads /trekui/gfx/ (the old /gungreeneyes/trekui/ path now 404s, so release 50 silently kept its built-in sounds); sound manifest republished there (TU-T9)
+- Ticket view: TU-T8 closed (TU-T8)
+- Launcher Play description names its once-a-day sound-update check from mindattic.com instead of claiming it only goes online for features you turn on (TU-T8)
+- Ticket view: TU-T6 closed (TU-T6)
+- Play kit for release 50: launcher screenshots (phone, 7-inch, 10-inch, foldable) from the v50 and Develop emulator captures with the fixed foldable titles; STORE_LISTINGS.md and the Claude in Chrome PLAY_CONSOLE_PROMPT.md for all four apps, dist/50 bundles, Testers Community group and credits, and the timed $0 sale for paid-app testers (TU-T2)
+- Play screenshots for Messages, Keyboard and Lock Screen: phone, 7-inch, 10-inch and foldable (1:1 and 4:3 inner, 10:16 outer) from release 50; the folded keyboard shot shows the TrekUI keyboard, the folded wake screen shows the new message, and the typing shot waits for the thread to draw (TU-T2)
+- dist/50: the signed release 50 APKs and AABs for all four apps, built from the v50 tag (upload key 3B:02:BB:81..., com.mindattic.trekui.* ids) (TU-T2)
+
 ## 50 (versionCode 50, 2026-12-13)
 
 - Tickets move to the MindAttic ticket database (TU-T prefix): USER_STORIES.md is its generated view again, the TUK-T1 to TUK-T47 log is frozen in docs/TICKET_HISTORY.md, and AGENTS, CLAUDE, CONTRIBUTING and nightly triage file tickets with the tickets CLI (TU-T2)
