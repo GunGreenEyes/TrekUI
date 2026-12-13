@@ -119,7 +119,7 @@ AND MORE
 • Portrait and landscape, phone to tablet, folded or unfolded, multi-window
 
 PRIVATE BY DESIGN
-No accounts, no ads, no analytics, no tracking. Nothing is sent to the developer. The app only goes online for features you turn on: weather, optional smart-home lights and thermostats on your own network or account, and the optional sound library, which you download from public sound sites yourself. Every permission is optional and asked for only when you use the feature that needs it.
+No accounts, no ads, no analytics, no tracking, and nothing about you is sent to the developer. The app goes online for: a check for updated sound effects from mindattic.com, at most once a day (no identifier or account is sent), weather, optional smart-home lights and thermostats on your own network or account, and the optional sound library, which you download from public sound sites yourself. Every permission is optional and asked for only when you use the feature that needs it.
 
 ONE PRICE, NO EXTRAS
 A one-time purchase on Google Play. Every feature is included: no trial, no in-app purchases, no ads, no subscription.
