@@ -68,6 +68,13 @@ function Tap-Field([switch]$First) {
 }
 
 <# Writes an app's look settings ("trekui" SharedPreferences) as root; the app is stopped first. #>
+function Unlock { Sh 'locksettings set-disabled true' | Out-Null; Sh 'input keyevent 224' | Out-Null; Sh 'input keyevent 82' | Out-Null; Sh 'wm dismiss-keyguard' | Out-Null; Pause-Ui 1.5 }
+function Hide-SystemNotices {
+    # Android's own debug notices (serial console, physical keyboard) would show on the wake screen.
+    foreach ($key in ((Sh 'cmd notification list') -split "`n" | Where-Object { $_ -match '\|android\|' })) {
+        Sh "cmd notification snooze --for 36000000 '$($key.Trim())'" | Out-Null
+    }
+}
 function Set-Look([string]$pkg, [int]$faction, [int]$theme = 0) {
     $key = if ($faction -eq 0) { 'theme' } else { "theme$faction" }
     $xml = "<?xml version='1.0' encoding='utf-8' standalone='yes' ?><map><int name=`"faction`" value=`"$faction`" /><int name=`"$key`" value=`"$theme`" /></map>"
@@ -105,7 +112,7 @@ foreach ($c in @('settings put global window_animation_scale 0', 'settings put g
         'settings put global animator_duration_scale 0', 'svc power stayon true',
         'settings put system screen_off_timeout 1800000', 'settings put secure show_ime_with_hard_keyboard 1',
         'settings put global sysui_demo_allowed 1', 'settings put global heads_up_notifications_enabled 0',
-        'settings put secure lock_screen_lock_after_timeout 0', 'locksettings set-disabled false',
+        'settings put secure lock_screen_lock_after_timeout 0', 'locksettings set-disabled true',
         'am broadcast -a com.android.systemui.demo -e command enter',
         'am broadcast -a com.android.systemui.demo -e command clock -e hhmm 1047',
         'am broadcast -a com.android.systemui.demo -e command battery -e level 100 -e plugged false',
@@ -157,6 +164,7 @@ Pause-Ui 2
 A emu sms send 5550142 'Signal source located. Meet me in the astrometrics lab.' | Out-Null
 Pause-Ui 4
 
+Unlock
 # ---- Messages --------------------------------------------------------------------------------------------
 Log 'Messages'
 Sh "am start -W -n $M/.ConversationListActivity" | Out-Null; Pause-Ui 3; Shot messages '01-list'
@@ -183,7 +191,11 @@ Sh "am force-stop $M" | Out-Null
 
 # ---- Lock Screen -----------------------------------------------------------------------------------------
 Log 'Lock Screen'
-Sh "am start -W -n $L/.SettingsActivity" | Out-Null; Pause-Ui 3; Shot lockscreen '04-settings'
+Unlock; Sh "am start -W -n $L/.SettingsActivity" | Out-Null; Pause-Ui 3; Shot lockscreen '04-settings'
+Sh "am force-stop $L" | Out-Null
+Hide-SystemNotices
+A emu sms send 5550142 'Signal source located. Meet me in the astrometrics lab.' | Out-Null; Pause-Ui 3
+Sh 'locksettings set-disabled false' | Out-Null
 $looks = @(@(0, 0, '01-wake-command'), @(0, 1, '02-wake-command-blue'), @(1, 0, '03-wake-imperial'))
 foreach ($look in $looks) {
     Set-Look $L $look[0] $look[1]
@@ -191,7 +203,7 @@ foreach ($look in $looks) {
     Sh 'input keyevent 26' | Out-Null; Pause-Ui 5       # power again: the wake screen comes up over the keyguard
     Shot lockscreen $look[2]
 }
-Sh 'input keyevent 82' | Out-Null; Sh 'wm dismiss-keyguard' | Out-Null; Pause-Ui 2
+Unlock
 
 # ---- Folded outer screen (fold only) ---------------------------------------------------------------------
 if ($Kind -eq 'fold') {
@@ -201,6 +213,7 @@ if ($Kind -eq 'fold') {
     Sh "am force-stop $M" | Out-Null
     Sh "am start -W -a android.intent.action.SENDTO -d smsto:5550142 --es sms_body 'Great work' -p $M" | Out-Null
     Pause-Ui 3; Tap-Field; Shot keyboard '90-outer'
+    Sh 'locksettings set-disabled false' | Out-Null
     Sh 'input keyevent 26' | Out-Null; Pause-Ui 3; Sh 'input keyevent 26' | Out-Null; Pause-Ui 5
     Shot lockscreen '90-outer'
     A emu unfold | Out-Null
