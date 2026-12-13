@@ -266,12 +266,12 @@ object Ui {
 
     /**
      * Keeps a single-line label inside its view: whenever the view's size or text changes, the text
-     * shrinks (never below half of the size it had when this was called) until it fits the width
-     * and, with `fitHeight`, the height. Only for views whose height doesn't wrap the text
-     * when `fitHeight` is set. Call after the label's final text size is set.
+     * shrinks (never below `minScale` of the size it had when this was called, half by default) until
+     * it fits the width and, with `fitHeight`, the height. Only for views whose height doesn't wrap
+     * the text when `fitHeight` is set. Call after the label's final text size is set.
      */
     @JvmStatic
-    fun fitText(t: TextView, fitHeight: Boolean): TextView {
+    fun fitText(t: TextView, fitHeight: Boolean, minScale: Float = 0.5f): TextView {
         val base = t.textSize
         val fit = Runnable {
             val w = (t.width - t.totalPaddingLeft - t.totalPaddingRight).toFloat()
@@ -287,7 +287,7 @@ object Ui {
                 val textH = fm.descent - fm.ascent
                 if (textH > h) scale = min(scale, h / textH)
             }
-            val size = if (scale >= 1f) base else max(base * 0.5f, base * scale * 0.97f)
+            val size = if (scale >= 1f) base else max(base * minScale, base * scale * 0.97f)
             if (abs(size - t.textSize) > 0.5f) t.setTextSize(TypedValue.COMPLEX_UNIT_PX, size)
         }
         t.addOnLayoutChangeListener { v, l, top, r, b, oldL, oldT, oldR, oldB ->

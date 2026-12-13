@@ -46,6 +46,9 @@ object EraDraw {
     private const val GLASS_ALPHA = Era.GLASS_TINT
     private const val GLASS_FAINT_ALPHA = 0.06f
     private const val FRAME_GLASS_ALPHA = 0.22f
+
+    /** Width share of the clock row each [LampBank] (at either end) may cover; the clock keeps clear of it. */
+    const val LAMP_BANK_SHARE = 0.16f
     private const val OPAQUE = 0xFF000000.toInt()
 
     // ---- shared helpers ----------------------------------------------------------------------------
@@ -635,7 +638,7 @@ object EraDraw {
             val ls = 7 * d
             val step = ls + 5 * d
             val rows = max(0f, min(3f, (b.height() - 8 * d) / step)).toInt()
-            val cols = max(0f, min(3f, (b.width() * 0.16f) / step)).toInt()
+            val cols = max(0f, min(3f, (b.width() * LAMP_BANK_SHARE) / step)).toInt()
             if (rows == 0 || cols == 0) return
             val now = now()
             var next = -1L

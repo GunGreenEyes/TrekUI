@@ -692,6 +692,18 @@ internal class MainActivity : Activity(), AppRepo.Listener {
         return parent != null && parent !== home
     }
 
+    /**
+     * The header title: one line, which the frame shrinks to fit its space ([ConsoleFrame.fitTitle]). In a
+     * narrow pane (an unfolded foldable in landscape) it used to break mid-word ("TACTIC" over "AL").
+     */
+    private fun buildHeaderTitle(cascade: Runnable): TextView {
+        val title = Ui.bold(this, slotLabel("title", Skin.title(), false), 34f, slotColor("title", pal.c(0)))
+        title.setPadding(Ui.dp(this, 4f), 0, Ui.dp(this, 2f), 0)
+        Ui.oneLine(title)
+        bindSlot(title, "title", cascade)
+        return title
+    }
+
     /** Header frame: title, four code blocks in the sidebar, ship line, clock, date and info line. */
     private fun buildHeaderFrame(): ConsoleFrame {
         val cascade = Runnable { cascade() }
@@ -707,10 +719,8 @@ internal class MainActivity : Activity(), AppRepo.Listener {
         frame.botBlocks = intArrayOf(slotColor("hBlockB0", pal.c(0)), slotColor("hBlockB1", pal.c(3)))
         frame.setPartListener(partListener("h"))
 
-        val title = Ui.bold(this, slotLabel("title", Skin.title(), false), 34f, slotColor("title", pal.c(0)))
-        title.setPadding(Ui.dp(this, 4f), 0, Ui.dp(this, 2f), 0)
-        bindSlot(title, "title", cascade)
-        frame.setTitle(title)
+        frame.setTitle(buildHeaderTitle(cascade))
+        frame.fitTitle(NARROW_MIN_SCALE)
 
         val codeColumn = LinearLayout(this)
         codeColumn.orientation = LinearLayout.VERTICAL
@@ -729,6 +739,7 @@ internal class MainActivity : Activity(), AppRepo.Listener {
             Ui.text(this, prefs.headerText().orEmpty().uppercase(Locale.getDefault()), 14f, slotColor("ship", pal.c(0))),
         )
         shipView = ship
+        Ui.fitText(ship, false, NARROW_MIN_SCALE)
         ship.gravity = Gravity.END
         bindSlot(ship, "ship", null)
         content.addView(ship, matchWidth())
@@ -751,6 +762,7 @@ internal class MainActivity : Activity(), AppRepo.Listener {
 
         val info = Ui.oneLine(Ui.text(this, "", 14f, pal.textLo))
         infoView = info
+        Ui.fitText(info, false, NARROW_MIN_SCALE)
         info.gravity = Gravity.CENTER
         info.setPadding(0, Ui.dp(this, 6f), 0, Ui.dp(this, 2f))
         content.addView(info, matchWidth())
@@ -769,6 +781,7 @@ internal class MainActivity : Activity(), AppRepo.Listener {
         val ampm = Ui.bold(this, "", 20f, pal.c(1))
         ampmView = ampm
         ampm.setPadding(Ui.dp(this, 6f), 0, 0, Ui.dp(this, 8f))
+        ampm.setSingleLine(true) // never P over M when the clock fills a narrow pane
         val ampmParams = LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT)
         ampmParams.gravity = Gravity.BOTTOM
         row.addView(ampm, ampmParams)
@@ -1635,6 +1648,7 @@ internal class MainActivity : Activity(), AppRepo.Listener {
                 badgeParams.leftMargin = indent
                 frame.addView(badge, badgeParams)
                 caption.gravity = Gravity.CENTER_VERTICAL or Gravity.START
+                Ui.fitText(caption, false) // the badge layouts too: Imperial's NAVIGATION or CALENDAR was cut short
                 val captionParams = FrameLayout.LayoutParams(
                     ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.CENTER_VERTICAL or Gravity.START,
                 )
@@ -2219,8 +2233,14 @@ internal class MainActivity : Activity(), AppRepo.Listener {
         } else {
             ampm.paint.measureText(ampm.text.toString()) + ampm.paddingLeft
         }
-        val available = row.width - row.paddingLeft - row.paddingRight - ampmWidth - Ui.dp(this, 4f)
-        val size = if (textWidth <= available || textWidth <= 0f) fullSize else max(0.55f * fullSize, available * fullSize / textWidth)
+        // Classic Console's lamp banks cover up to LAMP_BANK_SHARE of the row (plus a 6 dp inset) at each end.
+        val lamps = if (Skin.era23()) 2 * (row.width * EraDraw.LAMP_BANK_SHARE + Ui.dp(this, 6f)) else 0f
+        val available = row.width - row.paddingLeft - row.paddingRight - ampmWidth - Ui.dp(this, 4f) - lamps
+        val size = if (textWidth <= available || textWidth <= 0f) {
+            fullSize
+        } else {
+            max(NARROW_MIN_SCALE * fullSize, available * fullSize / textWidth)
+        }
         if (abs(clock.textSize - size) > 0.5f) {
             clock.setTextSize(TypedValue.COMPLEX_UNIT_PX, size)
         }
@@ -2505,6 +2525,9 @@ internal class MainActivity : Activity(), AppRepo.Listener {
 
         /** Header clock size in sp before [fitClock] shrinks it to fit. */
         private const val CLOCK_SP = 70f
+
+        /** The smallest share of their full size the header's clock and lines shrink to in a narrow pane. */
+        private const val NARROW_MIN_SCALE = 0.35f
 
         /** Minimum width (dp) for the side-by-side header/main layout. */
         private const val TWO_PANE_MIN_WIDTH_DP = 600f

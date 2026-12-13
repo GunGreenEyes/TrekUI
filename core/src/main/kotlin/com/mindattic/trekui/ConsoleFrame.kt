@@ -8,12 +8,15 @@ import android.graphics.Paint
 import android.graphics.Path
 import android.graphics.RectF
 import android.os.SystemClock
+import android.util.TypedValue
 import android.view.MotionEvent
 import android.view.View
 import android.view.View.MeasureSpec
 import android.view.ViewConfiguration
 import android.view.ViewGroup
 import android.view.animation.DecelerateInterpolator
+import android.widget.TextView
+import kotlin.math.abs
 import kotlin.math.max
 import kotlin.math.min
 
@@ -64,6 +67,10 @@ open class ConsoleFrame(c: Context) : ViewGroup(c) {
     private var sidebar: View? = null
     private var content: View? = null
     private var title: View? = null
+
+    /** Full text size of a title that shrinks to fit ([fitTitle]); 0 when the title keeps its size. */
+    private var titleBaseSize = 0f
+    private var titleMinScale = 1f
     private var footer: View? = null
     /** Reveal animation progress, 0 (bars retracted) .. 1. */
     private var progress = 1f
@@ -120,6 +127,34 @@ open class ConsoleFrame(c: Context) : ViewGroup(c) {
 
     fun setTitle(v: View?) {
         title = swap(title, v)
+        titleBaseSize = 0f
+    }
+
+    /**
+     * Makes the (single-line) text title shrink to the space the frame gives it, down to `minScale` of
+     * its current size, instead of being cut. The frame sizes it while measuring, from the full size,
+     * so a smaller title never narrows its own space (a narrow pane, such as an unfolded foldable's
+     * half, used to break the title mid-word).
+     */
+    fun fitTitle(minScale: Float) {
+        val t = title as? TextView ?: return
+        titleBaseSize = t.textSize
+        titleMinScale = minScale
+        requestLayout()
+    }
+
+    /** Sets the [fitTitle] title's text size for `maxW` px of room. */
+    private fun fitTitleTo(maxW: Int) {
+        val t = title as? TextView ?: return
+        if (titleBaseSize <= 0f || maxW <= 0) return
+        val p = Paint(t.paint)
+        p.textSize = titleBaseSize
+        val pad = t.totalPaddingLeft + t.totalPaddingRight
+        val textW = p.measureText(t.text.toString())
+        // Padding does not shrink with the text, so only the text's share is scaled (and 2% kept for rounding).
+        val fit = titleBaseSize * (maxW - pad) / textW * TITLE_FIT_MARGIN
+        val size = if (textW + pad <= maxW) titleBaseSize else max(titleBaseSize * titleMinScale, fit)
+        if (abs(size - t.textSize) > 0.5f) t.setTextSize(TypedValue.COMPLEX_UNIT_PX, size)
     }
 
     fun setFooter(v: View?) {
@@ -148,8 +183,9 @@ open class ConsoleFrame(c: Context) : ViewGroup(c) {
         val hMode = MeasureSpec.getMode(hSpec)
         val hSize = MeasureSpec.getSize(hSpec)
         val unspec = MeasureSpec.makeMeasureSpec(0, MeasureSpec.UNSPECIFIED)
-        val labelMax = MeasureSpec.makeMeasureSpec(
-            max(0, w - sidebarW - rIn - Ui.dp(context, LABEL_CLEARANCE_DP)), MeasureSpec.AT_MOST)
+        val labelRoom = max(0, w - sidebarW - rIn - Ui.dp(context, LABEL_CLEARANCE_DP))
+        val labelMax = MeasureSpec.makeMeasureSpec(labelRoom, MeasureSpec.AT_MOST)
+        fitTitleTo(labelRoom)
         title?.measure(labelMax, unspec)
         footer?.measure(labelMax, unspec)
 
@@ -519,6 +555,9 @@ open class ConsoleFrame(c: Context) : ViewGroup(c) {
         const val BLOCK_DP = 26f
         /** Room kept free next to the title/footer label. */
         private const val LABEL_CLEARANCE_DP = 48f
+
+        /** Share of the exact fit a shrunk title takes, so text rounding never tips it into an ellipsis. */
+        private const val TITLE_FIT_MARGIN = 0.98f
         /** Touch slop around drawn parts. */
         private const val PART_PAD_DP = 10f
         /** How much a pressed part brightens (per RGB channel). */

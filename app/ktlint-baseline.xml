@@ -232,43 +232,42 @@
         <error line="3" column="1" source="standard:import-ordering" />
     </file>
     <file name="src/main/kotlin/com/mindattic/trekui/MainActivity.kt">
-        <error line="729" column="121" source="standard:max-line-length" />
-        <error line="772" column="121" source="standard:max-line-length" />
-        <error line="841" column="121" source="standard:max-line-length" />
-        <error line="896" column="121" source="standard:max-line-length" />
-        <error line="958" column="120" source="standard:max-line-length" />
-        <error line="984" column="121" source="standard:max-line-length" />
-        <error line="1347" column="121" source="standard:max-line-length" />
-        <error line="1371" column="121" source="standard:max-line-length" />
-        <error line="1378" column="121" source="standard:max-line-length" />
-        <error line="1525" column="121" source="standard:max-line-length" />
-        <error line="1548" column="121" source="standard:max-line-length" />
-        <error line="1594" column="121" source="standard:max-line-length" />
-        <error line="1606" column="121" source="standard:max-line-length" />
-        <error line="1618" column="121" source="standard:max-line-length" />
-        <error line="1634" column="121" source="standard:max-line-length" />
-        <error line="1639" column="121" source="standard:max-line-length" />
-        <error line="1740" column="121" source="standard:max-line-length" />
-        <error line="1765" column="121" source="standard:max-line-length" />
-        <error line="1789" column="121" source="standard:max-line-length" />
-        <error line="1816" column="121" source="standard:max-line-length" />
-        <error line="1968" column="121" source="standard:max-line-length" />
-        <error line="2039" column="121" source="standard:max-line-length" />
-        <error line="2101" column="57" source="standard:function-expression-body" />
-        <error line="2104" column="121" source="standard:max-line-length" />
-        <error line="2223" column="121" source="standard:max-line-length" />
-        <error line="2236" column="121" source="standard:max-line-length" />
-        <error line="2250" column="121" source="standard:max-line-length" />
+        <error line="739" column="121" source="standard:max-line-length" />
+        <error line="785" column="121" source="standard:max-line-length" />
+        <error line="854" column="121" source="standard:max-line-length" />
+        <error line="909" column="121" source="standard:max-line-length" />
+        <error line="971" column="120" source="standard:max-line-length" />
+        <error line="997" column="121" source="standard:max-line-length" />
+        <error line="1360" column="121" source="standard:max-line-length" />
+        <error line="1384" column="121" source="standard:max-line-length" />
+        <error line="1391" column="121" source="standard:max-line-length" />
+        <error line="1538" column="121" source="standard:max-line-length" />
+        <error line="1561" column="121" source="standard:max-line-length" />
+        <error line="1607" column="121" source="standard:max-line-length" />
+        <error line="1619" column="121" source="standard:max-line-length" />
+        <error line="1631" column="121" source="standard:max-line-length" />
+        <error line="1647" column="121" source="standard:max-line-length" />
+        <error line="1653" column="121" source="standard:max-line-length" />
+        <error line="1754" column="121" source="standard:max-line-length" />
+        <error line="1779" column="121" source="standard:max-line-length" />
+        <error line="1803" column="121" source="standard:max-line-length" />
+        <error line="1830" column="121" source="standard:max-line-length" />
+        <error line="1982" column="121" source="standard:max-line-length" />
+        <error line="2053" column="121" source="standard:max-line-length" />
+        <error line="2115" column="57" source="standard:function-expression-body" />
+        <error line="2118" column="121" source="standard:max-line-length" />
+        <error line="2256" column="121" source="standard:max-line-length" />
         <error line="2270" column="121" source="standard:max-line-length" />
-        <error line="2443" column="121" source="standard:max-line-length" />
-        <error line="2453" column="121" source="standard:max-line-length" />
-        <error line="2486" column="9" source="standard:spacing-between-declarations-with-comments" />
-        <error line="2524" column="9" source="standard:spacing-between-declarations-with-comments" />
-        <error line="2639" column="121" source="standard:max-line-length" />
-        <error line="2653" column="23" source="standard:property-wrapping" />
-        <error line="2653" column="121" source="standard:max-line-length" />
-        <error line="2667" column="121" source="standard:max-line-length" />
-        <error line="2669" column="121" source="standard:max-line-length" />
+        <error line="2290" column="121" source="standard:max-line-length" />
+        <error line="2463" column="121" source="standard:max-line-length" />
+        <error line="2473" column="121" source="standard:max-line-length" />
+        <error line="2506" column="9" source="standard:spacing-between-declarations-with-comments" />
+        <error line="2547" column="9" source="standard:spacing-between-declarations-with-comments" />
+        <error line="2662" column="121" source="standard:max-line-length" />
+        <error line="2676" column="23" source="standard:property-wrapping" />
+        <error line="2676" column="121" source="standard:max-line-length" />
+        <error line="2690" column="121" source="standard:max-line-length" />
+        <error line="2692" column="121" source="standard:max-line-length" />
     </file>
     <file name="src/main/kotlin/com/mindattic/trekui/MediaPanel.kt">
         <error line="141" column="121" source="standard:max-line-length" />

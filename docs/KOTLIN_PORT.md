@@ -3,8 +3,10 @@
 TrekUI (this repository, named TrekUI.Kotlin until 2026-11-19) rebuilds the TrekUI suite (Launcher, Messages, Keyboard, Lock Screen and the shared `:core`)
 in modern Kotlin and Jetpack Compose, starting from TrekUI.Java (the five starship interfaces only; the retired painted-scene
 interfaces removed in 44). From release 45 it is the maintained edition and
-replaces the Java edition on Google Play as an ordinary update; TrekUI.Java's final release is 45, after which it is archived: **same application IDs, same signing key,
-same version line**, so users keep their settings. (The `trekui_unlock` in-app product was dropped in 48: every app is now paid up front.)
+replaces the Java edition; TrekUI.Java's final release is 45, after which it is archived. The plan was to ship it on Google Play as an ordinary update
+(same application IDs, signing key and version line). That changed in 49 (TUK-T45): the suite moved to MindAttic LLC and is published as **new apps**
+under `com.mindattic.trekui.*`, paid up front from 48 (the `trekui_unlock` in-app product was dropped). The Java edition was never published on Play,
+so no user had settings or a purchase to carry over.
 
 ## Status
 
@@ -37,7 +39,7 @@ release, starting with 45, which ships over the Java edition).
   (`scripts/avd/matrix.csv`) both pass; release lint has zero errors.
 - **The same level of documentation or higher**: README, ARCHITECTURE, BUILD, TESTING, RELEASE, PLAY_STORE,
   PLATFORM_UPDATES and the per-app docs describe the Kotlin code as it is.
-- Users upgrading from the Java edition keep their settings (`trekui` preferences) and their unlock.
+- ~~Users upgrading from the Java edition keep their settings and their unlock.~~ Moot since 49: new application IDs (see the top).
 
 ## Technology
 

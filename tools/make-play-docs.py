@@ -209,7 +209,7 @@ STEP 4 - PRICE (Monetize with Play > Products > App pricing)
 STEP 5 - CLOSED TESTING TRACK (Test and release > Testing > Closed testing)
 - Use "Closed testing - Alpha" (or Create track).
 - Countries/regions: Add countries/regions > select ALL > Save.
-- Testers: choose Google Groups. Add the Testers Community group address. Get it from my Testers Community dashboard (https://www.testerscommunity.com/ , I am signed in; it is shown in the dashboard and its Instructions tab). If the dashboard shows nothing yet, use testers-community@googlegroups.com and tell me. Feedback URL or email: {ISSUES} . Save.
+- Testers: choose Google Groups. Add the Testers Community group address. Get it from my Testers Community dashboard (https://www.testerscommunity.com/ , I am signed in; it is shown in the dashboard and its Instructions tab). Copy the address exactly as the dashboard shows it; if it shows none yet, stop and ask me (never guess an address). Feedback URL or email: {ISSUES} . Save.
 
 STEP 6 - THE RELEASE (same closed track > Create new release)
 - Play App Signing: accept the default (Google manages the app signing key). The bundle is signed with my upload key.
