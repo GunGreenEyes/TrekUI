@@ -44,6 +44,15 @@ jobs:
         with:
           cache-read-only: ${{ github.ref != 'refs/heads/main' }}
 
+      # Robolectric downloads its Android runtime jars from Maven Central into ~/.m2 when the tests run, outside
+      # Gradle's cache and retries; one dropped download failed the release 48 build. Keep them between runs.
+      - name: Robolectric runtime cache
+        uses: actions/cache@v6
+        with:
+          path: ~/.m2/repository/org/robolectric
+          key: robolectric-${{ hashFiles('gradle/libs.versions.toml') }}
+          restore-keys: robolectric-
+
       - name: Assemble, unit test, lint, style checks
         env:
           TREKUI_SCREENSHOTS: '1'   # RobolectricScreenshots writes assets/robolectric/
