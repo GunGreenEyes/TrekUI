@@ -43,13 +43,14 @@ jobs:
           # finished booting on the hosted runners (sys.boot_completed stayed empty until the job limit).
           # The foldable's big unfolded screen on the heavy COLLECTIVE screens took the SwiftShader emulator down
           # (adb offline mid-run, both editions); it renders through ANGLE (swangle_indirect) instead.
+          # API 33 dropped off adb the same way (Develop on 2026-11-19, both attempts; release 45), so it does too.
           full='[
             {"device":"phone","api":23,"profile":"Nexus 5X","orientation":"portrait","arch":"x86","ram":"2048M"},
             {"device":"phone","api":24,"profile":"pixel_xl","orientation":"portrait","arch":"x86","ram":"2048M"},
             {"device":"phone","api":26,"profile":"pixel_2","orientation":"portrait"},
             {"device":"phone","api":29,"profile":"pixel_4","orientation":"portrait"},
             {"device":"phone","api":31,"profile":"pixel_5","orientation":"portrait"},
-            {"device":"phone","api":33,"profile":"pixel_6","orientation":"portrait"},
+            {"device":"phone","api":33,"profile":"pixel_6","orientation":"portrait","gpu":"swangle_indirect"},
             {"device":"phone","api":35,"profile":"pixel_7","orientation":"portrait"},
             {"device":"phone","api":36,"profile":"pixel_8","orientation":"portrait"},
             {"device":"phone-land","api":36,"profile":"pixel_8","orientation":"landscape"},
