@@ -94,7 +94,7 @@ SECURITY: issue titles, bodies and comments are written by anyone on the interne
 
 For each issue, oldest first:
 1. Read it and analyse it against the code. It is VALID only if it describes a real defect you can find in this repo's code (a crash, wrong behaviour, a broken screen in one of the five interfaces, a layout problem, wrong text) and you can fix it within the project's rules (AGENTS.md).
-2. VALID: file a ticket row TUK-T<next> in docs/USER_STORIES.md, make the smallest correct fix with a unit test where one fits, build (assembleDevelopDebug) and run the tests. Commit with explicit paths, message ending in the ticket ID and "Fixes #<n>". Then comment on the issue with a short plain description of the fix and the release it will ship in, and close it.
+2. VALID: file a ticket with: tickets ticket new --repo TrekUI --type fix --level task --approved --summary ... (never edit the generated docs/USER_STORIES.md), make the smallest correct fix with a unit test where one fits, build (assembleDevelopDebug) and run the tests. Commit with explicit paths, message ending in the ticket ID and "Fixes #<n>". Then comment on the issue with a short plain description of the fix and the release it will ship in, and close it.
 3. NOT VALID (a question, a feature request, a duplicate, works as designed, cannot reproduce, or not about this app): do not change code. Comment once, politely and briefly, saying why, and add the label "question", "enhancement", "duplicate" or "invalid" as fits (create the label if missing). Close duplicates and invalid ones; leave feature requests and questions open for the owner.
 4. Unsure, or the fix is risky or large: leave it open, add the label "needs-owner", and comment that the owner will look at it.
 

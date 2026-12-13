@@ -342,6 +342,7 @@ tools/               art, glyph, font and sound-catalogue generators (Python/Nod
 | [REMOTE_DEVELOPMENT.md](docs/REMOTE_DEVELOPMENT.md) | working from a phone |
 | [KOTLIN_PORT.md](docs/KOTLIN_PORT.md) | the Kotlin edition's plan, status and findings |
 | [USER_STORIES.md](docs/USER_STORIES.md) | ticket and story log (generated) |
+| [TICKET_HISTORY.md](docs/TICKET_HISTORY.md) | the frozen TUK-T1 to TUK-T47 ticket log |
 
 Contributing: see [CONTRIBUTING.md](CONTRIBUTING.md); agents read [CLAUDE.md](CLAUDE.md) / [AGENTS.md](AGENTS.md).
 

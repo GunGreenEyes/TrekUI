@@ -75,7 +75,7 @@ scripts/release/ship.sh --track internal          # Windows: .\scripts\release\s
 
 ## Tickets and commits
 
-- **Ticket log.** Tickets use the prefix **`TUK-T<n>`**, logged at the end of `docs/USER_STORIES.md`. Rows are append-only: change only Status and Ref. `LCA-T<n>` IDs in the history come from the Java edition.
+- **Ticket log.** Tickets use the prefix **`TU-T<n>`** and live in the MindAttic ticket database: file one with `tickets ticket new --repo TrekUI ...` and close it with `tickets ticket close`. `docs/USER_STORIES.md` is generated from the database (`tickets db render`), so never edit it by hand. The earlier `TUK-T1` to `TUK-T47` log is frozen in [docs/TICKET_HISTORY.md](docs/TICKET_HISTORY.md); `LCA-T<n>` IDs there come from the Java edition.
 - **Commit messages** end with the ticket ID, for example `… (TUK-T12)`.
 - **Staging.** Stage explicit paths (`git add <paths>`), not `git add -A`, because other sessions may have work in progress in the same checkout.
 - **History.** Prefer new commits over amending. Don't force-push `main`.

@@ -22,4 +22,7 @@ _Nothing recorded yet._
 | ID | Date | Type | Status | Summary | Ref |
 |---|---|---|---|---|---|
 | TU-T1 | 2026-12-13 | docs | closed | Start the permanent ticket log in the ticket database | — |
-| TUK-T47 | 2026-12-13 | fix | closed | Foldables and other narrow panes: the header title broke mid-word (TACTIC/AL, NODE C/LUSTER 01, CONS/OLE) and PM stacked as P over M on an unfolded inner screen in landscape; the title is now one line the frame shrinks to its room (ConsoleFrame.fitTitle), PM never wraps, the clock may shrink to 35% and keeps clear of Classic Console's lamp banks (it ran over them, an older bug), the header and status lines shrink before they ellipsize, and non-Command tile captions shrink like Command's (Imperial's NAVIGATION and CALENDAR were cut) | 6d60db5; checked on the Pixel Fold emulator in all five interfaces, folded and unfolded |
+| TU-T2 | 2026-12-13 | feature | open | TrekUI moved to MindAttic and all four apps release-ready on Google Play: CI-tested signed build, dist bundles, store text and graphics (phone, tablets, foldable), Play Console prompt with Testers Community | — |
+| TU-T3 | 2026-12-13 | chore | open | Where a non-epic ticket filed without a parent is seated and flagged, so none enters the plan unseated; move its children to where they really belong | — |
+| TU-T4 | 2026-12-13 | chore | open | Where a non-epic ticket filed without a parent is seated and flagged, so none enters the plan unseated; move its children to where they really belong | — |
+| TU-T5 | 2026-12-13 | fix | closed | Foldables: header title, PM, clock and tile captions fit a narrow two-pane header instead of wrapping mid-word or being cut | 6d60db5 |

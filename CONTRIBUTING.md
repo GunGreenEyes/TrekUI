@@ -16,7 +16,7 @@ No computer? See [docs/REMOTE_DEVELOPMENT.md](docs/REMOTE_DEVELOPMENT.md) for th
 
 ## Tickets
 
-Work is tracked as tickets with the prefix **`TUK-T<n>`** in the ticket log at the end of [docs/USER_STORIES.md](docs/USER_STORIES.md). Older `LCA-T<n>` IDs in the history and the changelog come from the Java edition.
+Work is tracked as tickets with the prefix **`TU-T<n>`** in the MindAttic ticket database; [docs/USER_STORIES.md](docs/USER_STORIES.md) is generated from it. The earlier `TUK-T<n>` log is frozen in [docs/TICKET_HISTORY.md](docs/TICKET_HISTORY.md), and older `LCA-T<n>` IDs in it and in the changelog come from the Java edition.
 
 - **Append-only.** Never delete or reword a ticket row. Only change its Status (open → closed / wont-do) and fill in Ref.
 - **New tickets** take the next free number.
