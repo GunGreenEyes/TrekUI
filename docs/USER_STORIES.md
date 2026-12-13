@@ -22,3 +22,4 @@ _Nothing recorded yet._
 | ID | Date | Type | Status | Summary | Ref |
 |---|---|---|---|---|---|
 | TU-T1 | 2026-12-13 | docs | closed | Start the permanent ticket log in the ticket database | — |
+| TUK-T47 | 2026-12-13 | fix | closed | Foldables and other narrow panes: the header title broke mid-word (TACTIC/AL, NODE C/LUSTER 01, CONS/OLE) and PM stacked as P over M on an unfolded inner screen in landscape; the title is now one line the frame shrinks to its room (ConsoleFrame.fitTitle), PM never wraps, the clock may shrink to 35% and keeps clear of Classic Console's lamp banks (it ran over them, an older bug), the header and status lines shrink before they ellipsize, and non-Command tile captions shrink like Command's (Imperial's NAVIGATION and CALENDAR were cut) | 6d60db5; checked on the Pixel Fold emulator in all five interfaces, folded and unfolded |
