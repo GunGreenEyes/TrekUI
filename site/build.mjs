@@ -21,7 +21,7 @@
 //
 //
 // Hosted gallery (remote mode): the device screenshots and store art are hosted at SITE_GFX_URL
-// (default https://mindattic.com/gungreeneyes/trekui/gfx; "off" disables it). The build reads
+// (default https://mindattic.com/trekui/gfx; "off" disables it). The build reads
 // <SITE_GFX_URL>/index.json ({devices:[{folder, device, form, android, api, resolution, tests, files}],
 // store:{...}}) and, when assets/ holds no screenshots or videos, builds the gallery from it with
 // <img> tags pointing at the hosted files. Local media (CI captures, site-media.zip) still wins when
@@ -48,7 +48,7 @@ const PACKAGE = "com.mindattic.trekui.launcher";
 const PLAY_URL = `https://play.google.com/store/apps/details?id=${PACKAGE}`;
 const RELEASES_URL = `${REPO_URL}/releases/latest`;
 
-const GFX_DEFAULT = "https://mindattic.com/gungreeneyes/trekui/gfx";
+const GFX_DEFAULT = "https://mindattic.com/trekui/gfx";
 const GFX_URL = /^(off|none|false|0)$/i.test(process.env.SITE_GFX_URL || "")
   ? null : (process.env.SITE_GFX_URL || GFX_DEFAULT).replace(/\/+$/, "");
 const GFX_TIMEOUT_MS = Number(process.env.SITE_GFX_TIMEOUT_MS) || 20000;

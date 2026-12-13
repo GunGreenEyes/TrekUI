@@ -4,7 +4,7 @@
 #   - called from release.yml: that run's capture-* artifacts (use-run-artifacts: true)
 #   - manual run with release-media ticked: site-media.zip attached to the latest GitHub Release
 #   - otherwise (push to main, plain manual run): the hosted gallery. site/build.mjs reads
-#     <SITE_GFX_URL>/index.json (default https://mindattic.com/gungreeneyes/trekui/gfx; repository
+#     <SITE_GFX_URL>/index.json (default https://mindattic.com/trekui/gfx; repository
 #     variable SITE_GFX_URL overrides it) and links the hosted screenshots. If that index cannot be
 #     fetched the build still succeeds and the gallery says it is unavailable.
 # Repository settings > Pages > Source must be "GitHub Actions".

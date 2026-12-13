@@ -14,5 +14,5 @@ object CoreConfig {
      * from this line. The bare host: the site redirects www to it, and the HTTPS helper follows no
      * redirects.
      */
-    const val SFX_BASE_URL = "https://mindattic.com/gungreeneyes/trekui/sfx/"
+    const val SFX_BASE_URL = "https://mindattic.com/trekui/sfx/"
 }

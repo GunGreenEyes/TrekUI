@@ -102,7 +102,7 @@ class SoundUpdateTest {
         assertThat(SoundCatalog.isUpdateChannel(CH + "a.ogg")).isTrue()
         assertThat(SoundCatalog.isUpdateChannel(WWW + "a.ogg")).isTrue()
         assertThat(SoundCatalog.isUpdateChannel("https://MindAttic.com/other/b.ogg")).isTrue()
-        assertThat(SoundCatalog.isUpdateChannel("http://mindattic.com/gungreeneyes/trekui/sfx/a.ogg")).isFalse()
+        assertThat(SoundCatalog.isUpdateChannel("http://mindattic.com/trekui/sfx/a.ogg")).isFalse()
         assertThat(SoundCatalog.isUpdateChannel("https://mindattic.com.evil.example/a.ogg")).isFalse()
         assertThat(SoundCatalog.isUpdateChannel("https://notmindattic.com/a.ogg")).isFalse()
         assertThat(SoundCatalog.isUpdateChannel("not a url")).isFalse()
@@ -140,7 +140,7 @@ class SoundUpdateTest {
 
     @Test
     fun redirectsLeavingHttpsOrMindatticAreRefused() {
-        assertThat(SoundRedirect.target(CH, "http://mindattic.com/gungreeneyes/trekui/sfx/a.ogg")).isNull()
+        assertThat(SoundRedirect.target(CH, "http://mindattic.com/trekui/sfx/a.ogg")).isNull()
         assertThat(SoundRedirect.target(CH, "https://cdn.example.com/a.ogg")).isNull()
         assertThat(SoundRedirect.target(CH, null)).isNull()
         assertThat(SoundRedirect.target(CH, " ")).isNull()
@@ -297,8 +297,8 @@ class SoundUpdateTest {
         ctx.assets.open(SoundCache.assetPath(id)).use { SoundProcessor.sha256Hex(it) }
 
     private companion object {
-        const val CH = "https://mindattic.com/gungreeneyes/trekui/sfx/"
-        const val WWW = "https://www.mindattic.com/gungreeneyes/trekui/sfx/"
+        const val CH = "https://mindattic.com/trekui/sfx/"
+        const val WWW = "https://www.mindattic.com/trekui/sfx/"
         val SHA_A = "a".repeat(64)
         val SHA_B = "b".repeat(64)
 

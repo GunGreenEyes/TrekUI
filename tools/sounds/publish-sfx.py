@@ -43,7 +43,7 @@ CORE_CONFIGS = [
     "core/src/main/kotlin/com/mindattic/trekui/core/CoreConfig.kt",
     "core/src/main/java/com/mindattic/trekui/core/CoreConfig.java",
 ]
-REMOTE_DIR = "/mindattic.com/gungreeneyes/trekui/sfx"
+REMOTE_DIR = "/mindattic.com/trekui/sfx"
 FTP_JSON = os.path.join(os.environ.get("APPDATA", ""), "MindAttic", "Ftp", "ftp.json")
 AUDIO_EXT = {".ogg", ".wav", ".mp3", ".m4a", ".flac"}
 VALID_ID = re.compile(r"[a-z0-9_]{1,80}")

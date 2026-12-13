@@ -78,7 +78,7 @@ SOUNDS** removes the whole cache. Imported files (IMPORT FILES / ZIP) are separa
 ## Sound update channel (mindattic.com)
 
 The project's **own** sounds can be fixed or added without an app update (TUK-T21). The launcher checks
-**`https://mindattic.com/gungreeneyes/trekui/sfx/manifest.json`** first. The base address is written in
+**`https://mindattic.com/trekui/sfx/manifest.json`** first. The base address is written in
 one place, `CoreConfig.SFX_BASE_URL`; the app and the publish script both read it from there. It uses
 the bare host because `https://www.mindattic.com/...` answers **HTTP 301** to the same path on
 `https://mindattic.com/...`, so the app goes straight to the final address. Should a redirect still
