@@ -23,6 +23,8 @@
   -Track internal|alpha|beta|production (default internal; production waits for approval in the
   google-play environment), -Rollout (production fraction, default 0.1), -Status completed|draft,
   -NoPlay, -UpdateListing, -Ticket ID (commit message prefix), -NoDispatch (stop after the push),
+  -NotesDir DIR (hand-written Play notes: DIR/<app>.txt replaces that app's notes from the commits,
+  DIR/all.txt the tag message's; for a first release),
   -DryRun (print the plan, the notes and the commands; write, commit and push nothing).
   Same behaviour as ship.sh.
 #>
@@ -36,6 +38,7 @@ param(
   [string]$Ticket = '',
   [switch]$NoDispatch,
   [switch]$DryRun,
+  [string]$NotesDir = '',
   [string]$Remote = 'origin'
 )
 $ErrorActionPreference = 'Stop'
@@ -137,6 +140,18 @@ $allSubjects = Get-Subjects @()
 $notesAll = Get-PlayNotes $allSubjects
 $appNotes = [ordered]@{}
 foreach ($app in $apps.Keys) { $appNotes[$app] = Get-PlayNotes (Get-Subjects @("$($apps[$app])/", 'core/')) }
+if ($NotesDir) {
+  # Hand-written notes (a first release, say) replace the ones built from commit subjects.
+  if (-not (Test-Path $NotesDir)) { Stop-Ship "-NotesDir $NotesDir does not exist" }
+  $read = { param($p) ([System.IO.File]::ReadAllText($p)).Trim() }
+  foreach ($app in @($apps.Keys)) {
+    $p = Join-Path $NotesDir "$app.txt"
+    if (Test-Path $p) { $appNotes[$app] = & $read $p }
+    if ($appNotes[$app].Length -gt 500) { Stop-Ship "$p is $($appNotes[$app].Length) characters; Play allows 500" }
+  }
+  $p = Join-Path $NotesDir 'all.txt'
+  if (Test-Path $p) { $notesAll = & $read $p }
+}
 
 $section = @("## $newName (versionCode $newCode, $date)", '')
 if ($allSubjects.Count) { $section += @($allSubjects | Select-Object -First 40 | ForEach-Object { "- $_" }) }

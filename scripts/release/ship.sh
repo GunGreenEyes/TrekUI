@@ -26,6 +26,8 @@
 #   --update-listing   also push every app's store listing
 #   --ticket ID        prefix the release commit message with a ticket ID
 #   --no-dispatch      stop after the push (used by release.yml's own bump on the runner)
+#   --notes-dir DIR    hand-written Play notes: DIR/<app>.txt replaces that app's notes from the commits,
+#                      DIR/all.txt the tag message's (for a first release)
 #   --dry-run          print the plan, the notes and the commands; change nothing
 set -euo pipefail
 
@@ -35,7 +37,7 @@ cd "$ROOT"
 usage() { sed -n '2,31p' "$0" | sed 's/^# \{0,1\}//'; exit "${1:-1}"; }
 
 VERSION="next"; TRACK="internal"; ROLLOUT="0.1"; STATUS="completed"; PLAY="true"; LISTING="false"
-TICKET=""; DISPATCH=1; DRY=0; REMOTE="origin"
+TICKET=""; DISPATCH=1; DRY=0; REMOTE="origin"; NOTES_DIR=""
 while [ $# -gt 0 ]; do
   case "$1" in
     next|major|minor|patch|[0-9]*) VERSION="$1"; shift;;
@@ -46,6 +48,7 @@ while [ $# -gt 0 ]; do
     --update-listing) LISTING="true"; shift;;
     --ticket) TICKET="$2"; shift 2;;
     --no-dispatch) DISPATCH=0; shift;;
+    --notes-dir) NOTES_DIR="$2"; shift 2;;
     --dry-run|-n) DRY=1; shift;;
     -h|--help) usage 0;;
     *) echo "Unknown argument: $1" >&2; usage;;
@@ -135,6 +138,19 @@ for entry in $APPS; do
   app="${entry%%:*}"; module="${entry#*:}"
   subjects -- "$module/" core/ | sed '/^$/d' | play_notes > "$TMP/notes-$app.txt"
 done
+if [ -n "$NOTES_DIR" ]; then
+  # Hand-written notes (a first release, say) replace the ones built from commit subjects.
+  [ -d "$NOTES_DIR" ] || { echo "--notes-dir $NOTES_DIR does not exist" >&2; exit 1; }
+  for entry in $APPS; do
+    app="${entry%%:*}"
+    if [ -f "$NOTES_DIR/$app.txt" ]; then
+      sed -e 's/\r$//' "$NOTES_DIR/$app.txt" > "$TMP/notes-$app.txt"
+      n="$(wc -m < "$TMP/notes-$app.txt" | tr -d ' ')"
+      [ "$n" -le 501 ] || { echo "$NOTES_DIR/$app.txt is $n characters; Play allows 500" >&2; exit 1; }
+    fi
+  done
+  if [ -f "$NOTES_DIR/all.txt" ]; then sed -e 's/\r$//' "$NOTES_DIR/all.txt" > "$TMP/notes-all.txt"; fi
+fi
 
 {
   echo "## $NEW_NAME (versionCode $NEW_CODE, $DATE)"
