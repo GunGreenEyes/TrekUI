@@ -2,6 +2,16 @@
 
 This file records the notable changes to TrekUI Launcher. From 6 on, versions are whole numbers (6, 7, 8, ...); `versionCode` is a separate integer that rises every release. Both live in `version.properties`. Versions before 6.2 were earlier private builds; their entries below are summaries.
 
+## 47 (versionCode 47, 2026-12-13)
+
+- Bughunt sweep: fix 56 bugs found in one pass over the whole tree - state lost on UI rebuilds, secrets backed up, sibling unlocks over-shared, opaque sms: links and MMS participants misparsed, one bad sound failing a whole download, and broken workflow/script steps; baselines follow the moved lines (TUK-T38)
+- Retire the Java edition from view: README's history no longer links the now-private archive, and the quarterly job checks only TrekUI (TUK-T37)
+- USER_STORIES.md: the ticket log now files under TrekUI, and the rename ticket is closed (TUK-T35)
+- Rename the repository to TrekUI: GitHub, Pages and clone links, the release and maintenance scripts' repo defaults, and the site build now say GunGreenEyes/TrekUI (TUK-T35)
+- Close the release tickets: 45 and 46 are out, the Kotlin edition carries the suite on its own, and Play readiness is done up to the owner's Play Console steps (TUK-T34)
+- Release Pages refresh keeps the hosted 27-device gallery instead of swapping in the run's 11-device CI captures (whose artifact handoff also failed with BlobNotFound on 45 and 46) (TUK-T34)
+- dist/46: the signed release 46 APKs and AABs (12-hour trial, Messages conversation rows open again), built from the v46 tag's code (TUK-T34)
+
 ## 46 (versionCode 46, 2026-11-19)
 
 - File the release 46 ticket (TUK-T34)
